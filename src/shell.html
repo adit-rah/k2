@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K2 - Abruzzi Spur</title>
+<style>
+/* ==================================================================
+   K2 - Abruzzi Spur. Instrument panel, not a HUD.
+   Dark, restrained, monospace numerals, generous whitespace.
+   No gradients as decoration, no animation for its own sake, no emoji.
+   Works at 1280x800, stays usable at 1440x900 and in a narrow window.
+   ================================================================== */
+
+:root {
+  --bg:      #0a0c0e;
+  --panel:   #11151a;
+  --panel2:  #0e1216;
+  --line:    #212a32;
+  --line2:   #2c3742;
+  --text:    #c3cbd3;
+  --textdim: #7e8b96;
+  --textmute:#5b6771;
+  --head:    #e6ecf1;
+  --ok:      #74a37f;
+  --warn:    #c79a4e;
+  --bad:     #c05a52;
+  --accent:  #7e9fb8;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: var(--bg); color: var(--text);
+  font-family: "SF Mono", "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace;
+  font-size: 13px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+body { overflow: hidden; }
+
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+#wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 520px;
+  height: 100vh; width: 100vw;
+}
+#stage {
+  position: relative; min-width: 0; min-height: 0;
+  border-right: 1px solid var(--line);
+  background: var(--panel2);
+}
+#view { display: block; width: 100%; height: 100%; }
+
+#ui {
+  min-width: 0; overflow-y: auto; overflow-x: hidden;
+  padding: 0 18px 40px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line2) transparent;
+}
+#ui::-webkit-scrollbar { width: 9px; }
+#ui::-webkit-scrollbar-thumb { background: var(--line2); }
+#ui::-webkit-scrollbar-track { background: transparent; }
+
+/* ---- header ---- */
+.hdr {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0 12px 0; margin-bottom: 20px;
+}
+.hdr-t { display: flex; align-items: baseline; gap: 12px; }
+.hdr-n { color: var(--head); font-size: 21px; letter-spacing: 0.24em; }
+.hdr-r { color: var(--textmute); font-size: 11px; letter-spacing: 0.16em; }
+.hdr-clock, .hdr-alt { color: var(--textdim); font-size: 12px; margin-top: 6px; letter-spacing: 0.05em; }
+.hdr-b { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.btn {
+  font: inherit; font-size: 11px; letter-spacing: 0.06em;
+  color: var(--textdim); background: transparent;
+  border: 1px solid var(--line2); padding: 5px 10px; cursor: pointer;
+}
+.btn:hover { color: var(--head); border-color: var(--accent); }
+
+/* ---- panels ---- */
+.panels { display: block; }
+.pan { margin: 0 0 28px 0; }
+.pan-h {
+  margin: 0 0 10px 0; padding-bottom: 6px;
+  font-size: 11px; font-weight: normal; letter-spacing: 0.22em;
+  color: var(--textmute); border-bottom: 1px solid var(--line);
+}
+.pan-b { display: block; }
+
+.row { display: flex; align-items: baseline; gap: 12px; padding: 3px 0; }
+.row-l { flex: 1 1 auto; color: var(--textdim); min-width: 0; }
+.row-v { flex: 0 0 auto; text-align: right; color: var(--text); white-space: nowrap; }
+.row.ok   .row-v { color: var(--ok); }
+.row.warn .row-v { color: var(--warn); }
+.row.bad  .row-v { color: var(--bad); }
+.row.dim  .row-l, .row.dim .row-v { color: var(--textmute); }
+.sub { color: var(--textmute); font-size: 11px; padding: 0 0 6px 0; }
+.note {
+  color: var(--textmute); font-size: 11px; margin-top: 10px;
+  padding-left: 10px; border-left: 1px solid var(--line);
+}
+
+/* ---- info affordance ---- */
+.ibtn {
+  font: inherit; font-size: 9px; line-height: 12px;
+  width: 14px; height: 14px; margin-left: 6px; padding: 0;
+  color: var(--textmute); background: transparent;
+  border: 1px solid var(--line2); border-radius: 7px;
+  cursor: pointer; vertical-align: middle;
+}
+.ibtn:hover { color: var(--head); border-color: var(--accent); }
+.ibox {
+  margin: 4px 0 12px 0; padding: 10px 12px;
+  background: var(--panel); border-left: 2px solid var(--accent);
+  font-size: 11px; line-height: 1.6;
+}
+.ibox-t { color: var(--head); letter-spacing: 0.1em; margin-bottom: 6px; }
+.ibox-w { color: var(--text); margin-bottom: 8px; }
+.ibox-s { color: var(--textmute); }
+
+/* ---- bars ---- */
+.track { height: 3px; background: var(--line); margin: 2px 0 6px 0; }
+.fill { height: 3px; background: var(--accent); }
+
+/* ---- forecast ---- */
+.fc-head, .fc-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 4px 0;
+}
+.fc-head { color: var(--textmute); font-size: 10px; letter-spacing: 0.14em; }
+.fc-c1 { flex: 0 0 52px; }
+.fc-c2 { flex: 0 0 56px; color: var(--textdim); }
+.fc-c3 { flex: 1 1 auto; min-width: 0; }
+.fc-c4 { flex: 0 0 84px; text-align: right; }
+.fc-wind { display: block; font-size: 12px; }
+.fc-conf { display: block; font-size: 11px; }
+.fc-row { border-top: 1px solid var(--line); }
+.fc-untrusted { border-top-style: dotted; }
+
+/* confidence decay is rendered as loss of contrast: a 5-day row is visibly
+   less legible than a 1-day row, on purpose. */
+.c1 { opacity: 1.00; }
+.c2 { opacity: 0.82; }
+.c3 { opacity: 0.64; }
+.c4 { opacity: 0.46; }
+.c5 { opacity: 0.32; }
+
+.wbar {
+  position: relative; height: 9px; margin-top: 5px;
+  background: var(--panel2); border-bottom: 1px solid var(--line);
+}
+.wbar-band { position: absolute; top: 2px; height: 5px; background: #45596b; }
+.wbar-mid { position: absolute; top: -1px; width: 2px; height: 11px; background: var(--head); }
+.wbar-thr { position: absolute; top: -3px; width: 1px; height: 15px; background: var(--warn); }
+.fc-det {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  font-size: 10px; color: var(--textmute); padding: 0 0 8px 62px;
+}
+.fc-go { letter-spacing: 0.14em; }
+.fc-det .ok { color: var(--ok); }
+.fc-det .bad { color: var(--bad); }
+.fc-pgo { color: var(--textdim); }
+
+/* ---- calendar ---- */
+.cal { display: flex; flex-wrap: wrap; gap: 2px; margin: 8px 0 8px 0; }
+.cal-c { display: inline-block; width: 10px; height: 12px; background: var(--line); }
+.cal-past   { background: #2b343c; }
+.cal-now    { background: var(--head); }
+.cal-fc     { background: #4a6273; }
+.cal-fcweak { background: #2f3d47; }
+.cal-unk    { background: #171c21; }
+.cal-legend {
+  display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  font-size: 10px; color: var(--textmute);
+}
+
+/* ---- keys ---- */
+.keys {
+  display: grid; grid-template-columns: 34px 1fr 34px 1fr;
+  gap: 3px 8px; font-size: 11px;
+}
+.keys-wide { grid-template-columns: 44px 1fr 44px 1fr; margin: 8px 0 16px 0; }
+.kkey {
+  color: var(--head); border: 1px solid var(--line2);
+  text-align: center; font-size: 10px;
+}
+.knote { color: var(--textmute); }
+
+/* ---- actions ---- */
+.act-g {
+  font-size: 10px; letter-spacing: 0.18em; color: var(--textmute);
+  margin: 16px 0 6px 0;
+}
+.act {
+  display: block; width: 100%; text-align: left; font: inherit;
+  background: var(--panel); color: var(--text);
+  border: 1px solid var(--line); border-left-width: 2px;
+  padding: 7px 10px; margin-bottom: 5px; cursor: pointer;
+}
+.act-top { display: flex; align-items: baseline; gap: 10px; }
+.act-key {
+  flex: 0 0 16px; font-size: 10px; color: var(--textmute); text-align: center;
+  border: 1px solid var(--line2);
+}
+.act-l { flex: 1 1 auto; min-width: 0; }
+.act-h { flex: 0 0 auto; color: var(--textdim); font-size: 11px; }
+.act-meta { display: flex; gap: 12px; font-size: 10px; color: var(--textmute); padding-left: 26px; }
+.act-risk { letter-spacing: 0.14em; }
+.risk-t-low     { color: var(--textmute); }
+.risk-t-med     { color: var(--warn); }
+.risk-t-high    { color: var(--bad); }
+.risk-t-extreme { color: var(--bad); letter-spacing: 0.2em; }
+.act.risk-low     { border-left-color: var(--line2); }
+.act.risk-med     { border-left-color: var(--warn); }
+.act.risk-high    { border-left-color: var(--bad); }
+.act.risk-extreme { border-left-color: var(--bad); }
+.act-on:hover { border-color: var(--accent); color: var(--head); }
+.act-off {
+  cursor: not-allowed; background: transparent;
+  color: var(--textmute); border-color: var(--line);
+}
+.act-off .act-l { color: var(--textmute); }
+.act-why {
+  display: block; font-size: 10px; color: var(--textdim);
+  padding: 4px 0 0 26px; line-height: 1.5;
+}
+
+/* ---- log ---- */
+.pan-log { margin-top: 8px; }
+.log {
+  max-height: 190px; overflow-y: auto;
+  font-size: 11px; line-height: 1.65;
+  scrollbar-width: thin; scrollbar-color: var(--line2) transparent;
+}
+.log::-webkit-scrollbar { width: 7px; }
+.log::-webkit-scrollbar-thumb { background: var(--line2); }
+.log-l { color: var(--textdim); padding: 1px 0; }
+.log-l.sys  { color: var(--textmute); }
+.log-l.evt  { color: var(--text); }
+.log-l.ok   { color: var(--ok); }
+.log-l.warn { color: var(--warn); }
+.log-l.bad  { color: var(--bad); }
+
+/* ---- overlays ---- */
+.ov {
+  position: fixed; inset: 0; z-index: 90;
+  background: rgba(6, 8, 10, 0.93);
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 40px 24px; overflow: hidden;
+}
+.ov-in {
+  width: 100%; max-width: 840px;
+  background: var(--panel); border: 1px solid var(--line2);
+  max-height: calc(100vh - 80px); overflow-y: auto;
+  scrollbar-width: thin; scrollbar-color: var(--line2) transparent;
+}
+.ov-in::-webkit-scrollbar { width: 9px; }
+.ov-in::-webkit-scrollbar-thumb { background: var(--line2); }
+.ov-wide .ov-in { max-width: 1040px; }
+.ov-h {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 18px 24px; border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; background: var(--panel);
+}
+.ov-h h2 {
+  margin: 0; font-size: 13px; font-weight: normal;
+  letter-spacing: 0.16em; color: var(--head);
+}
+.ov-x {
+  font: inherit; font-size: 11px; color: var(--textdim);
+  background: transparent; border: 1px solid var(--line2);
+  padding: 4px 10px; cursor: pointer;
+}
+.ov-x:hover { color: var(--head); border-color: var(--accent); }
+.ov-b { padding: 20px 24px 32px 24px; }
+.ov-s {
+  margin: 24px 0 10px 0; font-size: 11px; font-weight: normal;
+  letter-spacing: 0.18em; color: var(--accent);
+}
+.ov-s:first-child { margin-top: 0; }
+.ov-p {
+  margin: 0 0 10px 0; font-size: 11.5px; line-height: 1.7;
+  color: var(--textdim); max-width: 92ch;
+}
+
+/* ---- after-action ---- */
+.aa-out { font-size: 12px; letter-spacing: 0.08em; margin-bottom: 18px; }
+.aa-out.ok { color: var(--ok); }
+.aa-out.warn { color: var(--warn); }
+.aa-out.bad { color: var(--bad); }
+.aa-verdict { color: var(--text); font-size: 12.5px; line-height: 1.8; }
+.aa-stats { display: grid; grid-template-columns: 1fr auto; gap: 3px 20px; font-size: 11px; }
+.aa-k { color: var(--textmute); }
+.aa-v { color: var(--text); text-align: right; }
+.aa-tl { font-size: 11px; margin-top: 4px; }
+.aa-tl-r {
+  display: flex; gap: 10px; align-items: baseline;
+  padding: 3px 0; border-top: 1px solid var(--line);
+}
+.aa-tl-t { flex: 0 0 74px; color: var(--textdim); }
+.aa-tl-a { flex: 0 0 58px; color: var(--textdim); text-align: right; }
+.aa-tl-e { flex: 0 0 128px; color: var(--accent); }
+.aa-tl-d { flex: 1 1 auto; min-width: 0; color: var(--textmute); }
+.aa-btns { display: flex; gap: 10px; margin-top: 26px; }
+
+/* ---- boot error ---- */
+#boot-error {
+  position: fixed; inset: 0; z-index: 200; overflow: auto;
+  background: #0a0c0e; color: #c05a52;
+  padding: 40px; font-size: 12px; line-height: 1.7;
+}
+#boot-error h1 { font-size: 14px; font-weight: normal; letter-spacing: 0.16em; color: #e6ecf1; }
+#boot-error pre { white-space: pre-wrap; color: #c3cbd3; }
+
+/* ---- narrow window: stack the scene above the readout ---- */
+@media (max-width: 1080px) {
+  body { overflow: auto; }
+  #wrap { grid-template-columns: 1fr; grid-template-rows: 300px auto; height: auto; }
+  #stage { height: 300px; border-right: none; border-bottom: 1px solid var(--line); }
+  #ui { height: auto; overflow: visible; padding: 0 14px 40px 14px; }
+  .keys { grid-template-columns: 34px 1fr; }
+  .fc-det { padding-left: 0; }
+}
+@media (min-width: 1500px) {
+  #wrap { grid-template-columns: minmax(0, 1fr) 580px; }
+}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage"><canvas id="view"></canvas></div>
+  <div id="ui"></div>
+</div>
+
+{{SCRIPTS}}
+
+<script>
+/* ------------------------------------------------------------------ *
+ * Boot. Seed comes from the "seed" query parameter, default 1.        *
+ * Everything runs inside try/catch and any failure is rendered into   *
+ * the page rather than left in the console.                           *
+ * ------------------------------------------------------------------ */
+(function () {
+  'use strict';
+
+  function seedFromUrl() {
+    var m = /[?&]seed=(-?\d+)/.exec(String(window.location.search || ''));
+    var s = m ? parseInt(m[1], 10) : 1;
+    if (!isFinite(s) || s === 0) s = 1;
+    return s;
+  }
+
+  function fatal(where, err) {
+    var box = document.createElement('div');
+    box.id = 'boot-error';
+    var h = document.createElement('h1');
+    h.textContent = 'K2 failed to start: ' + where;
+    box.appendChild(h);
+    var p = document.createElement('pre');
+    p.textContent = (err && err.stack) ? String(err.stack)
+      : String(err && err.message ? err.message : err);
+    box.appendChild(p);
+    var note = document.createElement('p');
+    note.textContent = 'Nothing was simulated. This message is the whole failure, not a summary of it.';
+    box.appendChild(note);
+    document.body.appendChild(box);
+  }
+
+  var K2 = window.K2 = window.K2 || {};
+
+  /* Every module's selfTest, in load order, with one summary line.
+   * opts.skip is an array of module names to leave out - the only caller that
+   * uses it is the on-load run, which can be turned off with ?selftest=0. */
+  K2.runAllSelfTests = function (opts) {
+    opts = opts || {};
+    var skip = opts.skip || [];
+    var names = ['Atmos', 'Weather', 'Hazard', 'Gear', 'Engine', 'Render', 'UI'];
+    var pass = 0, fail = 0, failures = [], byModule = {}, i, n, m, r;
+    for (i = 0; i < names.length; i++) {
+      n = names[i];
+      if (skip.indexOf(n) >= 0) continue;
+      m = K2[n];
+      if (!m || typeof m.selfTest !== 'function') {
+        byModule[n] = { pass: 0, fail: 1, missing: true };
+        fail += 1;
+        failures.push(n + ': module or selfTest missing');
+        continue;
+      }
+      try {
+        r = m.selfTest();
+        byModule[n] = { pass: r.pass.length, fail: r.fail.length };
+        pass += r.pass.length;
+        fail += r.fail.length;
+        for (var j = 0; j < r.fail.length; j++) failures.push(n + ': ' + r.fail[j]);
+      } catch (e) {
+        byModule[n] = { pass: 0, fail: 1, threw: true };
+        fail += 1;
+        failures.push(n + ' threw: ' + (e && e.message ? e.message : e));
+      }
+    }
+    var line = [];
+    for (i = 0; i < names.length; i++) {
+      var b = byModule[names[i]];
+      if (!b) continue;
+      line.push(names[i] + ' ' + b.pass + '/' + (b.pass + b.fail));
+    }
+    if (window.console && console.log) {
+      console.log('K2 self-tests: ' + pass + ' pass, ' + fail + ' fail  |  ' + line.join('  '));
+      for (i = 0; i < failures.length; i++) console.log('  FAIL  ' + failures[i]);
+    }
+    return { pass: pass, fail: fail, failures: failures, byModule: byModule };
+  };
+
+  var seed = seedFromUrl();
+  var game = null;
+
+  try {
+    if (!K2.Engine || typeof K2.Engine.newGame !== 'function') {
+      throw new Error('K2.Engine.newGame is not available - the module scripts did not all load.');
+    }
+    game = K2.Engine.newGame({ seed: seed });
+  } catch (e) {
+    fatal('K2.Engine.newGame({seed: ' + seed + '})', e);
+    return;
+  }
+
+  try {
+    if (!K2.UI || typeof K2.UI.mount !== 'function') {
+      throw new Error('K2.UI.mount is not available - the module scripts did not all load.');
+    }
+    K2.UI.mount(document.getElementById('ui'), game);
+  } catch (e2) {
+    fatal('K2.UI.mount', e2);
+    return;
+  }
+
+  /* The full suite is run on load and its summary printed to the console, but
+   * NOT synchronously: K2.Engine's selfTest includes a Monte Carlo over dozens
+   * of whole seasons and takes about half a minute, which would look like a
+   * hung page if it ran before the first paint. It is deferred just past load,
+   * announced in the log, and can be turned off with ?selftest=0. */
+  var wantTests = !/[?&]selftest=0/.test(String(window.location.search || ''));
+  if (!wantTests) {
+    K2.UI.log('Self-tests skipped: ?selftest=0. Call K2.runAllSelfTests() from the console '
+      + 'or press the SELF-TESTS button.', 'sys');
+  } else {
+    K2.UI.log('Running all seven module self-tests. The page will pause for about half a minute '
+      + 'while the Engine Monte Carlo runs. Load with ?selftest=0 to skip it.', 'sys');
+    window.setTimeout(function () {
+      try {
+        var res = K2.runAllSelfTests();
+        if (res.fail) {
+          K2.UI.log('Self-tests: ' + res.pass + ' pass, ' + res.fail + ' FAIL. See the console.', 'bad');
+          for (var i = 0; i < res.failures.length && i < 12; i++) {
+            K2.UI.log('FAIL  ' + res.failures[i], 'bad');
+          }
+        } else {
+          K2.UI.log('Self-tests: ' + res.pass + ' pass, 0 fail across all seven modules.', 'ok');
+        }
+      } catch (e3) {
+        K2.UI.log('runAllSelfTests threw: ' + (e3 && e3.message ? e3.message : e3), 'bad');
+        if (window.console && console.log) console.log('runAllSelfTests threw: ' + e3);
+      }
+    }, 1200);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1809 @@
+{
+  "_meta": {
+    "title": "K2 Abruzzi Spur equipment and logistics research dossier",
+    "compiled": "2026-07-29",
+    "scope": "Facts only. Every numeric claim carries a source URL. Unknowns are null with a note.",
+    "conventions": {
+      "mass": "kg unless field name says _g (grams)",
+      "currency": "USD unless field name says _eur",
+      "prices_note": "Retail prices are volatile and were captured on 2026-07-29; sale prices noted where the source showed a discount.",
+      "weight_ambiguity_warning": "Boot manufacturers inconsistently publish half-pair vs full-pair weights. Where the source was ambiguous this is flagged in a note rather than guessed."
+    },
+    "route_reference": {
+      "camp_altitudes_m": {
+        "note": "Operators publish materially different altitudes for the same camps. All figures below are as-published; do not treat any single set as canonical.",
+        "madison_mountaineering": {
+          "base_camp_m": 5650,
+          "advanced_base_camp_m": 5300,
+          "c1_m": 6065,
+          "c2_m": 6705,
+          "c3_m": 7254,
+          "c4_m": 7712,
+          "source": "https://madisonmountaineering.com/expedition/k2/",
+          "internal_inconsistency_note": "Madison's own BC dispatch gives K2 BC as 4968 m / 16300 ft, which conflicts with the 5650 m on their expedition page. Source: https://madisonmountaineering.com/update-from-k2-base-camp/"
+        },
+        "seven_summit_treks": {
+          "base_camp_m": 5150,
+          "c4_m": 7950,
+          "c1_m": null,
+          "c2_m": null,
+          "c3_m": null,
+          "note": "SST page names C1-C3 but publishes no altitudes for them.",
+          "source": "https://sevensummittreks.com/page/mt-k2-expedition-8611m.html"
+        },
+        "furtenbach": {
+          "c1_m": 6000,
+          "c2_m": 6600,
+          "c3_m": 7350,
+          "c4_m": 7900,
+          "base_camp_m": null,
+          "source": "https://www.furtenbachadventures.com/en/trips/k2/"
+        },
+        "summit_m": 8611,
+        "source_summit": "https://madisonmountaineering.com/expedition/k2/"
+      },
+      "bottleneck": {
+        "altitude_m": 8200,
+        "angle_deg_min": 50,
+        "angle_deg_max": 60,
+        "serac_exposed_traverse_m": 100,
+        "below_summit_m": 400,
+        "c4_position_note": "Camp 4 sits on a shoulder on almost level ground just below 8000 m.",
+        "fatality_concentration": "13 of the last 14 fatalities on K2 occurred at or near the Bottleneck (AdventureStats, as cited by Wikipedia).",
+        "source": "https://en.wikipedia.org/wiki/Bottleneck_(K2)"
+      }
+    }
+  },
+  "shelter": {
+    "tents": [
+      {
+        "model": "The North Face VE 25",
+        "capacity_persons": 3,
+        "wall_construction": "double wall, dome, DAC poles, poled vestibule, fully taped bucket floor",
+        "weight_total_kg": 4.68,
+        "weight_trail_kg": 4.31,
+        "weight_fastpack_kg": 2.96,
+        "floor_area_m2": 4.5,
+        "packed_size": null,
+        "packed_size_note": "Not published on the TNF product page.",
+        "fabrics": {
+          "fly_denier": "40D nylon ripstop 68 g/m2, 1500 mm PU/silicone",
+          "canopy_denier": "40D nylon ripstop 42 g/m2",
+          "floor_denier": "70D nylon taffeta 87 g/m2, 5000 mm PU"
+        },
+        "cold_spec": "PU port window tested to -51 C (-60 F)",
+        "wind_rating_published": null,
+        "wind_rating_note": "TNF publishes no numeric wind rating for the VE 25.",
+        "price_usd": 830.0,
+        "realistic_use_on_k2": "Classic 8000 m workhorse double-wall. Realistic for BC personal tents and C1-C2 where weight matters less; too heavy and too large a footprint for a C4 assault tent.",
+        "source": "https://www.thenorthface.com/en-us/p/bags-and-gear/camp-shop/mountaineering-829880/ve-25-tent-NF0A8BDT"
+      },
+      {
+        "model": "Mountain Hardwear Trango 2",
+        "capacity_persons": 2,
+        "wall_construction": "double wall, DAC Featherlight NSL poles, bathtub floor, welded fly loops",
+        "weight_packed_kg": 4.28,
+        "weight_minimum_kg": 3.835,
+        "packed_size_cm": [
+          20,
+          61
+        ],
+        "floor_area_m2": 3.7,
+        "vestibule_area_m2": 1.1,
+        "interior_height_cm": 97,
+        "fabrics": {
+          "canopy_denier": "40D nylon ripstop",
+          "fly_denier": "70D nylon ripstop sil/sil 2000 mm",
+          "floor_denier": "70D nylon taffeta 10000 mm"
+        },
+        "wind_rating_published": null,
+        "wind_rating_note": "MHW publishes no numeric wind rating.",
+        "price_usd": 1050.0,
+        "realistic_use_on_k2": "Standard double-wall for C1-C3. Two-person footprint fits the small platforms on the Abruzzi better than a 3-person dome.",
+        "source": "https://www.mountainhardwear.com/p/trango-2-person-tent-2102711.html"
+      },
+      {
+        "model": "Mountain Hardwear EV 2",
+        "capacity_persons": 2,
+        "wall_construction": "single wall with integrated vestibule; internal poles",
+        "weight_measured_kg": 2.21,
+        "weight_measured_note": "4 lb 14 oz measured without stakes by OutdoorGearLab; MHW claimed weight not stated in that review.",
+        "floor_area_m2": 2.88,
+        "floor_area_note": "31 sq ft as reviewed",
+        "length_cm": 267,
+        "length_note": "105 in floor length, unusually long for a single-wall",
+        "fabrics": {
+          "canopy_denier": "30D nylon ripstop 1200 mm PU",
+          "floor_denier": "70D nylon 190T taffeta 10000 mm PU/sil"
+        },
+        "wind_rating_published": null,
+        "wind_performance_qualitative": "Rated by OutdoorGearLab as the second strongest single-wall tent in their test group.",
+        "price_usd": 700.0,
+        "designer_note": "Designed with Ed Viesturs, first American to climb all fourteen 8000 m peaks.",
+        "realistic_use_on_k2": "Single-wall assault tent class: C3-C4. Small footprint, fast pitch, no separate fly to manage in wind.",
+        "source": "https://www.outdoorgearlab.com/reviews/camping-and-hiking/4-season-tent/mountain-hardwear-ev2"
+      },
+      {
+        "model": "Hilleberg Nammatj 2",
+        "capacity_persons": 2,
+        "wall_construction": "double wall tunnel, Kerlon 1800 outer, 2 x 293 cm 10 mm poles",
+        "weight_minimum_kg": 2.3,
+        "weight_packed_kg": 3.0,
+        "packed_size_cm": [
+          51,
+          17
+        ],
+        "inner_tent_area_m2": 2.8,
+        "wind_rating_published": null,
+        "label": "Black Label",
+        "price_usd": null,
+        "price_note": "Not listed on Hilleberg's product page.",
+        "realistic_use_on_k2": "C1-C3. Tunnel geometry needs to be pitched end-on to the wind and needs solid anchors; excellent in sustained storm but not freestanding.",
+        "source": "https://hilleberg.com/eng/tent/black-label-tents/nammatj/"
+      },
+      {
+        "model": "Hilleberg Nammatj 3",
+        "capacity_persons": 3,
+        "wall_construction": "double wall tunnel, Kerlon 1800 outer, 2 x 328 cm 10 mm poles",
+        "weight_minimum_kg": 2.6,
+        "weight_packed_kg": 3.3,
+        "packed_size_cm": [
+          51,
+          18
+        ],
+        "inner_tent_area_m2": 3.4,
+        "wind_rating_published": null,
+        "label": "Black Label",
+        "price_usd": null,
+        "realistic_use_on_k2": "C1-C2 shared tent; heavier per-camp load than the 2 but far better for three bodies plus gear.",
+        "source": "https://hilleberg.com/eng/tent/black-label-tents/nammatj/"
+      },
+      {
+        "model": "Black Diamond Eldorado",
+        "capacity_persons": 2,
+        "wall_construction": "single wall ToddTex, two internal aluminium poles, single door, optional vestibule",
+        "weight_kg": 2.3,
+        "floor_area_m2": null,
+        "floor_area_note": "Not published on BD product page.",
+        "packed_size": null,
+        "peak_height": null,
+        "wind_rating_published": null,
+        "price_usd": 569.97,
+        "price_msrp_usd": 949.95,
+        "geometry_note": "5 cm longer and 8 cm wider than BD's I-Tent.",
+        "realistic_use_on_k2": "C3-C4 assault tent. Internal poles can be pitched from inside, which matters in wind on a small platform.",
+        "source": "https://blackdiamondequipment.com/products/eldorado-tent"
+      },
+      {
+        "model": "Black Diamond Firstlight 2P",
+        "capacity_persons": 2,
+        "wall_construction": "single wall NanoShield polyester, 70D poly floor, internal poles",
+        "weight_kg": 1.16,
+        "floor_area_m2": null,
+        "packed_size": null,
+        "wind_rating_published": null,
+        "price_usd": 549.95,
+        "realistic_use_on_k2": "Lightest credible assault shelter of the group. NanoShield is not fully waterproof and condenses heavily; used for speed ascents and emergency high camps rather than as a multi-night C4.",
+        "caveats": "Listed out of stock; contains PFAS and cannot ship to CA, NY, CO.",
+        "source": "https://blackdiamondequipment.com/products/firstlight-2-person-tent"
+      },
+      {
+        "model": "NEMO Chogori 2P",
+        "capacity_persons": 2,
+        "wall_construction": "double wall, freestanding, external pole structure, 5 x DAC Featherlite NSL poles",
+        "weight_minimum_kg": 3.2,
+        "weight_packed_kg": 3.49,
+        "weight_note": "7 lb 1 oz minimum trail / 7 lb 11 oz packaged as published by REI.",
+        "packed_size_cm": [
+          21.6,
+          45.7
+        ],
+        "floor_area_m2": 3.73,
+        "peak_height_cm": 99,
+        "vestibule_area_m2": [
+          1.09,
+          0.39
+        ],
+        "fabrics": {
+          "floor_denier": "70D PeU nylon 5000 mm",
+          "fly": "sil/sil nylon ripstop 3000 mm"
+        },
+        "wind_rating_published": null,
+        "price_usd": 799.95,
+        "realistic_use_on_k2": "C1-C3 double wall. Named after K2's Balti name (Chogori); marketed at exactly this use case.",
+        "source": "https://www.rei.com/product/252068/nemo-chogori-2p-tent"
+      },
+      {
+        "model": "Samaya 2.0",
+        "capacity_persons": 2,
+        "wall_construction": "single wall, 3 poles, Nanovent 3-layer roof with removable Dyneema composite roof cover, Dyneema composite floor",
+        "weight_measured_kg": 1.64,
+        "weight_minimum_kg": 1.33,
+        "weight_note": "3.61 lb measured with poles/stakes/guylines/stuff sacks, no vestibule; 2.94 lb minimum. OutdoorGearLab measurement.",
+        "packed_size_cm": [
+          15,
+          20
+        ],
+        "floor_area_m2": 2.5,
+        "peak_height_cm": 99,
+        "wind_rating_published": null,
+        "price_usd": 1210.0,
+        "realistic_use_on_k2": "Ultralight single wall for C4 / alpine-style pushes. 2.5 m2 floor is genuinely tight for two in down suits.",
+        "source": "https://www.outdoorgearlab.com/reviews/camping-and-hiking/4-season-tent/samaya2-0"
+      },
+      {
+        "model": "Kailas (expedition tents)",
+        "capacity_persons": null,
+        "weight_kg": null,
+        "price_usd": null,
+        "note": "Kailas is confirmed in use as a K2 base-camp personal tent by Seven Summit Treks, who list 'Yak Mountain or Kailas tent' as the per-member BC tent. No model number, weight, packed size or wind rating was published on any source located.",
+        "source": "https://sevensummittreks.com/page/mt-k2-expedition-8611m.html"
+      }
+    ],
+    "hilleberg_label_system": {
+      "black_label": {
+        "outer_fabric": "Kerlon 1800",
+        "tear_strength_kg": 18,
+        "pole_diameter_mm": 10,
+        "guyline_mm": 3,
+        "intended": "maximum strength, any terrain or weather, above treeline, heavy snow"
+      },
+      "red_label": {
+        "outer_fabric": "Kerlon 1200",
+        "tear_strength_kg": 12,
+        "pole_diameter_mm": 9,
+        "guyline_mm": 3,
+        "intended": "all-season use in less demanding conditions"
+      },
+      "yellow_label": {
+        "outer_fabric": "Kerlon 1000",
+        "tear_strength_kg": 8,
+        "pole_diameter_mm": 9,
+        "guyline_mm": 2,
+        "intended": "lightweight, warmer climates, snow-free; explicitly not for exposed high altitude"
+      },
+      "blue_label": null,
+      "blue_label_note": "No Blue Label exists; Hilleberg's system is three labels.",
+      "source": "https://ultralightoutdoorgear.co.uk/blog/the-hilleberg-label-system-explained/"
+    },
+    "base_camp_infrastructure": {
+      "dome_mess_tent": {
+        "model": "The North Face 2-Meter Dome",
+        "capacity_persons": 8,
+        "weight_kg": 22.61,
+        "floor_area_m2": 15.5,
+        "packed_size_cm": [
+          78.7,
+          50
+        ],
+        "peak_height": null,
+        "pole_material_and_count": null,
+        "fabrics": {
+          "canopy_fly": "100D nylon 100 g/m2, 1500 mm PU/silicone",
+          "floor": "210D nylon 140 g/m2, 1500 mm PU"
+        },
+        "price_usd": 6500.0,
+        "stated_use": "Expedition command centre; TNF cites Everest base camp and Denali.",
+        "source": "https://www.thenorthface.com/en-us/p/bags-and-gear/camp-shop-829877/2-meter-dome-tent-NF0A8AV0"
+      },
+      "what_operators_actually_provide_at_k2_bc": {
+        "seven_summit_treks": {
+          "per_member": "One individual base-camp tent, described as 'Yak Mountain or Kailas tent'",
+          "shared": [
+            "dining tent",
+            "1 kitchen tent",
+            "1 communication tent",
+            "toilet tent",
+            "shower tent"
+          ],
+          "wifi": "Base-camp WiFi included; internet during the trekking phases billed separately.",
+          "source": "https://sevensummittreks.com/page/mt-k2-expedition-8611m.html"
+        },
+        "madison_mountaineering": {
+          "per_member": "Individual 3-person tent at base camp",
+          "shared": [
+            "dining tent",
+            "communications tent",
+            "toilet tent",
+            "shower tent"
+          ],
+          "power": "Lights, heaters and a power source provided in the shared tents.",
+          "source": "https://madisonmountaineering.com/expedition/k2/"
+        },
+        "furtenbach": {
+          "per_member_bc": "One tent per member at base camp",
+          "per_member_high_camps": "One tent per two members on the approach and at high camps",
+          "shared": [
+            "heated common tent",
+            "shower tent"
+          ],
+          "power": "Generator, 2 hours per day",
+          "source": "https://www.furtenbachadventures.com/en/trips/k2/"
+        }
+      },
+      "generalisation_warning": "No source located publishes the number of dome/mess/kitchen tents per team size, or their combined mass and porter count, for K2 BC specifically."
+    },
+    "snow_shelters": {
+      "snow_cave": {
+        "interior_temperature_c": 0,
+        "interior_temperature_claim": "A properly made snow cave can be 0 C or warmer inside even when outside air is -40 C.",
+        "delta_t_c_max_documented": 40,
+        "construction_time_hours": [
+          3,
+          4
+        ],
+        "construction_time_basis": "For a 2-3 person cave.",
+        "snow_depth_required_m": [
+          1.2,
+          1.5
+        ],
+        "wall_roof_thickness_m_min": 0.3,
+        "work_rotation": "Diggers rotate in ~5-minute intervals inside the cave.",
+        "hazards": [
+          "Ice crust forms on the ceiling from exhaled moisture, cutting ventilation and raising suffocation risk; scrape a thin layer off the ceiling each night.",
+          "Entrance drifting shut; keep a ski-pole air hole as backup."
+        ],
+        "source": "https://en.wikipedia.org/wiki/Snow_cave"
+      },
+      "quinzhee": {
+        "definition": "Built from piled and packed snow rather than excavated from a slope.",
+        "construction_time_hours": null,
+        "interior_temperature_c": null,
+        "note": "The Wikipedia snow-cave article distinguishes quinzhee only by construction method; no construction time or thermal figure was sourced. A quinzhee is in any case not a realistic Abruzzi Spur option because the route offers steep ice and rock, not deep flat snowfields to pile.",
+        "source": "https://en.wikipedia.org/wiki/Snow_cave"
+      },
+      "bivouac_sack": {
+        "model": "Rab Storm Bivi",
+        "weight_g": 547,
+        "packed_size_cm": [
+          25,
+          12
+        ],
+        "length_cm": 230,
+        "shoulder_width_cm": 80,
+        "fabric": "40D ripstop nylon PU top, 70D nylon PU-backed base",
+        "hydrostatic_head_mm": 10000,
+        "mvtr_g_m2_24h": 10000,
+        "price_usd": 180.0,
+        "source": "https://rab.equipment/us/storm-bivi-ss22"
+      },
+      "documented_forced_open_bivouacs_above_8000m_on_k2": [
+        {
+          "event": "1986 K2 disaster, Camp IV storm",
+          "camp4_altitude_m": 8000,
+          "days_trapped_at_c4": 3,
+          "days_trapped_note": "Climbers stayed at Camp IV for three days after Julie Tullis died on 6-7 August, then descended on 10 August.",
+          "wind_kmh": 160,
+          "wind_note": "Winds over 160 km/h (99 mph) with heavy snowfall and sub-zero temperatures.",
+          "supplies": "No food and no gas to melt snow into water.",
+          "outcome": "Of the group at Camp IV, only Willi Bauer and Kurt Diemberger survived. Both lost multiple fingers and toes to severe frostbite and were helicopter-evacuated on 16 August.",
+          "season_deaths_total": 13,
+          "source": "https://en.wikipedia.org/wiki/1986_K2_disaster"
+        },
+        {
+          "event": "2008 K2 disaster, Wilco van Rooijen open bivouac",
+          "nights_out": 2,
+          "altitude_m": 8000,
+          "altitude_note": "Stranded around 8000 m, above the Bottleneck and the traverse, after summiting 1 August.",
+          "water_carried_l": 2,
+          "water_note": "Two litres carried to the summit, hot tea then energy drink; ate snow on descent.",
+          "injuries": "Third-degree frostbite on all toes and both feet; blisters on tongue and lips from dehydration.",
+          "outcome": "Descended unroped through whiteout after locating an easier glacier line, then crawled into Camp III where teammates gave him oxygen.",
+          "source": "https://www.nationalgeographic.com/adventure/article/k2-survivor-wilco-van-rooijen"
+        },
+        {
+          "event": "2021 winter, Ali Sadpara / John Snorri / Juan Pablo Mohr",
+          "date": "2021-02-05",
+          "outcome": "Went missing near the Bottleneck (c. 8200 m) and were later declared dead.",
+          "source": "https://en.wikipedia.org/wiki/Bottleneck_(K2)"
+        }
+      ],
+      "survival_pattern_summary": "Across the sourced record, forced open bivouacs above 8000 m on K2 are survivable but never without cost: the two 1986 Camp IV survivors lost multiple digits; the 2008 survivor lost tissue in all toes and both feet. The recurring proximate causes are no water (no fuel to melt snow) and no shelter, not lack of insulation per se."
+    }
+  },
+  "sleep_systems": {
+    "sleeping_bags": [
+      {
+        "model": "Western Mountaineering Bison StormShield (STS) -40",
+        "temp_rating_c": -40,
+        "temp_rating_f": -40,
+        "total_weight_kg": {
+          "6ft": 1.956,
+          "6ft6in": 2.098
+        },
+        "total_weight_note": "4 lb 5 oz (6 ft) and 4 lb 10 oz (6 ft 6 in) as published by REI.",
+        "down_fill_kg": {
+          "6ft": 1.191,
+          "6ft6in": 1.276
+        },
+        "down_fill_note": "2 lb 10 oz and 2 lb 13 oz respectively.",
+        "fill_power": "850+ goose down",
+        "loft_in": 10,
+        "loft_cm": 25.4,
+        "shell": "StormShield (wind and moisture resistant)",
+        "compressed_volume_l": {
+          "6ft": 24.6,
+          "6ft6in": 25.7
+        },
+        "stuff_sack_in": [
+          11,
+          22
+        ],
+        "price_usd": [
+          1400,
+          1440
+        ],
+        "camp_placement": "The -40 class bag is the high-camp / summit-camp bag. On K2 that means C3 and C4.",
+        "source": "https://www.rei.com/product/241891/western-mountaineering-bison-sts-40-sleeping-bag"
+      },
+      {
+        "model": "Western Mountaineering Puma GWS Expedition",
+        "temp_rating_c": null,
+        "total_weight_kg": null,
+        "down_fill_kg": null,
+        "fill_power": null,
+        "loft_in": null,
+        "price_usd": null,
+        "note": "Western Mountaineering's own product page returned HTTP 429 on every attempt; no specs could be sourced. Commonly cited as the -25 F class bag one step below the Bison, but that was not verified against a primary source and is therefore not recorded as fact.",
+        "source": "https://www.westernmountaineering.com/product/puma-gws/"
+      }
+    ],
+    "operator_specified_bag_ratings_for_k2": {
+      "high_altitude_bag": {
+        "rating_f": -40,
+        "rating_c": -40,
+        "requirement": "rated to at least -40 F"
+      },
+      "base_camp_bag": {
+        "rating_f": -20,
+        "rating_c": -29,
+        "requirement": "rated to at least -20 F"
+      },
+      "source": "https://madisonmountaineering.com/expedition/k2/",
+      "note": "Madison Mountaineering's K2 gear list specifies two bags: one for BC, one for the mountain. It does not break the requirement down per camp (C1 vs C2 vs C3 vs C4)."
+    },
+    "bag_rating_by_camp": {
+      "note": "No source located publishes a per-camp sleeping bag rating table for K2 specifically. Operators specify only 'BC bag' and 'high-altitude bag'. Do not fabricate a per-camp table.",
+      "bc": {
+        "rating_f": -20,
+        "source": "https://madisonmountaineering.com/expedition/k2/"
+      },
+      "c1": null,
+      "c2": null,
+      "c3": null,
+      "c4": null,
+      "c1_c4_note": "Covered by the single '-40 F or better' high-altitude bag requirement, source https://madisonmountaineering.com/expedition/k2/"
+    },
+    "sleeping_pads": [
+      {
+        "model": "Therm-a-Rest NeoAir XTherm NXT",
+        "r_value": 7.3,
+        "weight_g": {
+          "regular": 440,
+          "regular_wide": 539,
+          "large": 567
+        },
+        "thickness_in": 3,
+        "thickness_cm": 7.6,
+        "packed_size_in": {
+          "regular": [
+            4.5,
+            9
+          ],
+          "regular_wide": [
+            5,
+            11
+          ],
+          "large": [
+            5,
+            11
+          ]
+        },
+        "fabric": "70D nylon bottom, 30D ripstop nylon top",
+        "price_usd": [
+          229.95,
+          269.95
+        ],
+        "construction": "Triangular Core Matrix with ThermaCapture reflective layers",
+        "source": "https://www.rei.com/product/241037/therm-a-rest-neoair-xtherm-nxt-sleeping-pad"
+      }
+    ],
+    "pad_r_value_physics": {
+      "standard": "ASTM F3340",
+      "definition": "R-value is thermal resistance: how strongly the pad resists conductive heat flow from body to ground. Higher R = lower heat loss.",
+      "test_method": "Pad clamped between a heated plate and a cooled plate; measurements taken at three locations on each of three identical pads and averaged.",
+      "plate_temperatures": null,
+      "plate_temperature_note": "The specific hot-plate and cold-plate temperatures in F3340 were not obtainable from any accessible secondary source; the ASTM standard itself is paywalled.",
+      "units": null,
+      "units_note": "SectionHiker does not state the units; US R-values are conventionally F.ft2.h/BTU, but this was not confirmed by a located source, so it is recorded as unsourced.",
+      "additivity": "R-values of stacked pads add, provided there is no complete air gap between them.",
+      "test_equipment_cost_usd": 50000,
+      "source": "https://sectionhiker.com/new-sleeping-pad-r-value-standard-astm-ff3340/",
+      "snow_camping_thresholds": {
+        "baseline_r_for_snow": 4.8,
+        "layered_example": "Closed-cell foam (R 2) under an air pad (R 4) gives about R 6, described as enough for most glacier conditions.",
+        "practice": "Two pads are standard on snow: a foam pad for redundancy (puncture-proof) plus an inflatable for warmth and comfort.",
+        "source": "https://www.whittakermountaineering.com/blogs/whittaker-mountaineering-blog/guide-to-sleep-systems"
+      },
+      "heat_loss_to_snow_quantified": null,
+      "heat_loss_note": "No source located gives a watts-per-square-metre heat-loss figure as a function of pad R-value against a snow surface at a stated body/snow temperature difference. The qualitative relationship is documented; the quantitative one is not, in the accessible literature."
+    },
+    "down_loft_degradation_from_moisture": {
+      "study_located": "Moisture accumulation in sleeping bags at -7 C and -20 C in relation to cover material and method of use (PubMed 15513717).",
+      "study_numbers_extracted": null,
+      "study_note": "Both PubMed and ResearchGate blocked automated retrieval (reCAPTCHA / HTTP 429). The study exists and is on-topic, but no gram-per-night moisture figures or insulation-loss percentages could be extracted. Do not invent them.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/15513717/",
+      "qualitative_documented": {
+        "primary_limiter": "Moisture, not temperature, is what limits down bag performance on a long expedition.",
+        "hydrophobic_treatments": "Hydrophobic down coatings only delay absorption; once saturated, treated down behaves like untreated down and performance drops sharply.",
+        "cleanliness": "A clean, dry bag lofts higher and warmer than a dirty one.",
+        "progressive_loss_data": null,
+        "progressive_loss_note": "Whittaker explicitly does not publish progressive loft-loss-per-day data.",
+        "source": "https://www.whittakermountaineering.com/blogs/whittaker-mountaineering-blog/guide-to-sleep-systems"
+      },
+      "field_consequence_documented_on_k2": "The 1986 Camp IV group had no gas to melt water; there is no sourced measurement of their bags' loft loss. The documented failure mode in the K2 record is dehydration and lack of shelter, not measured loft collapse."
+    }
+  },
+  "clothing": {
+    "down_suits": [
+      {
+        "model": "Mountain Hardwear Absolute Zero Suit (men's)",
+        "total_weight_g": 1963,
+        "total_weight_note": "4 lb 5.2 oz, size Medium",
+        "insulation_weight_g": 506.7,
+        "insulation_weight_note": "17.9 oz of down",
+        "fill_power": 800,
+        "down_cert": "RDS-certified",
+        "baffle": "box wall",
+        "shell": "Pertex 20D Diamond Fuse ripstop; Pertex 50D reinforcement at elbows, knees, seat, hem; Z-Grav 15D ripstop lining",
+        "price_usd": 849.98,
+        "price_msrp_usd": 1700.0,
+        "features": [
+          "oxygen-mask-compatible collar with stow feature",
+          "insulated fixed low-profile hood with drawcord",
+          "extended underarm vent zippers",
+          "internal suspender system with sternum adjustment"
+        ],
+        "source": "https://www.mountainhardwear.com/p/mens-absolute-zero-suit-1899101.html"
+      },
+      {
+        "model": "Rab Expedition 8000 Suit",
+        "total_weight_g": null,
+        "insulation_weight_g": null,
+        "fill_power": 850,
+        "shell": "Pertex Quantum Pro",
+        "price_usd": 1500.0,
+        "features": [
+          "helmet-compatible hood",
+          "full-length side zips",
+          "multiple pockets"
+        ],
+        "weight_note": "Rab's US product page does not publish a suit weight; only fill power, fabric and price were obtainable.",
+        "source": "https://rab.equipment/us/expedition-8000-suit"
+      }
+    ],
+    "layering_system": {
+      "operator_requirement_k2": "Madison Mountaineering requires a down suit for all climbing above Camp 2.",
+      "source": "https://madisonmountaineering.com/expedition/k2/",
+      "detailed_layer_by_layer_weights": null,
+      "note": "No source located publishes a complete K2 layering system with per-garment weights (base layer / mid / soft shell / hard shell / down suit) in grams. Operator gear lists name the items but omit masses."
+    },
+    "boots": [
+      {
+        "model": "La Sportiva Olympus Mons Cube",
+        "weight_g": 1050,
+        "weight_ambiguity": "La Sportiva's page states '1050 g total (37 oz per pair)'. 37 oz = 1049 g, so the two statements are internally inconsistent about half-pair vs pair. WeighMyRack's page for this boot has an empty weight table. Treat 1050 g as the per-boot (half-pair) figure with ~2100 g per pair as the likely real number, but this is NOT confirmed.",
+        "temp_rating_c": null,
+        "temp_rating_note": "La Sportiva publishes no temperature rating for this boot.",
+        "construction": {
+          "outer": "Stretch Cordura, ultrasonic welding and heat sealing, Corner Zip zipper, water-repellent gusset",
+          "inner": "Dual removable thermal booties: 6 mm PE+EVA single-density foam plus 4 mm PE+EVA",
+          "insulation": "3 mm Carbon Tech honeycomb + 3 mm PrimaLoft Gold Insulation Aerogel",
+          "midsole": "2 mm graded polyurethane for crampon attachment",
+          "sole": "Vibram Litebase + Vibram MorFlex expanded EVA"
+        },
+        "crampon_compatibility": "Automatic/step-in via graded PU midsole",
+        "price_usd": 974.25,
+        "price_msrp_usd": 1299.0,
+        "source": "https://www.lasportivausa.com/olympus-mons-cube.html"
+      },
+      {
+        "model": "Millet Everest Summit GTX",
+        "weight_g_half_pair": 1330,
+        "weight_g_pair": 2660,
+        "weight_note": "WeighMyRack publishes both half-pair and full-pair explicitly; reference size not stated.",
+        "temp_rating_c": -60,
+        "temp_rating_note": "Stated as protection down to -60 C.",
+        "construction": {
+          "upper": "SuperFabric",
+          "liner": "Gore-Tex membrane with PrimaLoft insulation",
+          "midsole": "dual-density EVA",
+          "sole": "Vibram Marmolada Light",
+          "type": "double boot, rigid, integrated gaiter, lock-off lacing"
+        },
+        "price_usd": 925.62,
+        "price_note": "Converted from EUR 850 by the source.",
+        "source": "https://weighmyrack.com/MountaineeringBoot/millet-everest-summit-gtx"
+      },
+      {
+        "model": "Scarpa Phantom 8000 Thermic HD",
+        "weight_g": 1450,
+        "weight_reference_size": 42,
+        "weight_ambiguity": "Scarpa's page gives 1450 g at size 42 without stating half-pair or pair. Scarpa conventionally publishes half-pair, so ~2900 g/pair is the likely reading, but the page does not say so.",
+        "temp_rating_c": null,
+        "temp_rating_note": "Scarpa publishes no temperature rating.",
+        "heating_system": {
+          "total_weight_g": 160,
+          "components": "heated insoles, power banks, charging cable",
+          "runtime_modes_hours": [
+            16,
+            8,
+            4
+          ]
+        },
+        "construction": {
+          "upper": "microfiber, 50% pre-consumer recycled nylon / 50% PU; S-TECH Schoeller gaiter, PFC-free",
+          "insulation": "WinTherm (80% recycled PET); removable ALTITUDE V 8000 liner",
+          "sole": "Gravity Lite, Newflex compound, climbing rubber insert"
+        },
+        "crampon_compatibility": "Automatic crampons",
+        "waterproof_claim": "Marketed as the only 100% waterproof high-altitude boot",
+        "extras": "RECCO reflector",
+        "price_eur": {
+          "sizes_38_46": 1299.0,
+          "sizes_47_48": 1329.0
+        },
+        "source": "https://scarpa.com/products/phantom-8000-thermic-hd-high-altitude-high-attitude-87403-500-1"
+      }
+    ],
+    "mitts": {
+      "models_and_weights": null,
+      "note": "The web-search budget was exhausted before mitt models could be located, and direct product-URL guesses (Outdoor Research Alti II) returned 404. No mitt weights, insulation masses or prices are recorded. This is a genuine gap.",
+      "known_requirement": "Operator gear lists for K2 require expedition mitts, but the Madison page fetch did not enumerate mitt models. Source: https://madisonmountaineering.com/expedition/k2/"
+    },
+    "goggles_vs_glasses": {
+      "data": null,
+      "note": "No sourced comparison of goggles vs glasses for K2 (lens category, VLT percentages, fogging behaviour at altitude, weights) was obtained before the search budget ran out. Not recorded rather than guessed.",
+      "adjacent_documented_fact": "Wilco van Rooijen's 2008 K2 bivouac involved whiteout navigation; the National Geographic account documents frostbite and dehydration injuries but does not attribute any injury to eyewear. Source: https://www.nationalgeographic.com/adventure/article/k2-survivor-wilco-van-rooijen"
+    },
+    "documented_frostbite_incidents_tied_to_gear": [
+      {
+        "event": "1986 K2, Camp IV",
+        "victims": "Willi Bauer and Kurt Diemberger",
+        "injury": "Both lost multiple fingers and toes to severe frostbite; helicopter-evacuated 16 August 1986.",
+        "conditions": "Winds over 160 km/h, heavy snowfall, sub-zero, three days at 8000 m with no food and no gas to melt snow.",
+        "gear_causation": "The documented proximate cause is loss of the ability to hydrate (no fuel) plus prolonged exposure at 8000 m, not a specific garment or boot failure.",
+        "source": "https://en.wikipedia.org/wiki/1986_K2_disaster"
+      },
+      {
+        "event": "2008 K2, Wilco van Rooijen",
+        "injury": "Third-degree frostbite on all toes and both feet; blisters on tongue and lips from dehydration.",
+        "gear_causation": "Two nights in the open at ~8000 m with no tent, no sleeping bag and only 2 L of fluid carried. Injury tracks exposure duration and dehydration, not an identified equipment defect.",
+        "source": "https://www.nationalgeographic.com/adventure/article/k2-survivor-wilco-van-rooijen"
+      },
+      {
+        "event": "K2 winter 2020-21",
+        "injury": "Frostbite reported in some of the Sherpa team.",
+        "gear_causation": "Alan Arnette attributes it to Sherpas 'who perhaps lack the same high-quality gear that the foreign clients have'. This is the single sourced statement linking K2 frostbite to gear quality, and it is explicitly hedged; no named individuals, body parts, temperatures, wind speeds or specific products are given.",
+        "source": "https://www.alanarnette.com/blog/2021/01/02/winter-k2-update-frostbite-in-a-short-weather-window/"
+      }
+    ],
+    "frostbite_gear_failure_gap": "No source located documents a specific product-level failure (e.g. a named boot model, a zip, a mitt) causing a named frostbite case on K2. Claims of that type circulate but were not verifiable here."
+  },
+  "hardware": {
+    "ropes": {
+      "fixing_rope_used_on_k2": {
+        "diameter_mm": null,
+        "total_metres": null,
+        "note": "No source located publishes the diameter or total metreage of fixed rope installed on the Abruzzi Spur. Seven Summit Treks lists only 'group climbing gears, fixed and dynamic rope during the climbing period as required'. Alan Arnette's behind-the-scenes report describes fixing as standard procedure with clean-up every few years but gives no diameter or footage.",
+        "sources": [
+          "https://sevensummittreks.com/page/mt-k2-expedition-8611m.html",
+          "https://www.alanarnette.com/blog/2022/08/10/k2-summer-2022-behind-the-scenes-report/"
+        ]
+      },
+      "representative_static_rope_spec": {
+        "model": "Sterling 9 mm HTP Static",
+        "diameter_mm": 9,
+        "mass_g_per_m": 64,
+        "mass_note": "4.3 lb per 100 ft, which is ~64 g/m.",
+        "mbs_kn": 20.0,
+        "mbs_lbf": 4496,
+        "elongation_pct_at_300lb": 1.6,
+        "elongation_pct_at_10pct_mbs": 2.0,
+        "construction": "polyester core / polyester sheath",
+        "price_usd_range": [
+          162.99,
+          798.99
+        ],
+        "price_note": "Total price by length; per-metre price not published.",
+        "load_implication": "A 200 m reel of 9 mm HTP masses about 12.8 kg, which is a full high-altitude porter load on its own.",
+        "source": "https://sterlingrope.com/9-mm-htp-static-rope/"
+      },
+      "personal_cowstail_rope": {
+        "diameter_mm": 9,
+        "type": "dynamic",
+        "note": "Everest fixed-rope technique guide specifies 9 mm dynamic rope for cowstails.",
+        "source": "https://everestexpedition.co.uk/everest/fixed-ropes"
+      }
+    },
+    "ice_screws": [
+      {
+        "model": "Black Diamond Ultralight Ice Screw",
+        "material": "80% aluminium / 20% steel (aluminium body, steel tip, forged aluminium hanger with two clip-in points)",
+        "strength_kn": 10,
+        "strength_lbf": 2248,
+        "price_usd": 109.95,
+        "weight_g_by_length_cm": {
+          "13": 74,
+          "16": 81,
+          "19": 89,
+          "22": 96
+        },
+        "weight_10cm_g": null,
+        "weight_10cm_note": "10 cm appears in the image gallery but BD publishes no weight for it.",
+        "comparison": "45% lighter than BD Express screws.",
+        "source": "https://blackdiamondequipment.com/products/ultralight-ice-screw"
+      },
+      {
+        "model": "Black Diamond Express Ice Screw",
+        "material": "90% steel / 10% aluminium",
+        "strength_kn": 10,
+        "strength_lbf": 2248,
+        "price_usd": 99.95,
+        "weight_g_by_length_cm": {
+          "10": 121,
+          "13": 138,
+          "16": 146,
+          "19": 159,
+          "22": 175
+        },
+        "source": "https://blackdiamondequipment.com/products/express-ice-screw"
+      }
+    ],
+    "snow_protection": {
+      "picket_strengths_measured": {
+        "top_clipped_vertical_soft_snow": {
+          "lbf": 500,
+          "kn": 2.0,
+          "snow_condition": "snow soft enough to accept one gloved finger"
+        },
+        "mid_clipped_vertical": {
+          "lbf": 1500,
+          "kn": 6.7
+        },
+        "t_slot_buried_deadman": {
+          "lbf": 1500,
+          "kn": 6.7,
+          "burial_depth_cm": 60
+        },
+        "field_test_for_placement_choice": "If it takes 10+ solid hammer strikes to drive the picket to its deepest hole the snow is firm enough for a vertical placement; fewer strikes means build a T-slot instead.",
+        "attribution": "Strength figures attributed to Mark Smiley; the article cites Bogie and Fortini, 'Snow Anchors for Belaying and Rescue', International Snow Science Workshop 2010, for the underlying test data.",
+        "source": "https://www.alpinesavvy.com/blog/snow-anchors-vertical-picket-or-buried-deadman"
+      },
+      "picket_weights_g": null,
+      "picket_weight_note": "Weights for specific pickets (MSR 60 cm/90 cm, SMC 24 in I-beam, Mountain Equipment Expedition) could not be sourced: SMC's page was robots-disallowed and Mountain Equipment's product page did not render. This is a gap; the mid-clip vs top-clip strength difference above is the decision-relevant part and is sourced."
+    },
+    "rock_protection_on_the_abruzzi": {
+      "specific_rack": null,
+      "note": "No source located publishes an item-level rock rack for the Abruzzi Spur (House's Chimney, Black Pyramid). Madison Mountaineering states only that the expedition supplies 'all forms of rock, ice, and snow protection'. Nut and cam weights per unit were not researched because no sourced list of what is actually placed there exists.",
+      "source": "https://madisonmountaineering.com/expedition/k2/"
+    },
+    "ascenders": [
+      {
+        "model": "Petzl Ascension (handled ascender)",
+        "weight_g": 165,
+        "rope_diameter_mm": [
+          8,
+          13
+        ],
+        "certification": "CE EN 567, UIAA, NFPA 2500 Technical Use",
+        "breaking_strength": null,
+        "breaking_strength_note": "Not published on the Petzl product page.",
+        "price_usd": 99.95,
+        "source": "https://www.petzl.com/US/en/Sport/Ascenders/ASCENSION"
+      }
+    ],
+    "descenders": [
+      {
+        "model": "Petzl Reverso",
+        "weight_g": 57,
+        "rope_diameter_mm": {
+          "single": [
+            8.5,
+            11
+          ],
+          "half": [
+            7.1,
+            9.2
+          ],
+          "twin": [
+            6.9,
+            9.2
+          ]
+        },
+        "certification": "EN 15151-2, UIAA",
+        "price_usd": 49.95,
+        "source": "https://www.petzl.com/US/en/Sport/Belay-devices-and-descenders/REVERSO"
+      }
+    ],
+    "harnesses": [
+      {
+        "model": "Petzl Altitude",
+        "weight_g_by_size": {
+          "S/M": 150,
+          "M/L": 160,
+          "L/XL": 170
+        },
+        "certification": "CE EN 12277 type C, UIAA",
+        "materials": "nylon, polyester, high-modulus polyethylene, aluminium; WIREFRAME construction",
+        "features": "two gear loops with silicone-lined retainers for ice screws; single tie-in point; can be put on over skis or crampons",
+        "price_usd": 119.95,
+        "source": "https://www.petzl.com/US/en/Sport/Harnesses/ALTITUDE"
+      }
+    ],
+    "crampons": [
+      {
+        "model": "Petzl Sarken",
+        "category": "technical / mountaineering hybrid, 12 point",
+        "weight_g_per_pair": {
+          "with_FIL": 875,
+          "with_FIL_FLEX": 905
+        },
+        "materials": "steel, stainless steel, aluminium, nylon",
+        "binding": "LEVERLOCK UNIVERSEL",
+        "boot_size_range": [
+          36,
+          50
+        ],
+        "certification": "CE EN 893, UKCA, UIAA",
+        "price_usd": 249.95,
+        "source": "https://www.petzl.com/US/en/Sport/Crampons/SARKEN"
+      },
+      {
+        "model": "Grivel G12 (LT)",
+        "category": "general mountaineering, 12 steel points",
+        "weight_g_per_pair": 861,
+        "materials": "steel frame, front and rear antibott",
+        "binding_options": [
+          "COM",
+          "Dual",
+          "New Matic (NM)",
+          "New Classic (NC)"
+        ],
+        "certification": "CE EN 893, UIAA 153",
+        "price_eur": 180,
+        "source": "https://grivel.com/products/g12"
+      }
+    ],
+    "ice_axes_and_tools": [
+      {
+        "model": "Petzl Summit",
+        "type": "classic mountaineering axe",
+        "weight_g_by_length_cm": {
+          "52": 360,
+          "59": 380,
+          "66": 400
+        },
+        "materials": "hot-forged steel pick and adze, aluminium 7075 shaft",
+        "certification": "CE, UIAA, UKCA",
+        "price_usd": 164.95,
+        "includes": "pick and spike protective caps",
+        "source": "https://www.petzl.com/US/en/Sport/Ice-axes/SUMMIT"
+      }
+    ],
+    "helmets": [
+      {
+        "model": "Petzl Sirocco",
+        "weight_g_by_size": {
+          "S/M": 160,
+          "M/L": 170
+        },
+        "head_circumference_cm": {
+          "S/M": [
+            48,
+            58
+          ],
+          "M/L": [
+            53,
+            61
+          ]
+        },
+        "construction": "polycarbonate shell over EPP lateral foam and EPS top foam, polyester webbing",
+        "certification": "CE EN 12492, UIAA",
+        "price_usd": 169.95,
+        "source": "https://www.petzl.com/US/en/Sport/Helmets/SIROCCO"
+      }
+    ]
+  },
+  "stoves_and_fuel": {
+    "stoves": [
+      {
+        "model": "MSR Reactor Stove System",
+        "system_weight_oz": 15.1,
+        "system_weight_g": 428,
+        "system_weight_note": "OutdoorGearLab measured 15.1 oz including stove, pot, lid and bag; the size tested is not stated in the extract.",
+        "boil_time_0_5l_s": 119,
+        "boil_time_0_5l_note": "1 min 59 s for 0.5 L, measured.",
+        "boil_time_1l": null,
+        "boil_time_1l_note": "Not measured in the review; only the half-litre time is given.",
+        "fuel_per_0_5l_boil_oz": 0.25,
+        "fuel_per_0_5l_boil_g": 7.1,
+        "fuel_per_1l_extrapolated_oz": 0.5,
+        "fuel_per_1l_extrapolated_g": 14.2,
+        "fuel_extrapolation_caveat": "The 1 L figure is the reviewer's linear extrapolation, not a measurement.",
+        "wind_resistance_score": "9.2/10 in OutdoorGearLab's rubric; radiant burner is fully enclosed by the heat exchanger.",
+        "snow_melting_quantified": null,
+        "snow_melting_note": "Reviewers describe faster snow melt than any other option tested but publish no snow-melt measurement.",
+        "price_usd": 270.0,
+        "source": "https://www.outdoorgearlab.com/reviews/camping-and-hiking/backpacking-stove/msr-reactor"
+      },
+      {
+        "model": "Jetboil",
+        "data": null,
+        "note": "No Jetboil specification page was fetched before the search budget was exhausted. No weights, boil times or fuel figures are recorded."
+      },
+      {
+        "model": "Kovea",
+        "data": null,
+        "note": "Not sourced."
+      },
+      {
+        "model": "Hanging stove systems",
+        "data": null,
+        "note": "MSR and Jetboil both sell hanging kits; no weight or price was sourced. Not recorded."
+      }
+    ],
+    "fuel_chemistry_and_cold_performance": {
+      "boiling_points": {
+        "propane_c": -42,
+        "propane_f": -44,
+        "isobutane_c": -12,
+        "isobutane_f": 11,
+        "n_butane_c": -1,
+        "n_butane_f": 30
+      },
+      "msr_isopro_blend": "20% propane / 80% isobutane; manufacturing tolerance allows up to 6% n-butane but it typically falls below 2%.",
+      "physical_consequence": "A fuel component cannot vaporise below its boiling point. Below about -12 C the isobutane fraction stops contributing meaningful vapour pressure, so an 80/20 canister progressively enriches in the component that will not boil. At C2-C4 ambient temperatures on K2 this is the dominant failure mode for canister stoves.",
+      "partial_canister_penalty": null,
+      "partial_canister_note": "MSR describes the mechanism qualitatively (propane burns off preferentially, leaving an isobutane-rich residue with lower vapour pressure) but publishes no quantified performance-loss figure.",
+      "lowest_usable_canister_temperature": null,
+      "lowest_usable_note": "MSR publishes no numeric threshold. Not recorded.",
+      "liquid_fuel_crossover_recommendation": null,
+      "liquid_fuel_note": "MSR's canister-fuel article gives no explicit temperature at which they recommend switching to liquid fuel. The physical argument (white gas is pressurised by a pump, not by its own vapour pressure, so it is temperature-independent) is standard but was not sourced with a number here.",
+      "source": "https://cascadedesigns.com/blogs/msr-gear-guides/ins-outs-canister-fuels"
+    },
+    "snow_melting_physics": {
+      "note": "The following are standard physical constants used to compute the energy cost of melting snow. Values are stated as the accepted SI figures; the altitude-dependent boiling points are sourced.",
+      "latent_heat_of_fusion_of_water_kj_per_kg": 334,
+      "latent_heat_source_note": "334 kJ/kg is the figure used in the search framing and is the conventional value (more precisely 333.55 kJ/kg at 0 C). No single located page was fetched that states it, so treat as textbook constant rather than a sourced claim.",
+      "specific_heat_of_water_kj_per_kg_k": 4.186,
+      "specific_heat_source_note": "Textbook constant; not fetched from a located page.",
+      "specific_heat_of_ice_kj_per_kg_k": 2.1,
+      "worked_energy_budget_per_litre": {
+        "assumption": "1 L of water = 1 kg. Snow starting at -20 C.",
+        "step1_warm_snow_to_0c_kj": 42.0,
+        "step1_calc": "2.1 kJ/kg.K x 20 K x 1 kg",
+        "step2_melt_kj": 334.0,
+        "step2_calc": "334 kJ/kg x 1 kg",
+        "step3_heat_water_0c_to_boiling_kj": {
+          "c2_6705m_boil_78_1c": 326.9,
+          "c3_7254m_boil_76_5c": 320.2,
+          "c4_7712m_boil_75_2c": 314.8,
+          "calc": "4.186 kJ/kg.K x (T_boil - 0) x 1 kg using the altitude-depressed boiling points below"
+        },
+        "total_kj_per_litre_to_boiling": {
+          "c2": 702.9,
+          "c3": 696.2,
+          "c4": 690.8
+        },
+        "total_kj_per_litre_to_drinkable_60c": 627.2,
+        "key_insight": "Melting dominates. Of ~700 kJ/L, 334 kJ (48%) is the phase change alone and only ~45% is sensible heating of the liquid. Reducing target temperature from boiling to 60 C saves only about 10% of total energy; there is no way to economise around the latent heat.",
+        "stove_efficiency_not_sourced": "No source located gives a field thermal efficiency for the Reactor at altitude, so kJ cannot be converted to grams of gas from first principles here. The empirical route is the measured 7.1 g per 0.5 L boil (~14 g/L) from OutdoorGearLab, which was measured at unstated low altitude and from liquid water, not snow.",
+        "source_status": "DERIVED, not measured. Inputs: latent heat of fusion 334 kJ/kg and specific heats 4.186 / 2.1 kJ/kg.K are textbook constants not fetched from a located page; the altitude-depressed boiling points are sourced to https://www.engineeringtoolbox.com/boiling-points-water-altitude-d_1344.html. The arithmetic combining them is this dossier's own, and every step is shown so it can be checked."
+      },
+      "altitude_depressed_boiling_points_c": {
+        "5486m": 81.8,
+        "5639m": 81.3,
+        "6020m": 80.2,
+        "6096m": 79.9,
+        "6706m": 78.1,
+        "7010m": 77.2,
+        "7163m": 76.8,
+        "7315m": 76.3,
+        "7468m": 75.9,
+        "7620m": 75.4,
+        "7772m": 75.0,
+        "7925m": 74.5,
+        "8077m": 74.1,
+        "8230m": 73.7,
+        "8534m": 72.8,
+        "8687m": 72.4,
+        "source": "https://www.engineeringtoolbox.com/boiling-points-water-altitude-d_1344.html",
+        "camp_interpolations": {
+          "k2_bc_5150m_approx_c": 82.9,
+          "k2_bc_note": "Interpolated between tabulated rows; not a directly tabulated value.",
+          "c1_6065m_approx_c": 80.0,
+          "c2_6705m_c": 78.1,
+          "c3_7254m_approx_c": 76.5,
+          "c4_7712m_approx_c": 75.2,
+          "c4_sst_7950m_approx_c": 74.4,
+          "summit_8611m_approx_c": 72.6,
+          "interpolation_caveat": "Values marked approx are linear interpolations between adjacent tabulated altitudes from the same source table.",
+          "c4_interpolation_math": "Table gives 7620 m -> 75.4 C and 7772 m -> 75.0 C; linear interpolation at 7712 m gives 75.2 C."
+        },
+        "cooking_consequence": "At C4 water boils around 75 C. Rehydrating freeze-dried food and killing pathogens both degrade; boiling is no longer a sterilisation guarantee and pasta/rice will not cook properly."
+      }
+    },
+    "measured_fuel_consumption": {
+      "sea_level_vs_altitude_comparison": {
+        "at_150m_500ft": {
+          "volume_boiled_qt": 3,
+          "volume_boiled_l": 2.84,
+          "time_min": 8.0,
+          "fuel_oz": 0.833,
+          "fuel_g": 23.6
+        },
+        "at_3048m_10000ft": {
+          "volume_boiled_qt": 3,
+          "volume_boiled_l": 2.84,
+          "time_min": 7.33,
+          "fuel_oz": 0.763,
+          "fuel_g": 21.6
+        },
+        "per_4_quarts": {
+          "at_500ft_oz": 1.11,
+          "at_10000ft_oz": 1.02
+        },
+        "counterintuitive_result": "Less fuel and less time at 10000 ft than at 500 ft, because the boiling point is lower so less sensible heat is required. This is boiling liquid water, not melting snow, and it says nothing about the far larger latent-heat cost of snow.",
+        "bottle_duration": {
+          "11oz_bottle_days": [
+            9,
+            10
+          ],
+          "20oz_bottle_days": [
+            18,
+            20
+          ]
+        },
+        "source": "https://www.summitpost.org/fuel-consumption-how-much-fuel-to-bring/754460"
+      },
+      "gas_per_person_per_day_at_c2_to_c4": null,
+      "gas_per_person_per_day_note": "This is the single most requested number and it could not be sourced. The UKClimbing forum thread on gas usage for melting snow returned HTTP 402, and no operator publishes a per-person-per-day gas allowance for K2 high camps. Do not guess. What IS sourceable: the physics (~700 kJ per litre of water from -20 C snow at C4) and one empirical liquid-water datapoint (~14 g gas per litre boiled at low altitude). Any per-day figure must be derived, flagged as derived, and validated against real logistics data before use."
+    }
+  },
+  "oxygen_systems": {
+    "bottles": [
+      {
+        "family": "Poisk (NPO Poisk, Russia)",
+        "water_volume_l_options": [
+          3,
+          4
+        ],
+        "water_volume_source": "http://en.poisk-ltd.com/goods/climbers/climbers_25.html",
+        "gas_capacity_l_stp": 720,
+        "gas_capacity_basis": "Stated for a 3 L bottle.",
+        "pressure_bar": 320,
+        "pressure_conflict_warning": "The 320 bar and 720 L figures from mounteverest.net are not mutually consistent: 3 L water volume x 320 bar would be ~960 L of gas at STP, whereas 3 L x 240 bar = 720 L. One of the two published numbers is wrong. The 720 L capacity is the figure that reconciles with the duration table below (720 L / 1 L.min-1 = 720 min = 12 h), so treat 720 L as the reliable number and 320 bar as suspect.",
+        "weight_full_kg": 2.6,
+        "weight_full_note": "Approximate, for the 3 L bottle.",
+        "oxygen_mass_g": 1060,
+        "oxygen_mass_note": "Of the 2.6 kg, about 1060 g is the oxygen itself.",
+        "weight_empty_kg": 1.54,
+        "weight_empty_derivation": "Derived as 2.6 kg minus 1.06 kg of gas; not independently published.",
+        "source": "https://www.mounteverest.net/expguide/oztech.htm"
+      },
+      {
+        "family": "Poisk complete system (bottle + regulator + mask)",
+        "system_weight_kg": 3.5,
+        "system_weight_note": "7.7 lb for the complete Poisk system.",
+        "regulator_increment_l_per_min": 0.25,
+        "regulator_max_l_per_min": 4,
+        "duration_at_2lpm_hours": 6,
+        "source": "https://www.alanarnette.com/2013/08/19/oxygen-on-everest-reviewing-the-options/"
+      },
+      {
+        "family": "Summit Oxygen",
+        "regulator_increment_l_per_min": 0.5,
+        "mask_sizes": 3,
+        "mask_sizes_note": "Three mask sizes offered as of the 2014 season.",
+        "distinguishing_feature": "In-line flow indicator, which the TopOut masks of that era lacked.",
+        "capacity_l": null,
+        "pressure_bar": null,
+        "weight_kg": null,
+        "spec_note": "Summit Oxygen's own product pages returned HTTP 403; no cylinder capacity, pressure or weight could be sourced.",
+        "source": "https://www.alanarnette.com/2013/08/19/oxygen-on-everest-reviewing-the-options/"
+      },
+      {
+        "family": "TopOut",
+        "design_2013_change": "Flow indicator/controller moved off the regulator into an in-line device within the delivery tube.",
+        "reservoir_design": "Uses a reservoir (plastic-bottle-equivalent volume) so that a variable oxygen flow can be buffered and inhaled in a bolus rather than wasted during exhalation.",
+        "capacity_l": null,
+        "weight_kg": null,
+        "price_usd": null,
+        "spec_note": "No TopOut cylinder or mask weights were sourced.",
+        "source": "https://www.alanarnette.com/2013/08/19/oxygen-on-everest-reviewing-the-options/"
+      },
+      {
+        "family": "IMG custom cylinders",
+        "duration_at_3lpm_hours": 10,
+        "development_start_year": 1991,
+        "note": "10 hours at 3 L/min implies ~1800 L of usable gas, i.e. a substantially larger cylinder than the Poisk 3 L.",
+        "source": "https://www.alanarnette.com/2013/08/19/oxygen-on-everest-reviewing-the-options/"
+      }
+    ],
+    "duration_table_3l_poisk_720l": {
+      "1_lpm_hours": 12,
+      "2_lpm_hours": 6,
+      "3_lpm_hours": 4,
+      "4_lpm_hours": 3,
+      "safety_ceiling": "Flow should not exceed 4 L/min due to oxygen toxicity risk.",
+      "source": "https://www.mounteverest.net/expguide/oztech.htm"
+    },
+    "masks_and_regulators": {
+      "mask_heritage": "Climbing masks were originally developed for Russian fighter pilots.",
+      "documented_failure_mode": "Masks tend to clog with ice in extreme cold; the rubber parts must be squeezed roughly every 30 minutes to clear them.",
+      "regulator_mounting": "Regulators mount on top of the bottle. Newer POISK models relocate the pressure gauge onto the hose near the chest so it can be read without removing the pack.",
+      "hose_hazard": "Hoses must be routed carefully to avoid crampon damage.",
+      "topout_vs_poisk_mask_difference": "TopOut uses a reservoir/economiser design that buffers continuous flow so more of the delivered gas is actually inhaled; Poisk's design is the older direct-flow fighter-pilot lineage. Poisk also offers an economiser and an optional manometer plus a cross-shaped junction fitting for up to four masks off one bottle.",
+      "sources": [
+        "https://www.mounteverest.net/expguide/oztech.htm",
+        "https://www.alanarnette.com/2013/08/19/oxygen-on-everest-reviewing-the-options/",
+        "http://en.poisk-ltd.com/goods/climbers/climbers_25.html"
+      ],
+      "mask_weights_g": null,
+      "mask_weight_note": "No mask or regulator weights in grams were obtainable from any located source. Genuine gap."
+    },
+    "k2_specific_allocation": {
+      "seven_summit_treks": {
+        "bottles_per_member": 5,
+        "bottle_size_l": 4,
+        "bottles_per_high_altitude_sherpa": 2,
+        "sherpa_ratio": "1 government-licensed Nepalese Sherpa per member",
+        "sherpa_summit_bonus_usd_min": 2000,
+        "source": "https://sevensummittreks.com/page/mt-k2-expedition-8611m.html"
+      },
+      "furtenbach": {
+        "provision": "Oxygen available for each member; oxygen package with rental mask and regulator plus bottles for the summit push.",
+        "bottles_per_member": null,
+        "flow_rates": null,
+        "note": "Furtenbach does not publish bottle counts, sizes or flow rates on the public trip page.",
+        "sherpa_ratio": "1 Nepalese climbing Sherpa per member",
+        "source": "https://www.furtenbachadventures.com/en/trips/k2/"
+      },
+      "madison": {
+        "provision": "Plenty of oxygen for all climbers and Sherpas, plus oxygen mask and regulator; no counts published.",
+        "source": "https://madisonmountaineering.com/expedition/k2/"
+      },
+      "bottle_cost_usd": 600,
+      "bottle_cost_note": "Per-bottle cost cited for the 2022 K2 season.",
+      "bottle_cost_source": "https://www.alanarnette.com/blog/2022/08/10/k2-summer-2022-behind-the-scenes-report/",
+      "caches_at_c3_c4_bottleneck": null,
+      "cache_note": "No source located documents the number of bottles cached at C3, C4 or the Bottleneck on K2. Alan Arnette's 2022 behind-the-scenes report gives per-bottle cost but no cache locations or quantities. This is a real gap; the 5-bottles-per-member figure from SST is the only sourced quantity and it is an allocation, not a cache map."
+    },
+    "usage_context": {
+      "share_of_everest_climbers_using_o2_pct": 97.1,
+      "everest_no_o2_summits": "Fewer than 100 of over 6500 summits achieved without supplemental oxygen at any point.",
+      "source": "https://www.alanarnette.com/2013/08/19/oxygen-on-everest-reviewing-the-options/",
+      "historic_system_weights": {
+        "finch_1922_kg": 15,
+        "finch_1922_lb": 33,
+        "hillary_norgay_1953_kg": 10,
+        "hillary_norgay_1953_lb": 22,
+        "source": "https://www.alanarnette.com/2013/08/19/oxygen-on-everest-reviewing-the-options/"
+      }
+    }
+  },
+  "communications_and_navigation": {
+    "satellite_devices": [
+      {
+        "model": "Garmin inReach Mini 2",
+        "battery": {
+          "type": "rechargeable built-in lithium-ion",
+          "capacity_mah": 1250
+        },
+        "operating_temperature_c": [
+          -20,
+          60
+        ],
+        "charging_temperature_c": [
+          0,
+          45
+        ],
+        "charging_constraint_significance": "Charging is only permitted at 0 C and above. At K2 high camps that means the device must be warmed inside a suit or bag before it will accept charge, and a solar panel in ambient cold will not charge it.",
+        "water_rating": "IEC 60529 IPX7 (1 m for 30 minutes)",
+        "weight_g": null,
+        "dimensions": null,
+        "battery_life_by_mode": null,
+        "spec_gap_note": "The Garmin specifications page section fetched does not include weight, dimensions or per-mode battery life.",
+        "source": "https://www8.garmin.com/manuals/webhelp/GUID-802DEF62-EBB2-463C-8C51-C58FB29F89E3/EN-US/GUID-5D201E16-5AA1-4AB7-8BAA-9C5786B518FE.html"
+      }
+    ],
+    "documented_use_at_k2": {
+      "base_camp_2023": {
+        "base_camp_altitude_m": 4968,
+        "base_camp_altitude_ft": 16300,
+        "base_camp_altitude_conflict": "This conflicts with Madison's own expedition page figure of 5650 m. Flagged, not resolved.",
+        "starlink": "Not working. The dispatch reports that service to Pakistan had recently been disabled.",
+        "primary_methods": [
+          "satellite phones",
+          "Garmin inReach"
+        ],
+        "concordia_cell_tower": "A tower installed at Concordia (4570 m) two years prior was non-functional during this expedition.",
+        "source": "https://madisonmountaineering.com/update-from-k2-base-camp/"
+      },
+      "operator_bc_connectivity": {
+        "seven_summit_treks": "Base-camp WiFi included in the package; internet during the trekking phases billed separately.",
+        "source": "https://sevensummittreks.com/page/mt-k2-expedition-8611m.html"
+      },
+      "insurance_linked_requirement": "The Pakistan helicopter-rescue system expects climbers to carry inReach devices and to maintain a competent home-based support team.",
+      "insurance_source": "https://www.ukclimbing.com/articles/features/helicopter_rescue_in_pakistan_-_the_past_present+future-11177"
+    },
+    "radios": {
+      "vhf_provision": "Madison Mountaineering supplies VHF radios for all members as part of the group equipment.",
+      "source": "https://madisonmountaineering.com/expedition/k2/",
+      "models_and_weights": null,
+      "model_note": "No specific radio model, weight, output power or battery capacity used on K2 could be sourced. Searches for Kenwood/Motorola expedition use returned only generic retail listings. Genuine gap."
+    },
+    "battery_performance_in_cold": {
+      "li_ion_capacity_at_minus_20c_pct": 50,
+      "li_ion_capacity_at_minus_20c_quote": "At -20 C most batteries are at about 50 percent performance level.",
+      "li_ion_capacity_at_0c_pct": null,
+      "li_ion_capacity_at_minus_10c_pct": null,
+      "li_ion_capacity_at_minus_30c_pct": null,
+      "granularity_note": "Battery University's figure 1 shows a full discharge-curve family but the text only quantifies -20 C. Intermediate values were not extractable.",
+      "specialty_li_ion_min_temp_c": -40,
+      "specialty_note": "Specialty Li-ion can operate to -40 C but only at a reduced discharge rate.",
+      "charging_prohibition_below_0c": "Charging below 0 C is prohibited due to lithium plating.",
+      "alkaline_vs_lithium_primary": null,
+      "alkaline_note": "No comparative alkaline vs lithium-primary cold data in the source.",
+      "source": "https://www.batteryuniversity.com/article/bu-502-discharging-at-high-and-low-temperatures/"
+    },
+    "weather_forecasting_reality": {
+      "documented_facts": null,
+      "note": "No source located quantifies forecast skill for K2 (e.g. named forecasters, model resolution, lead time, hit rate). What is sourced is the operational consequence: the 1986 disaster involved climbers caught by a storm with winds over 160 km/h at 8000 m for three days (source https://en.wikipedia.org/wiki/1986_K2_disaster), and helicopter rescue is impossible in cloud or poor visibility (source https://www.ukclimbing.com/articles/features/helicopter_rescue_in_pakistan_-_the_past_present+future-11177). The forecasting-skill question itself remains unsourced."
+    }
+  },
+  "food": {
+    "energy_requirements": {
+      "daily_need_formula": "Sea-level basal metabolic rate multiplied by 2.2 to 2.3.",
+      "snacking_target_kcal_per_2h": [
+        200,
+        300
+      ],
+      "source": "https://uphillathlete.com/expedition-nutrition-tips",
+      "alternative_claim_kcal_per_day": [
+        8000,
+        10000
+      ],
+      "alternative_claim_note": "Alpenglow reports 'people say to eat 8000-10000 calories per day, which is 5 times what you burn at home'. This is reported as hearsay by the source itself and is far above the BMR x 2.2-2.3 formula (which for a 75 kg male gives roughly 3800-4000 kcal/day). The two figures are not reconcilable; treat the multiplier formula as the defensible one.",
+      "alternative_source": "https://alpenglowexpeditions.com/blog/food-on-everest-what-to-eat-and-how-it-gets-to-the-mountain",
+      "metabolic_uplift_pct": 10,
+      "metabolic_uplift_note": "Metabolism rises about 10% at altitude from mere existence.",
+      "metabolic_source": "https://www.mounteverest.net/expguide/food.htm"
+    },
+    "weight_loss_on_expedition": {
+      "typical_loss_kg": [
+        5,
+        10
+      ],
+      "typical_loss_lb": [
+        10,
+        20
+      ],
+      "loss_note": "Typical expedition weight loss despite eating substantial amounts.",
+      "source": "https://www.mounteverest.net/expguide/food.htm",
+      "body_fat_loss_pct": [
+        10,
+        15
+      ],
+      "body_fat_note": "Climbers traditionally lose 10-15% of body fat on Everest; Alpenglow claims their rapid-ascent teams lose less due to shorter altitude exposure.",
+      "body_fat_source": "https://alpenglowexpeditions.com/blog/food-on-everest-what-to-eat-and-how-it-gets-to-the-mountain",
+      "body_composition_outcome": "Climbers typically return weaker, with higher body fat percentage and reduced muscle mass, after significant muscle mass loss.",
+      "outcome_source": "https://uphillathlete.com/expedition-nutrition-tips"
+    },
+    "appetite_and_palatability": {
+      "appetite_decline_onset_m": [
+        3000,
+        4000
+      ],
+      "near_universal_anorexia_above_m": 5000,
+      "quote": "Above 3000 to 4000 metres, appetite declines. Above 5000 metres, hypoxic-induced anorexia is nearly universal.",
+      "above_7000m_specific_data": null,
+      "above_7000m_note": "Uphill Athlete references symptoms above 7000 m but publishes no specific data for that threshold. The requested 'documented appetite/palatability problems above 7000 m' as a quantified finding could not be sourced; the sourced threshold is 5000 m for near-universal anorexia, which already covers everything above K2 base camp.",
+      "source": "https://uphillathlete.com/expedition-nutrition-tips",
+      "digestion_constraint": "At altitude digestion is impaired because blood is prioritised to essential organs. Practice is to emphasise simple carbohydrates and sugars that break down easily rather than protein; most protein is eaten at base camp.",
+      "digestion_source": "https://alpenglowexpeditions.com/blog/food-on-everest-what-to-eat-and-how-it-gets-to-the-mountain",
+      "palatability_rule": "Bring familiar foods; unfamiliar tastes should be avoided at altitude.",
+      "palatability_source": "https://www.mounteverest.net/expguide/food.htm"
+    },
+    "calorie_density": {
+      "macadamia_nuts_kcal_per_100g": 700,
+      "macadamia_kcal_per_g": 7.0,
+      "brazil_nuts_kcal_per_100g": 680,
+      "brazil_kcal_per_g": 6.8,
+      "expedition_porridge_kcal_per_serving": 650,
+      "freeze_dried_meal_kcal_per_portion": [
+        800,
+        1000
+      ],
+      "freeze_dried_weight_g": null,
+      "freeze_dried_weight_note": "Uphill Athlete recommends 800-1000 kcal portions but publishes no pouch weight, so kcal/g for freeze-dried meals cannot be computed from this source. Expedition Foods' 1000 kcal range exists but its pouch weights were not fetched before the search budget was exhausted.",
+      "physical_ceiling_note": "Pure fat is 9 kcal/g; a nut-based snack at 7 kcal/g is close to the practical maximum for real food. A dry freeze-dried pouch is typically well below this because of its carbohydrate fraction.",
+      "source": "https://uphillathlete.com/expedition-nutrition-tips"
+    },
+    "what_is_eaten_by_camp": {
+      "base_camp": {
+        "items": [
+          "hard salami",
+          "processed cheese",
+          "peanut butter",
+          "jam",
+          "tinned ham",
+          "tinned meals",
+          "snacks",
+          "candy",
+          "chocolate",
+          "local vegetables (onions, cabbage, carrots)",
+          "canned fruit",
+          "canned fish (tuna, salmon, sardines)",
+          "garlic"
+        ],
+        "garlic_note": "Garlic is eaten in the belief it aids altitude adaptation by thinning the blood (belief, not established physiology).",
+        "cold_chain": "At Everest BC the glacier acts as a natural refrigerator, which is what allows fresh ingredients to be used at all.",
+        "kitchen_scale": "Alpenglow runs two kitchens at Everest BC serving roughly 30 people (guides, climbers, Sherpa, staff).",
+        "sources": [
+          "https://www.mounteverest.net/expguide/food.htm",
+          "https://alpenglowexpeditions.com/blog/food-on-everest-what-to-eat-and-how-it-gets-to-the-mountain"
+        ]
+      },
+      "high_camps_c1_to_c4": {
+        "items": [
+          "cup-a-soups and instant soups",
+          "dried cheese and ham tortellini",
+          "chocolate",
+          "marzipan",
+          "hot chocolate powder",
+          "milk powder",
+          "coffee",
+          "tea",
+          "cereals",
+          "oatmeal",
+          "instant rice/pasta casseroles",
+          "mac-and-cheese type meals",
+          "crackers",
+          "cured meats",
+          "cheese",
+          "granola",
+          "nuts",
+          "dried fruit"
+        ],
+        "cooking_constraint": "Properly cooking things becomes harder with altitude, so foods are chosen for how well they rehydrate on a camp stove rather than for nutrition.",
+        "sources": [
+          "https://www.mounteverest.net/expguide/food.htm",
+          "https://alpenglowexpeditions.com/blog/food-on-everest-what-to-eat-and-how-it-gets-to-the-mountain"
+        ]
+      },
+      "on_the_move_and_summit_day": {
+        "items": [
+          "candy bars",
+          "nuts",
+          "crackers",
+          "sports bars",
+          "sports jelly",
+          "boiled eggs wrapped with salt in a plastic bag",
+          "salami",
+          "cheese",
+          "bread"
+        ],
+        "note": "Boiled eggs are specifically noted as what Sherpas eat while climbing.",
+        "source": "https://www.mounteverest.net/expguide/food.htm"
+      },
+      "per_camp_gram_and_kcal_breakdown": null,
+      "per_camp_note": "No source located publishes a per-camp food ration in grams and kcal for K2. Not fabricated."
+    },
+    "hydration": {
+      "litres_per_day": null,
+      "note": "No sourced litres-per-day figure was obtained. The only sourced hydration datapoint on K2 is that Wilco van Rooijen carried 2 L to the summit in 2008 and finished with blisters on tongue and lips from dehydration."
+    }
+  },
+  "medical": {
+    "altitude_illness_drug_doses_wms": {
+      "acetazolamide": {
+        "ams_prevention_adult": "125 mg every 12 h",
+        "ams_treatment_adult": "250 mg every 12 h",
+        "ams_prevention_pediatric": "2.5 mg/kg/dose (max 125 mg/dose) every 12 h",
+        "ams_treatment_pediatric": "2.5 mg/kg every 12 h (max 125 mg/dose)"
+      },
+      "dexamethasone": {
+        "ams_hace_prevention_adult": "2 mg every 6 h or 4 mg every 12 h",
+        "high_risk_prevention_adult": "4 mg every 6 h",
+        "ams_treatment_adult": "4 mg every 6 h",
+        "hace_treatment_adult": "8 mg once, then 4 mg every 6 h",
+        "hace_treatment_pediatric": "0.15 mg/kg/dose every 6 h (max 4 mg/dose)",
+        "pediatric_prophylaxis": "Not recommended"
+      },
+      "nifedipine_hape": "30 mg extended-release every 12 h, or 20 mg ER every 8 h (both prevention and treatment)",
+      "tadalafil_hape": "10 mg every 12 h",
+      "sildenafil_hape": "50 mg every 8 h",
+      "descent_guidance": {
+        "ams_hace_m": [
+          300,
+          1000
+        ],
+        "ams_hace_note": "Symptoms typically resolve after 300-1000 m of descent.",
+        "hape_m": 1000,
+        "hape_note": "Descend at least 1000 m or until symptoms resolve."
+      },
+      "source": "https://mountainguides.com/pdf/WMS-Altitude-Guidelines.pdf"
+    },
+    "expedition_kit_contents": {
+      "altitude": [
+        "Acetazolamide 250 mg breakable tablets (not 500 mg capsules), at least 15 days' supply",
+        "Dexamethasone (emergency use; serious side effects, not routine for AMS)",
+        "Nifedipine (emergency use; associated with dangerous blood pressure drops)",
+        "Ibuprofen in quantity (described as being as effective as acetazolamide in studies)"
+      ],
+      "gastrointestinal": [
+        "Pepto-Bismol, 20-30 tablets",
+        "Antibiotic for traveller's diarrhoea: azithromycin, levofloxacin or ciprofloxacin",
+        "Loperamide (Imodium)",
+        "Ondansetron orally dissolving tablets (nausea is very common at altitude)"
+      ],
+      "analgesia": [
+        "Acetaminophen",
+        "NSAIDs",
+        "Salonpas or lidocaine patches for localised pain"
+      ],
+      "sleep": [
+        "Melatonin, recommended over other sleep aids"
+      ],
+      "source": "https://www.alpineascents.com/blog/medications-prescriptions-for-mountain-climbing/",
+      "gaps": "This is a guided-client medication list, not a full expedition doctor's kit. No sourced inventory of a K2 expedition medical kit (airway equipment, IV fluids, splints, wound management, oximeters, quantities) was located. Trauma and frostbite management contents in particular are unsourced."
+    },
+    "gamow_bag_portable_hyperbaric": {
+      "operating_pressure_kpa": [
+        14.0,
+        29.3
+      ],
+      "operating_pressure_mmhg": [
+        105,
+        220
+      ],
+      "operating_pressure_psi": [
+        2.03,
+        4.25
+      ],
+      "psi_note": "Converted from the sourced kPa range (1 psi = 6.895 kPa); the source states kPa and mmHg only.",
+      "effective_altitude_drop_m": [
+        1000,
+        3000
+      ],
+      "effective_altitude_drop_ft": [
+        3281,
+        9843
+      ],
+      "treatment_increment": "Patients are typically treated in 1-hour increments.",
+      "weight_kg": null,
+      "weight_note": "Could not be sourced. The Wikipedia article omits it, Chinook Medical's product page did not render its specification block, and TrekSafe was robots-disallowed. Genuine gap on one of the requested numbers.",
+      "pump_rate": null,
+      "pump_note": "Not published in the located source.",
+      "other_models": null,
+      "other_models_note": "CERTEC and PAC bags exist but are not referenced in the located source; not recorded.",
+      "efficacy_data": null,
+      "source": "https://en.wikipedia.org/wiki/Portable_hyperbaric_bag",
+      "operational_significance": "A 1000-3000 m effective descent is enough to convert a HACE/HAPE emergency at C2-C3 into a survivable evacuation, but it does nothing about the actual problem on K2, which is that the patient still has to be physically moved down the Abruzzi under their own or others' power."
+    },
+    "rescue_and_evacuation_reality_pakistan": {
+      "operator": "Pakistan Army 5th Army Aviation Squadron is the sole provider; Askari Aviation is the commercial interface.",
+      "helicopter_models": "Ecureuil (AS350) including B3 variants",
+      "maximum_operational_ceiling_m": 6300,
+      "winch_equipped_ceiling_m": 5000,
+      "ceiling_significance": "The 6300 m ceiling sits below Camp 2 on the published K2 camp altitudes. Everything from C2 upward is outside helicopter reach; above 6300 m evacuation is by human effort only.",
+      "fixed_line_note": "Fixed-line rescues can operate higher than landings, but require the climber to perform the procedure correctly.",
+      "landing_requirement": "Large, firm landing pads required.",
+      "weather_constraint": "Helicopters cannot operate in cloud or poor visibility.",
+      "two_ship_policy": "Two helicopters are mandatory over glaciated terrain, which doubles the cost.",
+      "costs_usd": {
+        "one_time_mission_fee_upper_baltoro": [
+          12000,
+          14000
+        ],
+        "hourly_rate_single_ecureuil": 3023,
+        "security_deposit": 15000,
+        "security_deposit_reduced": 12000,
+        "security_deposit_reduced_from": "1 July 2018"
+      },
+      "insurance_requirement": "Sufficient coverage is mandatory. Climbers are expected to carry inReach devices and maintain a competent home-based support team.",
+      "documented_k2_rescues": null,
+      "documented_k2_rescues_note": "The UKClimbing article documents the Pakistani system but contains no K2-specific rescue case studies. Two K2 evacuations are documented elsewhere in this dossier: the 1986 survivors Bauer and Diemberger were helicopter-evacuated on 16 August 1986 (source https://en.wikipedia.org/wiki/1986_K2_disaster), and in 2008 Wilco van Rooijen descended to Camp III under his own power before evacuation (source https://www.nationalgeographic.com/adventure/article/k2-survivor-wilco-van-rooijen).",
+      "source": "https://www.ukclimbing.com/articles/features/helicopter_rescue_in_pakistan_-_the_past_present+future-11177"
+    }
+  },
+  "load_carrying": {
+    "documented_pack_weights_on_k2_between_camps": {
+      "climber_loads": null,
+      "sherpa_hap_loads": null,
+      "note": "This was the single hardest item on the brief and it could not be sourced. No operator, trip report or article located publishes measured pack weights carried between specific pairs of camps on K2 (BC-C1, C1-C2, C2-C3, C3-C4). Alan Arnette's 2022 behind-the-scenes report explicitly provided no load-carrying specifications. Do not invent a table.",
+      "sources_checked": [
+        "https://www.alanarnette.com/blog/2022/08/10/k2-summer-2022-behind-the-scenes-report/",
+        "https://sevensummittreks.com/page/mt-k2-expedition-8611m.html",
+        "https://madisonmountaineering.com/expedition/k2/"
+      ],
+      "what_can_be_inferred_not_asserted": {
+        "oxygen_component": "At 2.6 kg per full 3 L Poisk bottle (source https://www.mounteverest.net/expguide/oztech.htm), a Sherpa carrying the SST allocation of 5 x 4 L member bottles plus 2 of their own would be moving substantially more than 18 kg of gas cylinders alone, spread over multiple carries. Treat as arithmetic, not as a documented load.",
+        "rope_component": "200 m of 9 mm static rope is ~12.8 kg (64 g/m, source https://sterlingrope.com/9-mm-htp-static-rope/)."
+      }
+    },
+    "nepalese_porter_load_data_measured": {
+      "study": "Norman Heglund et al., Journal of Experimental Biology; six months of fieldwork in Nepal on the Jiri-to-Namche trade route (~60 miles, 26200+ ft of ascent). Force-plate measurements on a 10-foot platform.",
+      "male_mean_load_pct_bodyweight": 90,
+      "male_pct_carrying_over_125pct": 25,
+      "male_max_load_pct_bodyweight": 175,
+      "female_mean_load_pct_bodyweight": 70,
+      "american_baseline_pct_bodyweight": 25,
+      "porter_bodyweight_lb": [
+        100,
+        140
+      ],
+      "porter_bodyweight_kg": [
+        45,
+        64
+      ],
+      "heaviest_single_load_lb": 245,
+      "heaviest_single_load_kg": 111,
+      "heaviest_load_note": "175% of a porter's weight; the source's own example is a 150-plus pound pack on a 125-pound man.",
+      "efficiency_finding": "Porters' muscles convert oxygen to work slightly more efficiently than European graduate students. Researchers found nothing particularly special about how they walk.",
+      "sample_size": null,
+      "sample_size_note": "Not stated in the article.",
+      "critical_caveat": "These are trekking-trail porters between roughly 1900 m and 3440 m, NOT high-altitude climbing Sherpas above 6000 m on K2. The 90%-of-bodyweight figure must not be transferred to the Abruzzi Spur.",
+      "source": "https://www.npr.org/sections/goatsandsoda/2017/03/12/517923490/how-does-a-nepalese-sherpa-carry-so-much-weight"
+    },
+    "pandolf_load_carriage_equation": {
+      "equation": "M = 1.5*W + 2.0*(W+L)*(L/W)^2 + eta*(W+L)*(1.5*V^2 + 0.35*V*G)",
+      "variables": {
+        "M": {
+          "meaning": "metabolic rate / energy expenditure",
+          "units": "watts"
+        },
+        "W": {
+          "meaning": "body mass",
+          "units": "kg"
+        },
+        "L": {
+          "meaning": "external load mass (pack plus contents)",
+          "units": "kg"
+        },
+        "V": {
+          "meaning": "walking velocity",
+          "units": "m/s"
+        },
+        "G": {
+          "meaning": "grade / terrain slope",
+          "units": "percent"
+        },
+        "eta": {
+          "meaning": "terrain factor (dimensionless surface coefficient)",
+          "units": "dimensionless"
+        }
+      },
+      "terrain_factors": {
+        "blacktop_or_treadmill": 1.0,
+        "dirt_road": 1.1,
+        "soft_snow_15cm": 2.5,
+        "soft_snow_25cm": 3.3,
+        "soft_snow_35cm": 4.1
+      },
+      "worked_example": {
+        "inputs": {
+          "W_kg": 82,
+          "L_kg": 14,
+          "V_m_s": 1.56,
+          "G_pct": 0,
+          "eta": 1.0
+        },
+        "term1_baseline_w": 123,
+        "term1_calc": "1.5 x 82",
+        "term2_load_penalty_w": 5.6,
+        "term2_calc": "2.0 x 96 x 0.0291",
+        "term3_movement_w": 350,
+        "term3_calc": "1.0 x 96 x 3.65",
+        "total_w": 478,
+        "total_kcal_per_hour": 411
+      },
+      "santee_downhill_correction": null,
+      "santee_note": "Santee's 2001 correction added a downhill term for negative grades. The exact formula was not obtainable from either located source; both reference it without stating it.",
+      "stated_limitations": [
+        "Known to under-predict metabolic rate for higher loads and speeds.",
+        "Under-predicts for soldiers in explosive ordnance disposal protective clothing.",
+        "Under-predicts over prolonged periods."
+      ],
+      "critical_altitude_caveat": "Pandolf contains no altitude or hypoxia term at all. It was derived on treadmills near sea level. Above 7000 m, where maximum sustainable metabolic rate is itself severely reduced by hypoxia, Pandolf predicts the energy cost of a load but says nothing about whether the climber can supply that rate. Using it unmodified to predict ascent rate on K2 is not supported by the sources.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pandolf_equation",
+        "https://ruckauthority.com/guides/pandolf-equation-rucking"
+      ]
+    },
+    "pack_weight_vs_vertical_speed": {
+      "published_relationship": null,
+      "note": "No published pack-weight versus vertical-ascent-rate relationship for high altitude was located. Pandolf gives metabolic cost as a function of load, grade and speed, and can be algebraically inverted to solve for V at a fixed M, but no source located does this or validates it above 5000 m. Any such relationship in the simulation must be labelled as a model, not as a documented measurement."
+    }
+  },
+  "unsourced_gaps_register": [
+    {
+      "item": "Gas consumption per person per day at C2-C4 for melting snow",
+      "section": "stoves_and_fuel",
+      "why": "UKClimbing thread returned HTTP 402; no operator publishes a per-person gas allowance for K2 high camps."
+    },
+    {
+      "item": "Documented pack weights between each pair of K2 camps, climbers and HAPs",
+      "section": "load_carrying",
+      "why": "No operator, trip report or article located publishes measured inter-camp loads for K2."
+    },
+    {
+      "item": "Gamow bag weight in kg",
+      "section": "medical",
+      "why": "Wikipedia omits it; Chinook Medical page did not render specs; TrekSafe robots-disallowed."
+    },
+    {
+      "item": "Mitt models and weights",
+      "section": "clothing",
+      "why": "Web-search budget exhausted; direct URL guesses 404'd."
+    },
+    {
+      "item": "Goggles vs glasses comparison data",
+      "section": "clothing",
+      "why": "Not reached before search budget exhausted."
+    },
+    {
+      "item": "Radio model, weight and battery specs used on K2",
+      "section": "communications_and_navigation",
+      "why": "Searches returned only generic retail listings; operators name 'VHF radios' without models."
+    },
+    {
+      "item": "Fixed rope diameter and total metreage on the Abruzzi Spur",
+      "section": "hardware",
+      "why": "Operators say 'as required'; Arnette gives no figures."
+    },
+    {
+      "item": "Oxygen bottle cache counts at C3, C4 and the Bottleneck",
+      "section": "oxygen_systems",
+      "why": "Only per-member allocations are published, not cache maps."
+    },
+    {
+      "item": "Oxygen mask and regulator weights in grams",
+      "section": "oxygen_systems",
+      "why": "Poisk, Summit Oxygen (403) and TopOut publish no masses."
+    },
+    {
+      "item": "Snow picket weights in grams",
+      "section": "hardware",
+      "why": "SMC robots-disallowed; Mountain Equipment page did not render."
+    },
+    {
+      "item": "Rock protection rack for the Abruzzi (item level)",
+      "section": "hardware",
+      "why": "No sourced rack list exists; operators say 'all forms of protection'."
+    },
+    {
+      "item": "Quantified down loft loss from moisture over an expedition",
+      "section": "sleep_systems",
+      "why": "PubMed reCAPTCHA and ResearchGate HTTP 429 blocked the one on-point study."
+    },
+    {
+      "item": "ASTM F3340 plate temperatures and R-value units",
+      "section": "sleep_systems",
+      "why": "Standard is paywalled; secondary sources omit them."
+    },
+    {
+      "item": "Quantified heat loss to snow as a function of pad R-value",
+      "section": "sleep_systems",
+      "why": "Only qualitative relationship is published."
+    },
+    {
+      "item": "Freeze-dried pouch weights (to compute kcal/g)",
+      "section": "food",
+      "why": "Search budget exhausted before Expedition Foods / Mountain House pouch weights were fetched."
+    },
+    {
+      "item": "Per-camp food ration in grams and kcal for K2",
+      "section": "food",
+      "why": "Not published by any located source."
+    },
+    {
+      "item": "Hydration litres per day at altitude",
+      "section": "food",
+      "why": "Not sourced."
+    },
+    {
+      "item": "Weather forecast skill for K2 expeditions",
+      "section": "communications_and_navigation",
+      "why": "No source quantifies forecaster, model resolution, lead time or hit rate."
+    },
+    {
+      "item": "Santee downhill correction formula",
+      "section": "load_carrying",
+      "why": "Both sources reference it without stating it."
+    },
+    {
+      "item": "Published wind ratings for any expedition tent",
+      "section": "shelter",
+      "why": "No manufacturer in the sample publishes a numeric wind rating. Hilleberg's Kerlon tear strength and pole diameter are the closest available proxy."
+    },
+    {
+      "item": "Kailas expedition tent specifications",
+      "section": "shelter",
+      "why": "Confirmed in use at K2 BC by Seven Summit Treks but no model, weight or size published."
+    },
+    {
+      "item": "Jetboil / Kovea / hanging stove specifications",
+      "section": "stoves_and_fuel",
+      "why": "Search budget exhausted."
+    },
+    {
+      "item": "Western Mountaineering Puma GWS specs",
+      "section": "sleep_systems",
+      "why": "westernmountaineering.com returned HTTP 429 on every attempt."
+    },
+    {
+      "item": "Per-camp sleeping bag rating table for K2",
+      "section": "sleep_systems",
+      "why": "Operators specify only 'BC bag' and 'high-altitude bag'."
+    },
+    {
+      "item": "Product-level gear failure causing a named K2 frostbite case",
+      "section": "clothing",
+      "why": "Only one hedged general statement about Sherpa gear quality was sourceable."
+    }
+  ],
+  "known_data_conflicts": [
+    {
+      "conflict": "K2 base camp altitude",
+      "values": [
+        "5650 m (Madison expedition page)",
+        "5150 m (Seven Summit Treks)",
+        "4968 m / 16300 ft (Madison's own BC dispatch)"
+      ],
+      "resolution": "Unresolved. Madison contradicts itself."
+    },
+    {
+      "conflict": "K2 Camp 4 altitude",
+      "values": [
+        "7712 m (Madison)",
+        "7900 m (Furtenbach)",
+        "7950 m (Seven Summit Treks)"
+      ],
+      "resolution": "Unresolved; ~240 m spread. Wikipedia's Bottleneck article says the highest camp is 'just below 8000 m', which favours the higher figures."
+    },
+    {
+      "conflict": "Poisk 3 L bottle pressure vs capacity",
+      "values": [
+        "320 bar",
+        "720 L usable"
+      ],
+      "resolution": "Arithmetically inconsistent. 720 L reconciles with the flow-duration table (720 L at 1 L/min = 12 h), so 240 bar is the implied pressure and the published 320 bar is suspect."
+    },
+    {
+      "conflict": "Daily calorie requirement at altitude",
+      "values": [
+        "BMR x 2.2-2.3 (Uphill Athlete)",
+        "8000-10000 kcal/day (Alpenglow, reported as hearsay)"
+      ],
+      "resolution": "Not reconcilable; the multiplier formula is the defensible one."
+    },
+    {
+      "conflict": "La Sportiva Olympus Mons Cube weight",
+      "values": [
+        "1050 g total",
+        "37 oz (1049 g) per pair"
+      ],
+      "resolution": "Internally inconsistent on La Sportiva's own page. 1050 g is almost certainly per boot."
+    },
+    {
+      "conflict": "Scarpa Phantom 8000 Thermic HD weight",
+      "values": [
+        "1450 g at size 42, half-pair vs pair unstated"
+      ],
+      "resolution": "Scarpa convention is half-pair, but the page does not say."
+    }
+  ]
+}

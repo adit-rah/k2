@@ -1,0 +1,2401 @@
+{
+  "_meta": {
+    "title": "High-altitude physiology reference data for a K2 climbing simulation",
+    "compiled": "2026-07-28",
+    "scope": "Facts only. Every numeric claim carries a `source` URL. Equations appear as strings in `formula` fields with variable definitions and units.",
+    "conventions": {
+      "pressure_units": "mmHg (= Torr) primary; hPa (= mbar) given where the source used it. 1 mmHg = 1.33322 hPa; 1 hPa = 0.750062 mmHg.",
+      "derived_flag": "Any value whose `derived` field is true was computed by evaluating a cited published equation, not read from a paper.",
+      "null_policy": "null means no sourced number was found; see the accompanying `note`."
+    },
+    "k2_route_altitudes_used": {
+      "note": "Abruzzi Spur camp altitudes as published by a commercial K2 operator; individual seasons vary by 50-150 m.",
+      "base_camp_m": 5150,
+      "c1_m": 6050,
+      "c2_m": 6700,
+      "c3_m": 7250,
+      "c4_m": 8000,
+      "summit_m": 8611,
+      "source": "https://marveltreks.com/acclimatize-during-k2-expedition/"
+    },
+    "unresolved": [
+      "clo value of a specific 8000 m down suit (no manufacturer or laboratory clo measurement found in an accessible source)",
+      "Maximum documented survivable time above 8000 m and above 7500 m without descent (no peer-reviewed number exists; see section 6)",
+      "SpO2 on supplemental O2 at exactly 2 and 4 L/min above 8000 m (no field pulse-oximetry dataset found; only PiO2-equivalent-altitude calculations)",
+      "Litres of snow-melt water actually produced and drunk per climber per day at C3/C4 (no measured study found; only fuel-per-person figures)"
+    ]
+  },
+  "1_barometric_pressure": {
+    "west_1996_equation": {
+      "formula": "PB = exp(6.63268 - 0.1112*h - 0.00149*h^2)",
+      "variables": {
+        "PB": "barometric pressure, mmHg (Torr)",
+        "h": "altitude above sea level, kilometres (km)",
+        "exp": "natural exponential"
+      },
+      "valid_range_note": "Derived by West (1996) by fitting radiosonde-based model atmospheres for the Mt Everest region (~28 deg N). A 2023 reanalysis states the original equation is accurate to within 1% only for locations within about 22 degrees of latitude of the equatorial/subtropical model used.",
+      "hPa_variant_as_published": "BP[hPa] = exp(6.63268 - 0.1112*h - 0.00149*h^2) / 0.75  (same equation with mmHg converted to hPa; h in km)",
+      "sources": [
+        "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850",
+        "https://www.mdpi.com/1660-4601/18/6/3040",
+        "https://pdfs.semanticscholar.org/3886/6b81737f7f1f1f5618065b5f70c048d6fa38.pdf",
+        "https://www.liebertpub.com/doi/10.1089/ham.2022.0049"
+      ]
+    },
+    "inverse_use_note": "Solving the same equation for h given a measured PB yields the 'perceived' or 'equivalent' altitude used by Szymczak et al. for K2/Everest summit weather.",
+    "icao_standard_atmosphere_equation": {
+      "formula": "PB = 1013.25 * (1 - 2.25577e-5 * z)^5.25588   [hPa]",
+      "variables": {
+        "PB": "pressure, hPa",
+        "z": "geopotential altitude, metres"
+      },
+      "note": "ISA troposphere form (sea-level 1013.25 hPa, 15 C, lapse 6.5 K/km).",
+      "source": "https://en.wikipedia.org/wiki/Barometric_formula"
+    },
+    "difference_from_standard_atmosphere": {
+      "statement": "The ICAO standard atmosphere substantially UNDERESTIMATES pressure at extreme altitude in the Himalaya/Karakoram, because the equatorial/subtropical stratosphere is warmer and there is a large mass of warm air over the region in summer.",
+      "everest_summit_measured_mmHg": 253,
+      "everest_summit_radiosonde_mean_mmHg": 250,
+      "everest_summit_icao_predicted_mmHg": 235,
+      "discrepancy_mmHg": 15,
+      "physiological_significance": "PiO2 at the Everest summit is ~43 Torr on the real atmosphere vs ~39 Torr on the ICAO atmosphere; West & Wagner concluded the ~15 Torr difference is 'the difference between being able to reach the summit without oxygen and not'.",
+      "sources": [
+        "https://web.njit.edu/~bose/West-Wagner-gas-exchange.pdf",
+        "https://journals.physiology.org/doi/full/10.1152/jappl.1999.86.3.1062"
+      ]
+    },
+    "seasonal_variation_karakoram_and_himalaya": {
+      "method": "ERA5 reanalysis pressure interpolated to summit elevation; Szymczak et al. 2021.",
+      "k2_summit_july_hPa": {
+        "mean": 347,
+        "sd": 1
+      },
+      "k2_summit_midwinter_janfeb_hPa": {
+        "mean": 326,
+        "sd": 2
+      },
+      "k2_seasonal_drop_hPa": {
+        "mean": 21,
+        "sd": 2
+      },
+      "everest_summit_may_hPa": {
+        "mean": 333,
+        "sd": 1
+      },
+      "everest_summit_midwinter_hPa": {
+        "mean": 324,
+        "sd": 2
+      },
+      "everest_seasonal_drop_hPa": {
+        "mean": 9,
+        "sd": 1
+      },
+      "k2_perceived_altitude_july_m": {
+        "mean": 8640,
+        "sd": 20
+      },
+      "k2_perceived_altitude_winter_m": {
+        "mean": 9095,
+        "sd": 48
+      },
+      "everest_perceived_altitude_may_m": {
+        "mean": 8925,
+        "sd": 20
+      },
+      "everest_perceived_altitude_winter_m": {
+        "mean": 9134,
+        "sd": 40
+      },
+      "interpretation": "K2 in July sits at its annual pressure maximum and is physiologically ~285 m 'lower' than Everest in May despite being 237 m lower in geometric height; in midwinter K2 loses more than twice as much pressure as Everest (21 vs 9 hPa) and its physiological altitude rises by ~455 m.",
+      "extreme_values_on_successful_summit_days": {
+        "lowest_BP_with_oxygen_hPa": 320,
+        "lowest_BP_with_oxygen_peak": "Everest, winter",
+        "lowest_BP_without_oxygen_hPa": 329,
+        "lowest_BP_without_oxygen_peak": "Everest, non-winter",
+        "source": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.696335/full"
+      },
+      "sources": [
+        "https://www.mdpi.com/1660-4601/18/6/3040",
+        "https://pdfs.semanticscholar.org/3886/6b81737f7f1f1f5618065b5f70c048d6fa38.pdf",
+        "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.696335/full"
+      ]
+    },
+    "table_by_altitude": [
+      {
+        "altitude_m": 5150,
+        "label": "K2 Base Camp",
+        "PB_mmHg_west1996": 411.8,
+        "PB_hPa_west1996": 549.0,
+        "PB_kPa_west1996": 54.9,
+        "PB_mmHg_icao_standard_atmosphere": 397.1,
+        "west_minus_icao_mmHg": 14.7,
+        "derived": true,
+        "note": "DERIVED IN THIS DATASET by evaluating the cited published equation at this altitude; not a directly measured literature value. West (1996) equation vs ICAO standard atmosphere.",
+        "source": "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850"
+      },
+      {
+        "altitude_m": 6100,
+        "label": "K2 Camp 1",
+        "PB_mmHg_west1996": 364.6,
+        "PB_hPa_west1996": 486.1,
+        "PB_kPa_west1996": 48.61,
+        "PB_mmHg_icao_standard_atmosphere": 349.1,
+        "west_minus_icao_mmHg": 15.6,
+        "derived": true,
+        "note": "DERIVED IN THIS DATASET by evaluating the cited published equation at this altitude; not a directly measured literature value. West (1996) equation vs ICAO standard atmosphere.",
+        "source": "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850"
+      },
+      {
+        "altitude_m": 6700,
+        "label": "K2 Camp 2",
+        "PB_mmHg_west1996": 337.2,
+        "PB_hPa_west1996": 449.6,
+        "PB_kPa_west1996": 44.96,
+        "PB_mmHg_icao_standard_atmosphere": 321.2,
+        "west_minus_icao_mmHg": 16.0,
+        "derived": true,
+        "note": "DERIVED IN THIS DATASET by evaluating the cited published equation at this altitude; not a directly measured literature value. West (1996) equation vs ICAO standard atmosphere.",
+        "source": "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850"
+      },
+      {
+        "altitude_m": 7350,
+        "label": "K2 Camp 3",
+        "PB_mmHg_west1996": 309.5,
+        "PB_hPa_west1996": 412.6,
+        "PB_kPa_west1996": 41.26,
+        "PB_mmHg_icao_standard_atmosphere": 293.1,
+        "west_minus_icao_mmHg": 16.4,
+        "derived": true,
+        "note": "DERIVED IN THIS DATASET by evaluating the cited published equation at this altitude; not a directly measured literature value. West (1996) equation vs ICAO standard atmosphere.",
+        "source": "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850"
+      },
+      {
+        "altitude_m": 7950,
+        "label": "K2 Camp 4 / Shoulder",
+        "PB_mmHg_west1996": 285.6,
+        "PB_hPa_west1996": 380.7,
+        "PB_kPa_west1996": 38.07,
+        "PB_mmHg_icao_standard_atmosphere": 269.0,
+        "west_minus_icao_mmHg": 16.6,
+        "derived": true,
+        "note": "DERIVED IN THIS DATASET by evaluating the cited published equation at this altitude; not a directly measured literature value. West (1996) equation vs ICAO standard atmosphere.",
+        "source": "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850"
+      },
+      {
+        "altitude_m": 8300,
+        "label": "Bottleneck / traverse",
+        "PB_mmHg_west1996": 272.3,
+        "PB_hPa_west1996": 363.1,
+        "PB_kPa_west1996": 36.31,
+        "PB_mmHg_icao_standard_atmosphere": 255.6,
+        "west_minus_icao_mmHg": 16.7,
+        "derived": true,
+        "note": "DERIVED IN THIS DATASET by evaluating the cited published equation at this altitude; not a directly measured literature value. West (1996) equation vs ICAO standard atmosphere.",
+        "source": "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850"
+      },
+      {
+        "altitude_m": 8611,
+        "label": "K2 summit",
+        "PB_mmHg_west1996": 261.0,
+        "PB_hPa_west1996": 348.0,
+        "PB_kPa_west1996": 34.8,
+        "PB_mmHg_icao_standard_atmosphere": 244.2,
+        "west_minus_icao_mmHg": 16.8,
+        "derived": true,
+        "note": "DERIVED IN THIS DATASET by evaluating the cited published equation at this altitude; not a directly measured literature value. West (1996) equation vs ICAO standard atmosphere.",
+        "source": "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850"
+      }
+    ],
+    "cross_check": {
+      "statement": "The West equation evaluated at 8.611 km gives 261.0 mmHg = 348 hPa, which matches the independently reanalysed K2 July summit mean of 347 +/- 1 hPa (Szymczak et al. 2021) to within 1 hPa.",
+      "sources": [
+        "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850",
+        "https://www.mdpi.com/1660-4601/18/6/3040"
+      ]
+    }
+  },
+  "2_inspired_and_alveolar_oxygen": {
+    "pio2_equation": {
+      "formula": "PiO2 = 0.2094 * (PB - 47)",
+      "variables": {
+        "PiO2": "partial pressure of oxygen in inspired (fully humidified tracheal) gas, mmHg",
+        "PB": "ambient barometric pressure, mmHg",
+        "0.2094": "fractional concentration of O2 in dry air (dimensionless)",
+        "47": "saturated water vapour pressure at 37 C body temperature, mmHg"
+      },
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK482268/",
+        "https://journals.physiology.org/doi/full/10.1152/jappl.1999.86.3.1062"
+      ]
+    },
+    "alveolar_gas_equation": {
+      "formula": "PAO2 = FiO2*(PB - PH2O) - PaCO2/RQ",
+      "simplified_air_form": "PAO2 = PiO2 - PaCO2/0.8",
+      "variables": {
+        "PAO2": "alveolar PO2, mmHg",
+        "FiO2": "fraction of inspired O2 (0.2094 for air)",
+        "PB": "barometric pressure, mmHg",
+        "PH2O": "water vapour pressure = 47 mmHg at 37 C",
+        "PaCO2": "arterial PCO2, mmHg",
+        "RQ": "respiratory quotient, dimensionless, ~0.8 on a mixed diet (use 1.0 during heavy exercise)"
+      },
+      "worked_sea_level_example": "PAO2 = (760-47)*0.21 - 40/0.8 = 99.7 mmHg",
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK482268/"
+      ]
+    },
+    "measured_arterial_blood_gases_everest_CXE_2007": {
+      "study": "Caudwell Xtreme Everest; Grocott et al., N Engl J Med 2009;360:140-149. Acclimatised climbers, arterial samples, no supplemental O2 for >=20 min before sampling.",
+      "sea_level_75m": {
+        "PaO2_mmHg": 95,
+        "PaCO2_mmHg": 36.6,
+        "pH": 7.4,
+        "SaO2_pct": 98,
+        "n": 10
+      },
+      "5300m_base_camp": {
+        "PaO2_mmHg": 47,
+        "PaCO2_mmHg": 20.4,
+        "pH": 7.46,
+        "n": 9
+      },
+      "6400m_camp2": {
+        "PaO2_mmHg": 40,
+        "PaCO2_mmHg": 18.2,
+        "pH": 7.51,
+        "n": 9
+      },
+      "7100m_camp3": {
+        "PaO2_mmHg": 35,
+        "PaCO2_mmHg": 16.7,
+        "pH": 7.53,
+        "arterial_O2_content_ml_per_l": 197.1,
+        "n": 6
+      },
+      "8400m_balcony": {
+        "PB_mmHg": 272,
+        "PiO2_mmHg": 47.0,
+        "PaO2_mmHg": 24.6,
+        "PaO2_range_mmHg": [
+          19.1,
+          29.5
+        ],
+        "PaCO2_mmHg": 13.3,
+        "PaCO2_range_mmHg": [
+          10.3,
+          15.7
+        ],
+        "pH": 7.53,
+        "SaO2_pct": 54.0,
+        "SaO2_range_pct": [
+          34.4,
+          69.7
+        ],
+        "Hb_g_per_dl": 19.3,
+        "arterial_O2_content_ml_per_l": 145.8,
+        "base_excess_mmol_per_l": -6.9,
+        "PAO2_mmHg": 30,
+        "n": 4
+      },
+      "key_finding": "Arterial O2 CONTENT was maintained at or above sea-level values up to 7100 m (by polycythaemia) and only fell at 8400 m; the lowest PaO2 recorded in a conscious human, 19.1 mmHg, was measured at 8400 m.",
+      "sources": [
+        "https://www.nejm.org/doi/full/10.1056/NEJMoa0801581",
+        "http://www.lakesidepress.com/pulmonary/MtEverest/bloodgases.htm",
+        "https://www.academia.edu/263539/Arterial_blood_gases_and_oxygen_content_in_climbers_on_Mount_Everest"
+      ]
+    },
+    "everest_summit_estimates": {
+      "PB_mmHg": 253,
+      "PiO2_mmHg": 43.1,
+      "PAO2_rest_mmHg": 30.5,
+      "PAO2_exercise_mmHg": 32.5,
+      "PACO2_mmHg": 10,
+      "PaO2_range_mmHg": [
+        20,
+        25
+      ],
+      "SaO2_range_pct": [
+        42,
+        57
+      ],
+      "arterial_pH_up_to": 7.7,
+      "alveolar_PCO2_summit_mmHg": [
+        7,
+        8
+      ],
+      "note": "AMREE 1981 alveolar samples (Pizzo) plus West & Wagner modelling; no arterial blood has ever been drawn on the Everest summit.",
+      "sources": [
+        "https://web.njit.edu/~bose/West-Wagner-gas-exchange.pdf",
+        "https://academic.oup.com/icb/article/46/1/25/661337",
+        "http://www.lakesidepress.com/pulmonary/MtEverest/bloodgases.htm"
+      ]
+    },
+    "table_by_altitude": [
+      {
+        "altitude_m": 5150,
+        "label": "K2 Base Camp",
+        "PB_mmHg": 411.8,
+        "PiO2_mmHg": 76.4,
+        "PiO2_kPa": 10.18,
+        "PiO2_derived": true,
+        "PiO2_note": "DERIVED IN THIS DATASET by evaluating the cited published equation at this altitude; not a directly measured literature value. PiO2 = 0.2094*(PB-47) with PB from West (1996).",
+        "assumed_acclimatised_PaCO2_mmHg": 20.4,
+        "PaCO2_provenance": "measured at 5300 m (CXE)",
+        "PAO2_mmHg_estimated": 50.9,
+        "PAO2_derived": true,
+        "PAO2_note": "Computed from the alveolar gas equation PAO2 = PiO2 - PaCO2/0.8 using the acclimatised PaCO2 in this row. Not a measured value.",
+        "SaO2_pct_measured": null,
+        "SaO2_note": "See section 3 for measured SpO2; CXE reported PaO2 47 mmHg at 5300 m which corresponds to a high-80s SaO2 on a left-shifted (alkalotic) curve, but the paper's SaO2 at 5300 m was not extractable.",
+        "sources": [
+          "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850",
+          "https://www.ncbi.nlm.nih.gov/books/NBK482268/",
+          "https://www.nejm.org/doi/full/10.1056/NEJMoa0801581"
+        ]
+      },
+      {
+        "altitude_m": 6100,
+        "label": "K2 Camp 1",
+        "PB_mmHg": 364.6,
+        "PiO2_mmHg": 66.5,
+        "PiO2_kPa": 8.87,
+        "PiO2_derived": true,
+        "PiO2_note": "DERIVED IN THIS DATASET by evaluating the cited published equation at this altitude; not a directly measured literature value. PiO2 = 0.2094*(PB-47) with PB from West (1996).",
+        "assumed_acclimatised_PaCO2_mmHg": 18.2,
+        "PaCO2_provenance": "measured at 6400 m (CXE)",
+        "PAO2_mmHg_estimated": 43.8,
+        "PAO2_derived": true,
+        "PAO2_note": "Computed from the alveolar gas equation PAO2 = PiO2 - PaCO2/0.8 using the acclimatised PaCO2 in this row. Not a measured value.",
+        "SaO2_pct_measured": null,
+        "SaO2_note": "See section 3.",
+        "sources": [
+          "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850",
+          "https://www.ncbi.nlm.nih.gov/books/NBK482268/",
+          "https://www.nejm.org/doi/full/10.1056/NEJMoa0801581"
+        ]
+      },
+      {
+        "altitude_m": 6700,
+        "label": "K2 Camp 2",
+        "PB_mmHg": 337.2,
+        "PiO2_mmHg": 60.8,
+        "PiO2_kPa": 8.1,
+        "PiO2_derived": true,
+        "PiO2_note": "DERIVED IN THIS DATASET by evaluating the cited published equation at this altitude; not a directly measured literature value. PiO2 = 0.2094*(PB-47) with PB from West (1996).",
+        "assumed_acclimatised_PaCO2_mmHg": 17.8,
+        "PaCO2_provenance": "interpolated between CXE 6400 m (18.2) and 7100 m (16.7)",
+        "PAO2_mmHg_estimated": 38.5,
+        "PAO2_derived": true,
+        "PAO2_note": "Computed from the alveolar gas equation PAO2 = PiO2 - PaCO2/0.8 using the acclimatised PaCO2 in this row. Not a measured value.",
+        "SaO2_pct_measured": null,
+        "SaO2_note": "See section 3.",
+        "sources": [
+          "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850",
+          "https://www.ncbi.nlm.nih.gov/books/NBK482268/",
+          "https://www.nejm.org/doi/full/10.1056/NEJMoa0801581"
+        ]
+      },
+      {
+        "altitude_m": 7350,
+        "label": "K2 Camp 3",
+        "PB_mmHg": 309.5,
+        "PiO2_mmHg": 55.0,
+        "PiO2_kPa": 7.33,
+        "PiO2_derived": true,
+        "PiO2_note": "DERIVED IN THIS DATASET by evaluating the cited published equation at this altitude; not a directly measured literature value. PiO2 = 0.2094*(PB-47) with PB from West (1996).",
+        "assumed_acclimatised_PaCO2_mmHg": 16.4,
+        "PaCO2_provenance": "interpolated between CXE 7100 m (16.7) and 8400 m (13.3)",
+        "PAO2_mmHg_estimated": 34.5,
+        "PAO2_derived": true,
+        "PAO2_note": "Computed from the alveolar gas equation PAO2 = PiO2 - PaCO2/0.8 using the acclimatised PaCO2 in this row. Not a measured value.",
+        "SaO2_pct_measured": null,
+        "SaO2_note": "See section 3.",
+        "sources": [
+          "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850",
+          "https://www.ncbi.nlm.nih.gov/books/NBK482268/",
+          "https://www.nejm.org/doi/full/10.1056/NEJMoa0801581"
+        ]
+      },
+      {
+        "altitude_m": 7950,
+        "label": "K2 Camp 4 / Shoulder",
+        "PB_mmHg": 285.6,
+        "PiO2_mmHg": 50.0,
+        "PiO2_kPa": 6.66,
+        "PiO2_derived": true,
+        "PiO2_note": "DERIVED IN THIS DATASET by evaluating the cited published equation at this altitude; not a directly measured literature value. PiO2 = 0.2094*(PB-47) with PB from West (1996).",
+        "assumed_acclimatised_PaCO2_mmHg": 15.0,
+        "PaCO2_provenance": "interpolated between CXE 7100 m and 8400 m",
+        "PAO2_mmHg_estimated": 31.2,
+        "PAO2_derived": true,
+        "PAO2_note": "Computed from the alveolar gas equation PAO2 = PiO2 - PaCO2/0.8 using the acclimatised PaCO2 in this row. Not a measured value.",
+        "SaO2_pct_measured": null,
+        "SaO2_note": "See section 3.",
+        "sources": [
+          "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850",
+          "https://www.ncbi.nlm.nih.gov/books/NBK482268/",
+          "https://www.nejm.org/doi/full/10.1056/NEJMoa0801581"
+        ]
+      },
+      {
+        "altitude_m": 8300,
+        "label": "Bottleneck / traverse",
+        "PB_mmHg": 272.3,
+        "PiO2_mmHg": 47.2,
+        "PiO2_kPa": 6.29,
+        "PiO2_derived": true,
+        "PiO2_note": "DERIVED IN THIS DATASET by evaluating the cited published equation at this altitude; not a directly measured literature value. PiO2 = 0.2094*(PB-47) with PB from West (1996).",
+        "assumed_acclimatised_PaCO2_mmHg": 13.5,
+        "PaCO2_provenance": "measured at 8400 m (CXE) = 13.3, taken as ~13.5 at 8300 m",
+        "PAO2_mmHg_estimated": 30.3,
+        "PAO2_derived": true,
+        "PAO2_note": "Computed from the alveolar gas equation PAO2 = PiO2 - PaCO2/0.8 using the acclimatised PaCO2 in this row. Not a measured value.",
+        "SaO2_pct_measured": 54.0,
+        "SaO2_note": "Measured arterial SaO2 at 8400 m, CXE (mean 54.0%, range 34.4-69.7).",
+        "sources": [
+          "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850",
+          "https://www.ncbi.nlm.nih.gov/books/NBK482268/",
+          "https://www.nejm.org/doi/full/10.1056/NEJMoa0801581"
+        ]
+      },
+      {
+        "altitude_m": 8611,
+        "label": "K2 summit",
+        "PB_mmHg": 261.0,
+        "PiO2_mmHg": 44.8,
+        "PiO2_kPa": 5.98,
+        "PiO2_derived": true,
+        "PiO2_note": "DERIVED IN THIS DATASET by evaluating the cited published equation at this altitude; not a directly measured literature value. PiO2 = 0.2094*(PB-47) with PB from West (1996).",
+        "assumed_acclimatised_PaCO2_mmHg": 12.5,
+        "PaCO2_provenance": "extrapolated between CXE 8400 m (13.3) and AMREE summit alveolar PCO2 (7-8)",
+        "PAO2_mmHg_estimated": 29.2,
+        "PAO2_derived": true,
+        "PAO2_note": "Computed from the alveolar gas equation PAO2 = PiO2 - PaCO2/0.8 using the acclimatised PaCO2 in this row. Not a measured value.",
+        "SaO2_pct_measured": null,
+        "SaO2_note": "See section 3; nearest measured value is ~50% SpO2 at 8763 m (MedEx 2006).",
+        "sources": [
+          "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850",
+          "https://www.ncbi.nlm.nih.gov/books/NBK482268/",
+          "https://www.nejm.org/doi/full/10.1056/NEJMoa0801581"
+        ]
+      }
+    ],
+    "sea_level_reference": {
+      "PB_mmHg": 760,
+      "PiO2_mmHg": 149.2,
+      "PAO2_mmHg": 99.7,
+      "SaO2_pct": 98,
+      "derived": true,
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK482268/"
+    }
+  },
+  "3_spo2_vs_altitude": {
+    "measured_in_acclimatised_climbers": {
+      "study": "Mees & de la Chaux, MedEx 2006 Everest expedition; ambulatory polygraphy plus daytime pulse oximetry, no supplemental oxygen.",
+      "munich_508m_reference_AHI_per_h": 5,
+      "5300m_base_camp": {
+        "nocturnal_basal_SpO2_pct_on_arrival": 71,
+        "nocturnal_basal_SpO2_pct_after_10_days": 73,
+        "range_pct": [
+          57,
+          75
+        ],
+        "AHI_per_h_day1": 138,
+        "AHI_per_h_after_10_days": 51,
+        "pct_of_night_with_disturbed_breathing_day1": ">90",
+        "pct_of_night_with_disturbed_breathing_day10": 20
+      },
+      "6600m_camp2": {
+        "nocturnal_basal_SpO2_pct_day5": 66,
+        "nocturnal_basal_SpO2_pct_day12": 62
+      },
+      "7500m_camp3": {
+        "nocturnal_basal_SpO2_pct": 58,
+        "minimal_nocturnal_SpO2_pct": 48,
+        "AHI_per_h_peak": 148
+      },
+      "8000m_south_col_daytime": {
+        "SpO2_pct_range": [
+          53,
+          55
+        ]
+      },
+      "8763m_south_summit_daytime": {
+        "SpO2_pct": "~50 (fluctuating)"
+      },
+      "apnoea_characteristics": {
+        "mean_apnoea_duration_s": [
+          11,
+          14
+        ],
+        "longest_apnoea_s": 44,
+        "longest_hypopnoea_s": 60
+      },
+      "source": "https://journals.sagepub.com/doi/10.1580/08-WEME-BR-187R2.1"
+    },
+    "arterial_reference_points": {
+      "8400m_arterial_SaO2_pct": {
+        "mean": 54.0,
+        "range": [
+          34.4,
+          69.7
+        ],
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa0801581"
+      },
+      "simulated_8848m_max_exercise_SaO2_pct": {
+        "value": 35,
+        "context": "Operation Everest II, PB 240 Torr, at maximal exercise",
+        "source": "https://paulogentil.com/pdf/Operation%20Everest%20II%20-%20maximal%20oxygen%20uptake%20at%20extreme%20altitude.pdf"
+      }
+    },
+    "requested_altitudes": {
+      "5300_m": {
+        "SpO2_pct": "71-73 nocturnal basal (acclimatised, no O2)",
+        "source": "https://journals.sagepub.com/doi/10.1580/08-WEME-BR-187R2.1"
+      },
+      "6400_m": {
+        "SpO2_pct": "62-66 nocturnal basal at 6600 m",
+        "source": "https://journals.sagepub.com/doi/10.1580/08-WEME-BR-187R2.1",
+        "note": "Nearest measured altitude was 6600 m, not 6400 m."
+      },
+      "7100_m": {
+        "SpO2_pct": null,
+        "note": "No direct measurement found at 7100 m; MedEx measured 58% at 7500 m and CXE measured PaO2 35 mmHg (no SaO2 reported) at 7100 m.",
+        "source": "https://journals.sagepub.com/doi/10.1580/08-WEME-BR-187R2.1"
+      },
+      "8000_m": {
+        "SpO2_pct": "53-55 daytime at the South Col",
+        "source": "https://journals.sagepub.com/doi/10.1580/08-WEME-BR-187R2.1"
+      }
+    },
+    "on_supplemental_oxygen": {
+      "measured_SpO2_at_2_L_per_min": null,
+      "measured_SpO2_at_4_L_per_min": null,
+      "note": "NOT SOURCED. No field pulse-oximetry dataset reporting SpO2 at specified flow rates above 8000 m was found in an accessible source. The best-documented substitute is the PiO2 / equivalent-altitude calculation in section 11: 4 L/min through an open-circuit mask on the Everest summit (PB 253 mmHg) raised PiO2 from 43 to 51.9-53.1 mmHg, equivalent to breathing air at ~7200-7700 m (Ferretti 2024).",
+      "clinical_titration_target_used_at_altitude": "SpO2 > 90% (HAPE/HACE treatment target, WMS 2024 / StatPearls)",
+      "sources": [
+        "https://physoc.onlinelibrary.wiley.com/doi/full/10.1113/JP285606",
+        "https://www.ncbi.nlm.nih.gov/books/NBK430819/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK430916/"
+      ]
+    },
+    "general_relationship": {
+      "PaO2_fall_per_1000m_mmHg": 12,
+      "hypoxaemia_definition": "PaO2 < 60 mmHg or SaO2 < 90%",
+      "altitude_bands": {
+        "high_m": [
+          1500,
+          3500
+        ],
+        "very_high_m": [
+          3500,
+          5500
+        ],
+        "extreme_m": ">=5500"
+      },
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK539701/"
+    }
+  },
+  "4_vo2max_and_ascent_rate": {
+    "operation_everest_ii_1985": {
+      "design": "40-day hypobaric chamber decompression to a simulated Everest summit; 8 subjects, 5 completed all pressures.",
+      "table": [
+        {
+          "PB_torr": 760,
+          "simulated_altitude_m": 0,
+          "PIO2_torr": 150,
+          "VO2max_l_per_min": 4.13,
+          "VO2max_ml_kg_min": 49.1,
+          "pct_of_sea_level": 100,
+          "HRmax_bpm": 175,
+          "VE_l_per_min_BTPS": 177,
+          "SaO2_pct_at_max": 97
+        },
+        {
+          "PB_torr": 464,
+          "simulated_altitude_m": 3790,
+          "PIO2_torr": 87,
+          "VO2max_l_per_min": 2.92,
+          "VO2max_ml_kg_min": 35.6,
+          "pct_of_sea_level": 72,
+          "HRmax_bpm": 165,
+          "VE_l_per_min_BTPS": 201,
+          "SaO2_pct_at_max": 72
+        },
+        {
+          "PB_torr": 347,
+          "simulated_altitude_m": 6100,
+          "PIO2_torr": 63,
+          "VO2max_l_per_min": 2.21,
+          "VO2max_ml_kg_min": 27.9,
+          "pct_of_sea_level": 57,
+          "HRmax_bpm": 136,
+          "VE_l_per_min_BTPS": 192,
+          "SaO2_pct_at_max": 59
+        },
+        {
+          "PB_torr": 289,
+          "simulated_altitude_m": 7450,
+          "PIO2_torr": 53,
+          "VO2max_l_per_min": 1.69,
+          "VO2max_ml_kg_min": 21.6,
+          "pct_of_sea_level": 44,
+          "HRmax_bpm": 133,
+          "VE_l_per_min_BTPS": 187,
+          "SaO2_pct_at_max": 48
+        },
+        {
+          "PB_torr": 240,
+          "simulated_altitude_m": 8848,
+          "PIO2_torr": 43,
+          "VO2max_l_per_min": 1.17,
+          "VO2max_ml_kg_min": 15.3,
+          "pct_of_sea_level": 31,
+          "HRmax_bpm": 127,
+          "VE_l_per_min_BTPS": 185,
+          "SaO2_pct_at_max": 35
+        }
+      ],
+      "arterial_at_240_torr_max_exercise": {
+        "PaO2_torr": 28,
+        "PaCO2_torr": 9.6
+      },
+      "headline": "VO2max fell from 4.13 to 1.17 L/min (49.1 to 15.3 ml/kg/min), i.e. to 31% of the sea-level value, at a simulated Everest summit.",
+      "sources": [
+        "https://paulogentil.com/pdf/Operation%20Everest%20II%20-%20maximal%20oxygen%20uptake%20at%20extreme%20altitude.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/2745305/"
+      ]
+    },
+    "caudwell_xtreme_everest_and_field_data": {
+      "vo2max_on_everest_summit_pct_of_sea_level": 20,
+      "vo2max_on_everest_summit_pct_note": "Quoted as '20% of that measured at sea level' for an acclimatised climber in the IJERPH nutrition review; compare OE II's 31% in a chamber where subjects were not exposed to cold, load or the cumulative wasting of a real expedition.",
+      "highest_field_exercise_capacity_measurement_m": 7950,
+      "measured_summit_vo2max_l_per_min": 1.07,
+      "measured_summit_vo2max_context": "C. Pizzo, AMREE 1981, on the Everest summit at PiO2 = 43 mmHg.",
+      "sources": [
+        "https://www.mdpi.com/1660-4601/20/4/3186",
+        "https://physoc.onlinelibrary.wiley.com/doi/full/10.1113/JP285606",
+        "https://www.nejm.org/doi/full/10.1056/NEJMoa0801581"
+      ]
+    },
+    "vo2max_prediction_equations": {
+      "matthews_vo2max_from_pio2": {
+        "formula": "VO2max [ml/kg/min] = (ln(PiO2*0.750) - 3.25) / 0.0308",
+        "variables": {
+          "PiO2": "partial pressure of inspired O2, hPa (the 0.750 factor converts hPa to mmHg)"
+        },
+        "as_used_by": "Szymczak et al. 2021 (K2 vs Everest), citing Matthews et al.",
+        "sources": [
+          "https://www.mdpi.com/1660-4601/18/6/3040",
+          "https://pdfs.semanticscholar.org/3886/6b81737f7f1f1f5618065b5f70c048d6fa38.pdf"
+        ]
+      },
+      "ferretti_vo2max_from_sao2": {
+        "formula": "VO2max_rel = 1.059 * SaO2 - 0.091",
+        "variables": {
+          "VO2max_rel": "VO2max normalised to the hyperoxic/sea-level baseline (fraction, 0-1)",
+          "SaO2": "arterial O2 saturation as a fraction (0-1)"
+        },
+        "fit": "R^2 highly significant, P < 0.0001 (Ferretti et al. 1997, restated 2024)",
+        "source": "https://physoc.onlinelibrary.wiley.com/doi/full/10.1113/JP285606"
+      },
+      "ferretti_hill_model": {
+        "formula": "log[VO2max/(1 - VO2max)] = 2.98 * log(PaO2) - 4.41",
+        "variables": {
+          "VO2max": "fraction of sea-level VO2max (0-1)",
+          "PaO2": "arterial PO2, mmHg",
+          "2.98": "Hill cooperativity constant n"
+        },
+        "derived_constants": {
+          "PaO2_at_50pct_VO2max_mmHg": 30.2,
+          "PaO2_at_which_VO2max_equals_resting_VO2_mmHg": 14.6
+        },
+        "source": "https://physoc.onlinelibrary.wiley.com/doi/full/10.1113/JP285606"
+      }
+    },
+    "maximum_sustainable_vertical_ascent_rate": {
+      "matthews_climbing_speed_equation": {
+        "formula": "Speed [m/h] = (41.54 * (0.85 * VO2max) - 255.96) * 0.6",
+        "variables": {
+          "Speed": "maximum sustainable vertical ascent rate, metres per hour",
+          "VO2max": "maximum oxygen uptake at that altitude, ml/kg/min",
+          "0.85": "fraction of VO2max assumed sustainable during a summit push",
+          "41.54, 255.96": "empirical regression constants from Matthews et al.",
+          "0.6": "scale factor calibrated against the source's published outputs (see multiplier_caveat)"
+        },
+        "stated_assumption": "a 100 kg climber including equipment",
+        "as_used_by": "Szymczak et al. 2021",
+        "sources": [
+          "https://www.mdpi.com/1660-4601/18/6/3040",
+          "https://pdfs.semanticscholar.org/3886/6b81737f7f1f1f5618065b5f70c048d6fa38.pdf"
+        ],
+        "formula_as_printed_in_source": "Speed [m/h] = [41.54 * (85% VO2max) - 255.96] 60   (as typeset/OCR'd in Szymczak et al. 2021, eq. 3)",
+        "multiplier_caveat": "IMPORTANT: taking the trailing '60' in the printed equation as a multiplier gives ~22,000 m/h, which is nonsense. The multiplier that reproduces ALL FOUR of the paper's own published outputs to within 2 m/h is 0.6 (= 60/100, consistent with the paper's stated 100 kg climber-plus-equipment assumption). Verification: Everest May VO2max 16.2 -> 189.6 (published 190); K2 July 17.8 -> 223.5 (published 223); Everest winter 15.1 -> 166.3 (published 165); K2 winter 15.3 -> 170.6 (published 170). The 0.6 multiplier is CALIBRATED BY THIS DATASET against the paper's published outputs, not read from the paper. Consult the primary Matthews et al. reference before relying on the exact constants."
+      },
+      "published_outputs": {
+        "everest_summit_may": {
+          "VO2max_ml_kg_min": 16.2,
+          "VO2max_sd": 0.1,
+          "speed_m_per_h": 190,
+          "speed_sd": 2
+        },
+        "k2_summit_july": {
+          "VO2max_ml_kg_min": 17.8,
+          "VO2max_sd": 0.1,
+          "speed_m_per_h": 223,
+          "speed_sd": 2
+        },
+        "everest_summit_midwinter": {
+          "VO2max_ml_kg_min": 15.1,
+          "VO2max_sd": 0.2,
+          "speed_m_per_h": 165,
+          "speed_sd": 5
+        },
+        "k2_summit_midwinter": {
+          "VO2max_ml_kg_min": 15.3,
+          "VO2max_sd": 0.3,
+          "speed_m_per_h": 170,
+          "speed_sd": 6
+        },
+        "interpretation": "Near the summit these equations predict a ceiling of roughly 170-225 vertical metres per hour on K2 in July, falling to ~170 m/h in winter conditions. These are ceilings for an elite acclimatised climber breathing ambient air, ignoring terrain difficulty, rope work and queueing.",
+        "sources": [
+          "https://www.mdpi.com/1660-4601/18/6/3040",
+          "https://pdfs.semanticscholar.org/3886/6b81737f7f1f1f5618065b5f70c048d6fa38.pdf"
+        ]
+      },
+      "derived_curve_for_k2_camps": [
+        {
+          "altitude_m": 5150,
+          "label": "K2 Base Camp",
+          "PiO2_mmHg": 76.4,
+          "VO2max_ml_kg_min": 35.2,
+          "pct_of_49_1_sea_level_vo2max": 72.0,
+          "max_ascent_rate_m_per_h": 592.0,
+          "derived": true,
+          "note": "DERIVED IN THIS DATASET by evaluating the cited published equation at this altitude; not a directly measured literature value. West (1996) PB -> PiO2 -> Matthews VO2max -> Matthews climbing-speed equations, chained as Szymczak et al. did. Climbing-speed multiplier 0.6 per the calibration in matthews_climbing_speed_equation.multiplier_caveat.",
+          "sources": [
+            "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850",
+            "https://www.mdpi.com/1660-4601/18/6/3040"
+          ]
+        },
+        {
+          "altitude_m": 6100,
+          "label": "K2 Camp 1",
+          "PiO2_mmHg": 66.5,
+          "VO2max_ml_kg_min": 30.8,
+          "pct_of_49_1_sea_level_vo2max": 63.0,
+          "max_ascent_rate_m_per_h": 499.0,
+          "derived": true,
+          "note": "DERIVED IN THIS DATASET by evaluating the cited published equation at this altitude; not a directly measured literature value. West (1996) PB -> PiO2 -> Matthews VO2max -> Matthews climbing-speed equations, chained as Szymczak et al. did. Climbing-speed multiplier 0.6 per the calibration in matthews_climbing_speed_equation.multiplier_caveat.",
+          "sources": [
+            "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850",
+            "https://www.mdpi.com/1660-4601/18/6/3040"
+          ]
+        },
+        {
+          "altitude_m": 6700,
+          "label": "K2 Camp 2",
+          "PiO2_mmHg": 60.8,
+          "VO2max_ml_kg_min": 27.8,
+          "pct_of_49_1_sea_level_vo2max": 57.0,
+          "max_ascent_rate_m_per_h": 435.0,
+          "derived": true,
+          "note": "DERIVED IN THIS DATASET by evaluating the cited published equation at this altitude; not a directly measured literature value. West (1996) PB -> PiO2 -> Matthews VO2max -> Matthews climbing-speed equations, chained as Szymczak et al. did. Climbing-speed multiplier 0.6 per the calibration in matthews_climbing_speed_equation.multiplier_caveat.",
+          "sources": [
+            "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850",
+            "https://www.mdpi.com/1660-4601/18/6/3040"
+          ]
+        },
+        {
+          "altitude_m": 7350,
+          "label": "K2 Camp 3",
+          "PiO2_mmHg": 55.0,
+          "VO2max_ml_kg_min": 24.6,
+          "pct_of_49_1_sea_level_vo2max": 50.0,
+          "max_ascent_rate_m_per_h": 368.0,
+          "derived": true,
+          "note": "DERIVED IN THIS DATASET by evaluating the cited published equation at this altitude; not a directly measured literature value. West (1996) PB -> PiO2 -> Matthews VO2max -> Matthews climbing-speed equations, chained as Szymczak et al. did. Climbing-speed multiplier 0.6 per the calibration in matthews_climbing_speed_equation.multiplier_caveat.",
+          "sources": [
+            "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850",
+            "https://www.mdpi.com/1660-4601/18/6/3040"
+          ]
+        },
+        {
+          "altitude_m": 7950,
+          "label": "K2 Camp 4 / Shoulder",
+          "PiO2_mmHg": 50.0,
+          "VO2max_ml_kg_min": 21.5,
+          "pct_of_49_1_sea_level_vo2max": 44.0,
+          "max_ascent_rate_m_per_h": 302.0,
+          "derived": true,
+          "note": "DERIVED IN THIS DATASET by evaluating the cited published equation at this altitude; not a directly measured literature value. West (1996) PB -> PiO2 -> Matthews VO2max -> Matthews climbing-speed equations, chained as Szymczak et al. did. Climbing-speed multiplier 0.6 per the calibration in matthews_climbing_speed_equation.multiplier_caveat.",
+          "sources": [
+            "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850",
+            "https://www.mdpi.com/1660-4601/18/6/3040"
+          ]
+        },
+        {
+          "altitude_m": 8300,
+          "label": "Bottleneck / traverse",
+          "PiO2_mmHg": 47.2,
+          "VO2max_ml_kg_min": 19.6,
+          "pct_of_49_1_sea_level_vo2max": 40.0,
+          "max_ascent_rate_m_per_h": 262.0,
+          "derived": true,
+          "note": "DERIVED IN THIS DATASET by evaluating the cited published equation at this altitude; not a directly measured literature value. West (1996) PB -> PiO2 -> Matthews VO2max -> Matthews climbing-speed equations, chained as Szymczak et al. did. Climbing-speed multiplier 0.6 per the calibration in matthews_climbing_speed_equation.multiplier_caveat.",
+          "sources": [
+            "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850",
+            "https://www.mdpi.com/1660-4601/18/6/3040"
+          ]
+        },
+        {
+          "altitude_m": 8611,
+          "label": "K2 summit",
+          "PiO2_mmHg": 44.8,
+          "VO2max_ml_kg_min": 17.9,
+          "pct_of_49_1_sea_level_vo2max": 37.0,
+          "max_ascent_rate_m_per_h": 226.0,
+          "derived": true,
+          "note": "DERIVED IN THIS DATASET by evaluating the cited published equation at this altitude; not a directly measured literature value. West (1996) PB -> PiO2 -> Matthews VO2max -> Matthews climbing-speed equations, chained as Szymczak et al. did. Climbing-speed multiplier 0.6 per the calibration in matthews_climbing_speed_equation.multiplier_caveat.",
+          "sources": [
+            "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850",
+            "https://www.mdpi.com/1660-4601/18/6/3040"
+          ]
+        }
+      ]
+    }
+  },
+  "5_acclimatisation": {
+    "lake_louise_ams_score_2018": {
+      "citation": "Roach RC, Hackett PH, Oelz O, Baertsch P, Luks AM, MacInnis MJ, Baillie JK; Lake Louise AMS Score Consensus Committee. The 2018 Lake Louise Acute Mountain Sickness Score. High Alt Med Biol. 2018;19(1):4-6.",
+      "administration": "Self-report; the committee specifies assessment at least 6 hours after arrival at / ascent to a new altitude.",
+      "questions": [
+        {
+          "item": "Headache",
+          "options": [
+            {
+              "points": 0,
+              "text": "None at all"
+            },
+            {
+              "points": 1,
+              "text": "A mild headache"
+            },
+            {
+              "points": 2,
+              "text": "Moderate headache"
+            },
+            {
+              "points": 3,
+              "text": "Severe headache, incapacitating"
+            }
+          ]
+        },
+        {
+          "item": "Gastrointestinal symptoms",
+          "options": [
+            {
+              "points": 0,
+              "text": "Good appetite"
+            },
+            {
+              "points": 1,
+              "text": "Poor appetite or nausea"
+            },
+            {
+              "points": 2,
+              "text": "Moderate nausea or vomiting"
+            },
+            {
+              "points": 3,
+              "text": "Severe nausea and vomiting, incapacitating"
+            }
+          ]
+        },
+        {
+          "item": "Fatigue and/or weakness",
+          "options": [
+            {
+              "points": 0,
+              "text": "Not tired or weak"
+            },
+            {
+              "points": 1,
+              "text": "Mild fatigue/weakness"
+            },
+            {
+              "points": 2,
+              "text": "Moderate fatigue/weakness"
+            },
+            {
+              "points": 3,
+              "text": "Severe fatigue/weakness, incapacitating"
+            }
+          ]
+        },
+        {
+          "item": "Dizziness/light-headedness",
+          "options": [
+            {
+              "points": 0,
+              "text": "No dizziness/light-headedness"
+            },
+            {
+              "points": 1,
+              "text": "Mild dizziness/light-headedness"
+            },
+            {
+              "points": 2,
+              "text": "Moderate dizziness/light-headedness"
+            },
+            {
+              "points": 3,
+              "text": "Severe dizziness/light-headedness, incapacitating"
+            }
+          ]
+        }
+      ],
+      "ams_clinical_functional_score": {
+        "question": "Overall, if you had AMS symptoms, how did they affect your activities?",
+        "options": [
+          {
+            "points": 0,
+            "text": "Not at all"
+          },
+          {
+            "points": 1,
+            "text": "Symptoms present, but did not force any change in activity or itinerary"
+          },
+          {
+            "points": 2,
+            "text": "My symptoms forced me to stop the ascent or to go down on my own power"
+          },
+          {
+            "points": 3,
+            "text": "Had to be evacuated to a lower altitude"
+          }
+        ],
+        "note": "Recorded and reported separately; NOT added into the 0-12 symptom total."
+      },
+      "total_range": [
+        0,
+        12
+      ],
+      "diagnostic_criteria": "Recent altitude gain, headache scoring at least 1 point, and a total symptom score of at least 3.",
+      "severity_bands": {
+        "mild": [
+          3,
+          5
+        ],
+        "moderate": [
+          6,
+          9
+        ],
+        "severe": [
+          10,
+          12
+        ]
+      },
+      "change_from_1991_version": "The 1991 five-item score included 'Difficulty sleeping' (0 = slept as well as usual, 1 = did not sleep as well as usual, 2 = woke many times / poor night's sleep, 3 = could not sleep at all). The 2018 revision REMOVED sleep disturbance because it correlates poorly with the other AMS symptoms and reflects hypoxia-driven periodic breathing independent of AMS. Max total therefore fell from 15 to 12.",
+      "caveat": "The committee states the score was designed for research and is not a substitute for clinical judgement.",
+      "sources": [
+        "https://journals.sagepub.com/doi/full/10.1089/ham.2017.0164",
+        "https://www.physio-pedia.com/Lake_Louise_Questionnaire_for_the_Symptoms_of_Acute_Mountain_Sickness",
+        "https://www.ncbi.nlm.nih.gov/books/NBK557466/"
+      ]
+    },
+    "ams_incidence": {
+      "pooled_prevalence_pct": 48.25,
+      "pooled_prevalence_95CI_pct": [
+        42.58,
+        53.96
+      ],
+      "studies": 58,
+      "n": 2705,
+      "heterogeneity_I2_pct": 82.3,
+      "relative_risk_by_altitude": {
+        "below_4500m": "reference",
+        "4500_5500m": {
+          "RR": 1.47,
+          "CI": [
+            1.25,
+            1.73
+          ]
+        },
+        "above_5500m": {
+          "RR": 1.89,
+          "CI": [
+            1.42,
+            2.51
+          ]
+        }
+      },
+      "relative_risk_by_ascent_rate": {
+        "gradual": "reference",
+        "moderate_6_to_24_h": {
+          "RR": 1.25,
+          "CI": [
+            1.12,
+            1.4
+          ]
+        },
+        "rapid_under_6_h": {
+          "RR": 1.6,
+          "CI": [
+            1.44,
+            1.78
+          ]
+        }
+      },
+      "other_risk_factors": {
+        "HR_rise_over_20_bpm": {
+          "RR": 2.35
+        },
+        "SpO2_decline_over_10_pct": {
+          "RR": 2.02
+        },
+        "male_sex": {
+          "RR": 1.15,
+          "CI": [
+            1.02,
+            1.3
+          ]
+        },
+        "prior_AMS": {
+          "RR": 1.36,
+          "CI": [
+            1.25,
+            1.48
+          ]
+        },
+        "age_over_50": {
+          "RR": 0.78,
+          "note": "protective"
+        }
+      },
+      "lowest_reported_onset_altitude_m": 2000,
+      "source": [
+        "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0345796",
+        "https://journals.sagepub.com/doi/10.1016/j.wem.2023.05.013"
+      ]
+    },
+    "hace": {
+      "diagnostic_criteria_wms_2024": "Encephalopathy in someone at altitude: ataxia (often the earliest sign) and altered mentation; also apathy, irritability, lassitude, inability to provide self-care. Usually preceded by AMS or accompanied by HAPE.",
+      "incidence_pct_at_4000_5000m": [
+        0.5,
+        1.0
+      ],
+      "rarely_below_m": 3500,
+      "typical_onset_after_ascent_days": [
+        1,
+        2
+      ],
+      "untreated_mortality_pct": 50,
+      "time_to_death_untreated_h": [
+        12,
+        24
+      ],
+      "descent_producing_marked_improvement_m": [
+        300,
+        1000
+      ],
+      "treatment": "Dexamethasone 8 mg once then 4 mg every 6 h (IV/IM/PO); oxygen to SpO2 > 90%; immediate descent; portable hyperbaric bag if descent impossible.",
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK430916/",
+        "https://journals.sagepub.com/doi/pdf/10.1016/j.wem.2023.05.013"
+      ]
+    },
+    "hape": {
+      "diagnostic_criteria_lake_louise_consensus": "At least 2 of: chest tightness or pain, cough, dyspnoea at rest, decreased exercise tolerance; PLUS at least 2 of: central cyanosis, rales or wheeze, tachycardia, tachypnoea.",
+      "wms_2024_clinical_description": "Dyspnoea on exertion out of proportion to previous experience at altitude, non-productive cough, fatigue, weakness, gurgling sensation in the chest.",
+      "incidence_pct_at_4500m": [
+        0.6,
+        6.0
+      ],
+      "incidence_pct_at_5500m": [
+        2.0,
+        15.0
+      ],
+      "untreated_mortality_pct_up_to": 50,
+      "treated_mortality_pct_up_to": 11,
+      "recurrence_rate_pct_up_to": 60,
+      "risk_factors": "Low hypoxic ventilatory response, rapid ascent, male sex, sedative use, high salt intake, cold ambient temperature, heavy exertion, pre-existing pulmonary vascular abnormality.",
+      "treatment": "Descend 1000 m or until symptoms resolve; oxygen titrated to SpO2 > 90%; nifedipine 30 mg ER q12h or 20 mg ER q8h as adjunct.",
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK430819/",
+        "https://journals.sagepub.com/doi/pdf/10.1016/j.wem.2023.05.013"
+      ]
+    },
+    "ventilatory_acclimatisation": {
+      "physiology": "Hypoxaemia stimulates carotid-body chemoreceptors, raising minute ventilation. The resulting hypocapnia and respiratory alkalosis restrain ventilation until the kidney excretes bicarbonate over hours to days, allowing pH to fall back toward normal and ventilation to rise further. Central/peripheral chemoreceptor sensitisation increases hypoxic ventilatory response over the same period.",
+      "measured_time_course_1400m_to_4300m_over_8_9_days": {
+        "study": "Lowlanders, incremental ascent 1400 m -> 4300 m over 8-9 days.",
+        "pH": {
+          "at_1400m": 7.4,
+          "sd_1": 0.04,
+          "at_4300m": 7.43,
+          "sd_2": 0.02,
+          "change": 0.03,
+          "p": 0.0006
+        },
+        "PaCO2_mmHg": {
+          "at_1400m": 38.2,
+          "sd_1": 2.4,
+          "at_4300m": 31.5,
+          "sd_2": 2.5,
+          "change": -6.7,
+          "p": "<0.0001"
+        },
+        "bicarbonate_mM": {
+          "at_1400m": 23.2,
+          "sd_1": 1.3,
+          "at_4300m": 20.6,
+          "sd_2": 1.1,
+          "change": -2.6,
+          "p": "<0.0001"
+        },
+        "SpO2_pct": {
+          "at_1400m": 97.7,
+          "sd_1": 1.2,
+          "at_4300m": 90.4,
+          "sd_2": 4.2,
+          "change": -7.3,
+          "p": "<0.0001"
+        },
+        "alveolar_ventilation_l_per_min": {
+          "at_1400m": 4.5,
+          "sd_1": 0.3,
+          "at_4300m": 5.5,
+          "sd_2": 0.4,
+          "p": "<0.0001"
+        },
+        "key_finding": "After 8-9 days at 4300 m lowlanders were STILL alkalaemic - renal compensation is incomplete, so ventilatory acclimatisation is not finished at ~9 days.",
+        "source": "https://par.nsf.gov/servlets/purl/10636127"
+      },
+      "field_evidence_of_progressive_hypocapnia_with_altitude": {
+        "PaCO2_mmHg_by_altitude": {
+          "75m": 36.6,
+          "5300m": 20.4,
+          "6400m": 18.2,
+          "7100m": 16.7,
+          "8400m": 13.3
+        },
+        "pH_by_altitude": {
+          "75m": 7.4,
+          "5300m": 7.46,
+          "6400m": 7.51,
+          "7100m": 7.53,
+          "8400m": 7.53
+        },
+        "base_excess_at_8400m_mmol_per_l": -6.9,
+        "note": "Acclimatised climbers reach an extreme respiratory alkalosis; the alkalosis left-shifts the O2 dissociation curve, which is a major reason SaO2 is as high as ~54% at a PaO2 of only 24.6 mmHg.",
+        "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa0801581"
+      },
+      "deterioration_altitude": "Humans can acclimatise and remain indefinitely up to about 5000 m; above that 'high-altitude deterioration' prevents indefinite residence. The highest recorded long-term human habitation is 5950 m (2 years).",
+      "deterioration_sources": [
+        "https://academic.oup.com/icb/article/46/1/25/661337",
+        "https://en.wikipedia.org/wiki/Death_zone"
+      ]
+    },
+    "haemoglobin_mass": {
+      "study": "AltitudeOmics; CO-rebreathing Hbmass at 5260 m (Mt Chacaltaya), sea-level natives.",
+      "hbmass_change_pct": {
+        "day_1": {
+          "value": 0,
+          "p": 0.206,
+          "note": "not different from sea level"
+        },
+        "day_7": {
+          "value": 3.7,
+          "sd": 5.8,
+          "p": "<0.01"
+        },
+        "day_16": {
+          "value": 7.6,
+          "sd": 6.6,
+          "p": "<0.001"
+        }
+      },
+      "approx_rate_pct_per_week": 3.8,
+      "rate_derived": true,
+      "rate_note": "DERIVED: 7.6% over 16 days ~ 3.3-3.8%/week; the paper does not state a per-week rate.",
+      "on_descent_to_1525m_hbmass_change_pct": {
+        "value": -6.0,
+        "sd": 3.7,
+        "p": 0.001,
+        "time": "within 7 days"
+      },
+      "plasma_volume": "Absolute and relative plasma volume reduced at day 7 and day 16 vs sea level; venous [Hb] and haematocrit increased at both timepoints.",
+      "field_haemoglobin_at_8400m_g_per_dl": 19.3,
+      "field_hb_source": "https://www.nejm.org/doi/full/10.1056/NEJMoa0801581",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0108788",
+        "https://www.nejm.org/doi/full/10.1056/NEJMoa0801581"
+      ]
+    },
+    "ascent_rate_limits": {
+      "wms_2024_recommendation": {
+        "quote": "individuals should not increase the sleeping elevation by more than 500 m/d and should include a rest day (ie, no ascent to higher sleeping elevation) every 3 to 4 d",
+        "applies_above_m": 3000,
+        "sleeping_altitude_gain_limit_m_per_day": 500,
+        "rest_day_interval_days": [
+          3,
+          4
+        ],
+        "source": "https://journals.sagepub.com/doi/pdf/10.1016/j.wem.2023.05.013"
+      },
+      "commercial_8000m_operator_practice": {
+        "sleeping_altitude_gain_limit_m_per_day": [
+          300,
+          500
+        ],
+        "quote": "no more than 300 to 500 meters of sleeping altitude per day",
+        "source": "https://marveltreks.com/acclimatize-during-k2-expedition/"
+      },
+      "climb_high_sleep_low_principle": "Ascend to a higher altitude during the day, then descend to sleep lower; the hypoxic stimulus of the day's high point drives acclimatisation while the lower sleeping altitude limits nocturnal desaturation, periodic breathing and AMS risk."
+    },
+    "rotation_schedules": {
+      "k2_abruzzi_typical": {
+        "camps_m": {
+          "BC": 5150,
+          "C1": 6050,
+          "C2": 6700,
+          "C3": 7250,
+          "C4": 8000,
+          "summit": 8611
+        },
+        "structure": "2-3 rotations. Rotation 1: BC -> C1 (6050 m), overnight, return. Rotation 2: BC -> C2 (6700 m) with a 'touch' of C3 (7250 m). Optional rotation 3: a night at C3. 4-5 rest days at BC between rotations. Total expedition 6-8 weeks.",
+        "source": "https://marveltreks.com/acclimatize-during-k2-expedition/"
+      },
+      "everest_south_side_reference_schedule": {
+        "rotation_1": "Day 24 EBC -> C1 6000 m (1 night); Day 25-26 C1/C2 6400 m (1-2 nights); Day 27 descend to EBC.",
+        "rotation_2": "Day 29 EBC -> C2 6400 m; Day 30 rest at C2; Day 31 C2 -> C3 7100 m touch, sleep C2; Day 32 return EBC.",
+        "summit_push": "Day 1 EBC -> C2; Day 2 rest C2; Day 3 C2 -> C3 7100 m; Day 4 C3 -> South Col 7900 m; Day 5 contingency at South Col; Day 6 summit before dawn, return to South Col, descend to C2; Day 7 EBC.",
+        "typical_weather_windows": "mid-to-late May",
+        "source": "https://everestexpedition.co.uk/everest/everest-acclimatisation-schedule/"
+      }
+    }
+  },
+  "6_death_zone_deterioration": {
+    "definition": {
+      "threshold_m": 8000,
+      "pressure_below_mbar": 356,
+      "quote": "altitudes above which the pressure of oxygen is insufficient to sustain human life for an extended time span",
+      "source": "https://en.wikipedia.org/wiki/Death_zone"
+    },
+    "weight_loss": {
+      "operation_everest_ii_40_days": {
+        "total_kg": 7.4,
+        "fat_free_mass_kg": 5.05,
+        "fat_mass_kg": 2.51,
+        "pct_of_loss_that_was_ffm": 67,
+        "exposure_days": 38,
+        "mean_rate_kg_per_day": 0.19,
+        "rate_derived": true,
+        "rate_note": "DERIVED: 7.4 kg / 38 d = 0.195 kg/day. The paper reports totals, not a daily rate.",
+        "source": "https://www.mdpi.com/2072-6643/6/2/665"
+      },
+      "field_expedition_range": {
+        "total_kg": [
+          1.9,
+          7.4
+        ],
+        "duration_days": [
+          13,
+          40
+        ],
+        "total_pct_body_weight": [
+          5,
+          15
+        ],
+        "source": "https://www.mdpi.com/2072-6643/6/2/665"
+      },
+      "ad_libitum_studies_rate_g_per_day": {
+        "range": [
+          85,
+          474
+        ],
+        "mean": 200,
+        "per_week_kg": 1.4,
+        "note": "Mean ~200 g/day (1.4 kg/week) across ad libitum feeding studies at altitude - roughly three times what the measured energy deficit alone predicts.",
+        "extreme_case_g_per_day": 500,
+        "extreme_case_note": "Whitten and Janoski (1969), nearly 0.5 kg/day, unpalatable liquid formula diet.",
+        "source": "https://www.ncbi.nlm.nih.gov/books/NBK232861/"
+      },
+      "above_5000m": {
+        "pct_of_weight_loss_from_fat_free_mass": [
+          60,
+          70
+        ],
+        "comparison_normoxic_caloric_restriction_pct": 25,
+        "threshold_statement": "Weight maintenance is 'extremely difficult, if not impossible' above 5000 m and becomes 'virtually impossible' at progressively higher elevations despite nutritional intervention.",
+        "source": "https://www.mdpi.com/2072-6643/6/2/665"
+      },
+      "shishapangma_field_study_40_days_above_5900m": {
+        "ffm_loss_kg": 1.9,
+        "fat_loss_kg": 0.9,
+        "source": "https://www.mdpi.com/2072-6643/6/2/665"
+      },
+      "estimated_daily_deficit_kcal": {
+        "reduced_intake": 180,
+        "raised_bmr": 300,
+        "total": 480,
+        "bmr_increase_pct": 17,
+        "source": "https://www.ncbi.nlm.nih.gov/books/NBK232861/"
+      }
+    },
+    "muscle_loss": {
+      "operation_everest_ii_thigh_csa_reduction_pct": 17,
+      "everest_field_expedition_vastus_lateralis_csa_reduction_pct": 20,
+      "everest_field_exposure": "8 weeks above 5000 m",
+      "muscle_fibre_reduction_above_8000m_pct": 17,
+      "sources": [
+        "https://www.mdpi.com/2072-6643/6/2/665",
+        "https://www.mdpi.com/1660-4601/20/4/3186",
+        "https://paulogentil.com/pdf/Operation%20Everest%20II%20-%20maximal%20oxygen%20uptake%20at%20extreme%20altitude.pdf"
+      ]
+    },
+    "sleep_quality": {
+      "apnoea_hypopnoea_index_per_h": {
+        "508m": "<5",
+        "5300m_day1": 138,
+        "5300m_day10": 51,
+        "7500m_peak": 148
+      },
+      "pct_of_night_with_disturbed_breathing": {
+        "5300m_day1": ">90",
+        "5300m_day10": 20
+      },
+      "nocturnal_SpO2_pct": {
+        "5300m_arrival": 71,
+        "5300m_day10": 73,
+        "6600m_day5": 66,
+        "6600m_day12": 62,
+        "7500m": 58,
+        "7500m_minimum": 48
+      },
+      "apnoea_durations_s": {
+        "mean_range": [
+          11,
+          14
+        ],
+        "longest_apnoea": 44,
+        "longest_hypopnoea": 60
+      },
+      "statement_above_7500m": "Above 7500 m sleeping becomes very difficult and digesting food is near-impossible.",
+      "sources": [
+        "https://journals.sagepub.com/doi/10.1580/08-WEME-BR-187R2.1",
+        "https://en.wikipedia.org/wiki/Death_zone"
+      ]
+    },
+    "maximum_survivable_time": {
+      "above_8000m_hours_or_days": null,
+      "above_7500m_hours_or_days": null,
+      "note": "NOT SOURCED. No peer-reviewed study establishes a maximum survivable duration above 8000 m or 7500 m without descent; the figures circulated in the popular press (commonly '16-20 hours' or '2-3 days') are not traceable to a primary source and are therefore omitted. The defensible bounding facts found are listed below.",
+      "bounding_facts": [
+        {
+          "fact": "Highest documented long-term human habitation is 5950 m, sustained for 2 years.",
+          "source": "https://en.wikipedia.org/wiki/Death_zone"
+        },
+        {
+          "fact": "Humans can acclimatise and remain indefinitely only up to about 5000 m; above that high-altitude deterioration prevents indefinite residence.",
+          "source": "https://academic.oup.com/icb/article/46/1/25/661337"
+        },
+        {
+          "fact": "Of 94 mountaineers who died after climbing above 8000 m on Everest, 56% died descending from the summit and 17% after turning back - i.e. death above 8000 m is overwhelmingly a within-a-single-day event tied to a summit push rather than to cumulative multi-day residence.",
+          "source": "https://www.himalayandatabase.com/downloads/MME%20Supplemental%20Data.pdf"
+        },
+        {
+          "fact": "Weight maintenance is virtually impossible above 5000 m and net catabolism proceeds at roughly 0.2 kg/day, so time at extreme altitude is bounded by progressive wasting even when acute hypoxia is survived.",
+          "source": "https://www.mdpi.com/2072-6643/6/2/665"
+        }
+      ]
+    }
+  },
+  "7_frostbite": {
+    "nws_osczevski_bluestein_wind_chill": {
+      "formula_imperial": "WCT [degF] = 35.74 + 0.6215*T - 35.75*V^0.16 + 0.4275*T*V^0.16",
+      "variables_imperial": {
+        "WCT": "wind chill temperature, degF",
+        "T": "air temperature, degF",
+        "V": "wind speed, mph (measured at 10 m / standard anemometer height)"
+      },
+      "formula_metric": "WCT [degC] = 13.12 + 0.6215*T - 11.37*V^0.16 + 0.3965*T*V^0.16",
+      "variables_metric": {
+        "WCT": "wind chill temperature, degC",
+        "T": "air temperature, degC",
+        "V": "wind speed at 10 m, km/h"
+      },
+      "note_on_published_metric_constant": "Szymczak et al. print the second coefficient as 0.621; the NWS/Environment Canada value is 0.6215. Use 0.6215.",
+      "model_basis": "Heat flow from the upwind side of a head-sized cylinder moving at walking speed (Osczevski & Bluestein 2005; adopted by NWS and Environment Canada in 2001).",
+      "adopted": 2001,
+      "sources": [
+        "https://www.weather.gov/safety/cold-wind-chill-chart",
+        "https://journals.ametsoc.org/view/journals/bams/86/10/bams-86-10-1453.xml",
+        "https://pdfs.semanticscholar.org/3886/6b81737f7f1f1f5618065b5f70c048d6fa38.pdf"
+      ]
+    },
+    "facial_frostbite_time_equation": {
+      "formula": "FFT [min] = (-24.5*(0.667*V + 4.8) + 2111) * (-4.8 - T)^(-1.668)",
+      "variables": {
+        "FFT": "time for exposed facial flesh to freeze, minutes",
+        "V": "wind speed at 10 m, km/h",
+        "T": "air temperature, degC"
+      },
+      "attribution": "Tikuisis & Osczevski (2003) / Osczevski & Bluestein (2005), as reproduced by Szymczak et al. 2021 equation (5).",
+      "caveat": "The equation returns negative values when conditions exceed the index's calibration range; Szymczak et al. report negative FFT (e.g. -4 min) for the most extreme winter 8000 m summit days and treat those as 'effectively instantaneous'.",
+      "sources": [
+        "https://pdfs.semanticscholar.org/3886/6b81737f7f1f1f5618065b5f70c048d6fa38.pdf",
+        "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.696335/full",
+        "https://journals.ametsoc.org/view/journals/bams/86/10/bams-86-10-1453.xml"
+      ]
+    },
+    "frostbite_risk_thresholds_by_wind_chill": {
+      "source_authority": "Environment and Climate Change Canada wind chill index (same underlying model as the NWS chart)",
+      "bands": [
+        {
+          "WCT_degC": [
+            0,
+            -9
+          ],
+          "risk": "Low",
+          "time_to_freeze_exposed_skin": "n/a",
+          "effect": "slight increase in physical discomfort"
+        },
+        {
+          "WCT_degC": [
+            -10,
+            -27
+          ],
+          "risk": "Moderate",
+          "time_to_freeze_exposed_skin": "n/a",
+          "effect": "discomfort; hypothermia and frostbite risk with prolonged exposure"
+        },
+        {
+          "WCT_degC": [
+            -28,
+            -39
+          ],
+          "risk": "High",
+          "time_to_freeze_exposed_skin_min": [
+            10,
+            30
+          ]
+        },
+        {
+          "WCT_degC": [
+            -40,
+            -47
+          ],
+          "risk": "Very high",
+          "time_to_freeze_exposed_skin_min": [
+            5,
+            10
+          ]
+        },
+        {
+          "WCT_degC": [
+            -48,
+            -54
+          ],
+          "risk": "Severe",
+          "time_to_freeze_exposed_skin_min": [
+            2,
+            5
+          ]
+        },
+        {
+          "WCT_degC": "<= -55",
+          "risk": "Extreme",
+          "time_to_freeze_exposed_skin_min": "<2"
+        }
+      ],
+      "caveat": "In sustained winds over 50 km/h frostbite can occur faster than the table indicates.",
+      "nws_chart_anchor": "At 0 degF air temperature with 15 mph wind (WCT -19 degF) exposed skin can freeze in 30 minutes.",
+      "sources": [
+        "https://www.canada.ca/en/services/environment/weather/severeweather/wind-chill-index.html",
+        "https://www.weather.gov/safety/cold-wind-chill-chart"
+      ]
+    },
+    "k2_and_everest_summit_conditions": {
+      "k2_july": {
+        "T_degC": -21,
+        "T_sd": 1,
+        "wind_m_per_s": 15,
+        "wind_sd": 3,
+        "WCT_degC": -37,
+        "WCT_sd": 2,
+        "facial_frostbite_time_min": 11,
+        "fft_sd": 2
+      },
+      "everest_may": {
+        "T_degC": -26,
+        "T_sd": 1,
+        "wind_m_per_s": 16,
+        "wind_sd": 3,
+        "WCT_degC": -45,
+        "WCT_sd": 2,
+        "facial_frostbite_time_min": 6,
+        "fft_sd": 1
+      },
+      "k2_midwinter": {
+        "T_degC": -45,
+        "T_sd": 1,
+        "wind_m_per_s": 27,
+        "wind_sd": 4,
+        "WCT_degC": -76,
+        "WCT_sd": 2,
+        "facial_frostbite_time_min": 1
+      },
+      "everest_midwinter": {
+        "T_degC": -36,
+        "T_sd": 2,
+        "wind_m_per_s": 41,
+        "wind_sd": 6,
+        "WCT_degC": -66,
+        "WCT_sd": 3,
+        "facial_frostbite_time_min": "<1"
+      },
+      "extremes_on_successful_summit_days": {
+        "lowest_T_degC": -45,
+        "lowest_T_peak": "Nanga Parbat, winter",
+        "highest_wind_m_per_s": 48,
+        "highest_wind_peak": "Kangchenjunga, winter",
+        "lowest_WCT_degC": -69,
+        "lowest_WCT_peak": "Everest, winter, with supplemental oxygen",
+        "shortest_FFT_min": -4,
+        "shortest_FFT_peaks": "Kangchenjunga, Shisha Pangma"
+      },
+      "sources": [
+        "https://www.mdpi.com/1660-4601/18/6/3040",
+        "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.696335/full"
+      ]
+    },
+    "incidence_in_mountaineers": {
+      "study": "Harirchi et al., Br J Sports Med 2005; survey of 637 Iranian mountaineers, March 2000 - March 2002.",
+      "annual_incidence_per_1000_mountaineers": 366,
+      "total_incidents": 467,
+      "by_grade_per_1000_per_year": {
+        "grade_1": 304,
+        "grade_2": 41.7,
+        "grade_3": 15.7,
+        "grade_4": 4.8
+      },
+      "pct_grade_1": 83.0,
+      "anatomical_distribution_pct": {
+        "hands": 26.4,
+        "feet": 24.1,
+        "other_nose_ears_cheeks_chin": "remainder"
+      },
+      "by_altitude": {
+        "below_2800m": {
+          "cases": 3,
+          "pct": 0.6
+        },
+        "2800_3960m": {
+          "cases": 196,
+          "pct": 42.0
+        },
+        "3961_4400m": {
+          "cases": 111,
+          "pct": 23.8
+        },
+        "4401_7165m": {
+          "cases": 157,
+          "pct": 33.6
+        }
+      },
+      "seasonality": "Peak January-February (at least 3x more injuries than other months), with a secondary summer peak during high-altitude expeditions.",
+      "predisposing_factors": {
+        "lack_of_proper_equipment_odds_ratio": 14.3,
+        "self_reported_causes_pct": {
+          "inappropriate_clothing": 45.3,
+          "lack_or_incorrect_equipment_use": 18.2,
+          "poor_cold_weather_knowledge": 14.6,
+          "severe_cold_weather": 12.6,
+          "wet_clothing": 2.6
+        }
+      },
+      "sources": [
+        "https://www.academia.edu/57389685/Frostbite_incidence_and_predisposing_factors_in_mountaineers_Commentary",
+        "https://pubmed.ncbi.nlm.nih.gov/16306495/"
+      ]
+    },
+    "hypoxia_dehydration_and_frostbite_susceptibility": {
+      "documented_mechanisms": [
+        "Falling VO2max with altitude reduces the body's capacity for metabolic heat production, so core temperature is defended by peripheral vasoconstriction rather than by thermogenesis.",
+        "Dehydration, cold, the altitude-induced fall in plasma volume and increased erythropoietin production all raise blood viscosity and reduce peripheral blood flow.",
+        "Reduced peripheral perfusion secondary to hypoxia has an additive effect on frostbite pathophysiology.",
+        "Microcirculatory recovery after high-altitude frostbite is significantly slower than after frostbite at low altitude."
+      ],
+      "quantitative_data": null,
+      "quantitative_note": "NOT SOURCED as numbers: the mechanistic relationship is documented but no accessible source gives an effect size (e.g. odds ratio of frostbite per unit of haematocrit or per litre of fluid deficit). Harirchi's survey did not analyse dehydration or exhaustion.",
+      "supporting_quantitative_context": {
+        "haematocrit_at_8400m_hb_g_per_dl": 19.3,
+        "plasma_volume": "reduced at day 7 and 16 at 5260 m (AltitudeOmics)",
+        "sources": [
+          "https://www.nejm.org/doi/full/10.1056/NEJMoa0801581",
+          "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0108788"
+        ]
+      },
+      "rewarming_protocol": {
+        "water_temp_degC": [
+          40,
+          42
+        ],
+        "additive": "mild antibacterial agent",
+        "frequency": "twice-daily baths, redress every 12-24 h"
+      },
+      "sources": [
+        "https://www.intechopen.com/chapters/75697"
+      ]
+    }
+  },
+  "8_hypothermia_and_heat_balance": {
+    "metabolic_heat_production": {
+      "met_definition": {
+        "one_met_W_per_m2": 58,
+        "one_met_total_W_approx": 104,
+        "du_bois_body_surface_area_m2": 1.8,
+        "source": "https://www.engineeringtoolbox.com/met-metabolic-rate-d_733.html"
+      },
+      "activity_table_W_per_m2": [
+        {
+          "activity": "sleeping",
+          "W_per_m2": 46
+        },
+        {
+          "activity": "walking level 2 km/h",
+          "W_per_m2": 110,
+          "met": 1.9
+        },
+        {
+          "activity": "walking level 5 km/h",
+          "W_per_m2": 200,
+          "met": 3.4
+        },
+        {
+          "activity": "digging with a spade",
+          "W_per_m2": 380,
+          "met": 6.5
+        },
+        {
+          "activity": "skiing on level 9 km/h",
+          "W_per_m2": 405,
+          "met": 7.0
+        },
+        {
+          "activity": "forestry work with an axe",
+          "W_per_m2": 500,
+          "met": 8.5
+        },
+        {
+          "activity": "running 15 km/h",
+          "W_per_m2": 550,
+          "met": 9.5
+        }
+      ],
+      "total_watts_conversion": "Total heat production W = (W/m2) * body surface area; 1.8 m2 for a standard adult.",
+      "worked_range_derived": {
+        "walking_5kmh_total_W": 360,
+        "heavy_work_total_W": 900,
+        "derived": true,
+        "note": "DERIVED by multiplying the sourced W/m2 values by the sourced 1.8 m2 Du Bois area. No accessible source measures metabolic heat production specifically while climbing above 8000 m; note that at extreme altitude VO2max itself caps total metabolic rate at roughly 15-18 ml/kg/min, i.e. ~370-440 W for a 70 kg climber assuming 20.9 kJ per litre of O2."
+      },
+      "vo2max_derived_power_ceiling_at_8611m": {
+        "VO2max_ml_kg_min": 17.8,
+        "body_mass_kg": 70,
+        "VO2_l_per_min": 1.25,
+        "metabolic_power_W": 435,
+        "derived": true,
+        "note": "DERIVED: 17.8 ml/kg/min * 70 kg = 1246 ml/min = 1.25 L O2/min; at 20.9 kJ per L O2 this is 435 W of total metabolic power, of which roughly 20-25% appears as external work and the rest as heat. Uses the sourced K2-July VO2max of 17.8 ml/kg/min.",
+        "sources": [
+          "https://www.mdpi.com/1660-4601/18/6/3040"
+        ]
+      },
+      "pandolf_equation": {
+        "formula": "M = 1.5*W + 2.0*(W+L)*(L/W)^2 + eta*(W+L)*(1.5*V^2 + 0.35*V*G)",
+        "variables": {
+          "M": "metabolic rate, watts",
+          "W": "body mass, kg",
+          "L": "external load mass, kg",
+          "V": "walking velocity, m/s",
+          "G": "grade, percent",
+          "eta": "terrain factor, dimensionless"
+        },
+        "terrain_factors": {
+          "blacktop_road": 1.0,
+          "dirt_road_hardpack_trail": 1.1,
+          "light_brush_packed_grass": 1.2,
+          "heavy_brush_loose_dirt": 1.5,
+          "hard_snow": 1.3,
+          "soft_snow_ankle_deep": 1.6,
+          "loose_sand": 2.1
+        },
+        "citation": "Pandolf KB, Givoni B, Goldman RF. Predicting energy expenditure with loads while standing or walking very slowly. J Appl Physiol. 1977;43(4):577-581.",
+        "corrections": "Pimental & Pandolf (1979) and Santee (2001) added downhill/negative-grade terms; Looney (2019) refined negative grades. The specific downhill formulae were not obtainable from an accessible source.",
+        "caveat": "Pandolf is a sea-level normoxic model; it predicts the metabolic COST of the task, which at extreme altitude may exceed the climber's available VO2max, in which case the task is unsustainable rather than merely expensive.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Pandolf_equation",
+          "https://ruckauthority.com/guides/pandolf-equation-rucking"
+        ]
+      }
+    },
+    "clothing_insulation": {
+      "clo_definition": {
+        "one_clo_m2K_per_W": 0.155,
+        "reference_condition": "insulation needed for a resting person to be thermally comfortable at 21 degC, air movement 0.1 m/s, RH < 50% (a business suit)",
+        "source": "https://www.engineeringtoolbox.com/clo-clothing-thermal-insulation-d_732.html"
+      },
+      "measured_component_values": {
+        "down_insulation_dry_clo": 1.68,
+        "down_insulation_wet_clo": "near zero",
+        "primaloft_gold_pct_clo_retained_when_wet": [
+          97,
+          98
+        ],
+        "highly_insulating_coveralls_clo": [
+          1.03,
+          1.13
+        ],
+        "parka_clo": 0.7,
+        "sources": [
+          "https://www.engineeringtoolbox.com/clo-clothing-thermal-insulation-d_732.html",
+          "https://soldiersystems.net/2021/08/21/arctic-environment-why-the-insulation-in-your-clothing-system-is-critical-to-mission-success/"
+        ]
+      },
+      "additivity": "An ensemble clo value is obtained by summing the clo values of the individual garments worn.",
+      "8000m_suit_clo": null,
+      "8000m_suit_note": "NOT SOURCED. No manufacturer specification or laboratory (guarded-manikin) clo measurement for a specific 8000 m down suit was found in an accessible source. Use the required-insulation equation below to derive the clo an 8000 m ensemble must supply for a given ambient temperature and metabolic rate, rather than assuming a value."
+    },
+    "required_insulation_and_heat_balance": {
+      "iso_11079_heat_balance": {
+        "formula": "M - W = E + C + K + R + Cres + Eres + S",
+        "variables": {
+          "M": "metabolic rate, W/m2",
+          "W": "external mechanical work, W/m2",
+          "E": "evaporative heat loss at the skin, W/m2",
+          "C": "convective heat loss, W/m2",
+          "K": "conductive heat loss, W/m2",
+          "R": "radiative heat loss, W/m2",
+          "Cres": "respiratory convective loss, W/m2",
+          "Eres": "respiratory evaporative loss, W/m2",
+          "S": "rate of body heat storage, W/m2"
+        },
+        "ireq": "IREQ = (tsk - tcl) / (R + C)   [m2K/W]",
+        "ireq_variables": {
+          "tsk": "mean skin temperature, degC",
+          "tcl": "clothing surface temperature, degC",
+          "R+C": "dry heat loss at the clothing surface, W/m2"
+        },
+        "clothing_surface_temp": "tcl = tsk - IREQ*(M - W - E - Cres - Eres)",
+        "interpretation": "IREQneutral is the insulation needed for thermal neutrality; IREQminimal the insulation below which body heat storage S becomes negative and core temperature falls. Cold stress exists whenever the insulation actually worn (Icl) is less than IREQminimal; exposure time is then limited.",
+        "source": "https://cdn.standards.iteh.ai/samples/38900/92fb892385a24045a2decbbf2ba0d6c7/ISO-11079-2007.pdf"
+      },
+      "simplified_required_clo": {
+        "formula": "Iclo ~ 0.148 * (33 - Ta) / M",
+        "variables": {
+          "Iclo": "required total insulation, clo",
+          "Ta": "operative (ambient) temperature, degC",
+          "33": "minimum comfortable mean skin temperature, degC",
+          "M": "metabolic rate in met (1 met = 58.2 W/m2)"
+        },
+        "fahrenheit_form": "Iclo ~ 0.082 * (91.4 - ta) / M   [ta in degF]",
+        "source": "https://lipidity.com/clo/required/"
+      },
+      "worked_examples_derived": [
+        {
+          "scenario": "K2 summit day, July: Ta = -21 degC, climbing at ~3 met",
+          "required_clo": 2.66,
+          "derived": true
+        },
+        {
+          "scenario": "K2 C4 stationary in a tent, July night: Ta = -25 degC, resting at 1 met",
+          "required_clo": 8.58,
+          "derived": true
+        },
+        {
+          "scenario": "K2 summit, midwinter: Ta = -45 degC, climbing at ~3 met",
+          "required_clo": 3.85,
+          "derived": true
+        }
+      ],
+      "worked_examples_note": "DERIVED by evaluating the sourced simplified required-clo equation with the sourced K2 summit temperatures. This equation ignores wind, which at 15 m/s dominates: the wind chill temperature (-37 degC on K2 in July) is the temperature that should be used for exposed or poorly wind-proofed surfaces. NOTE on the resting example: 8.6 clo exceeds anything wearable - published garment clo values top out near 1.03-1.13 clo for a single insulating coverall and ~1.68 clo for a down layer, so a realistic 8000 m clothing ensemble is on the order of 3-5 clo. The arithmetic therefore states the real constraint correctly: at rest at -25 degC a climber in a suit alone is in negative heat balance, and the deficit must be closed by a sleeping bag (added insulation) or by raising metabolic rate M - which at extreme altitude is capped by VO2max. Maximum achievable ensemble clo was NOT SOURCED to a laboratory measurement.",
+      "conditions_under_which_core_temperature_falls": "Core temperature falls when S in the ISO 11079 heat balance is negative, i.e. when the insulation worn is below IREQminimal for the prevailing air temperature, wind and metabolic rate. At extreme altitude the metabolic term M is capped by VO2max (section 4 / section 8), so the classic compensation of 'work harder to stay warm' is unavailable: a climber moving at 170-225 m/h near the summit is already close to the sustainable ceiling, and any halt (belaying, queueing, waiting at the Bottleneck) drops M toward resting levels while ambient conditions are unchanged, converting a marginal heat balance into a negative one.",
+      "sources": [
+        "https://cdn.standards.iteh.ai/samples/38900/92fb892385a24045a2decbbf2ba0d6c7/ISO-11079-2007.pdf",
+        "https://lipidity.com/clo/required/",
+        "https://www.mdpi.com/1660-4601/18/6/3040"
+      ]
+    }
+  },
+  "9_energy_and_hydration": {
+    "daily_energy_expenditure": {
+      "doubly_labelled_water_extreme_altitude_kcal_per_day": [
+        3250,
+        4636
+      ],
+      "doubly_labelled_water_lower_altitude_kcal_per_day": 5000,
+      "physical_activity_level_multiplier_of_resting_ee": [
+        1.85,
+        3.0
+      ],
+      "bmr_increase_at_altitude_pct": 17,
+      "bmr_increase_kcal_per_day": 300,
+      "note": "3250-4636 kcal/day is the measured (doubly labelled water) total energy expenditure range at extreme altitude; the higher ~5000 kcal/day figure comes from lower-altitude expedition days where a climber can actually sustain a higher work rate.",
+      "sources": [
+        "https://www.mdpi.com/1660-4601/20/4/3186",
+        "https://www.mdpi.com/2072-6643/6/2/665",
+        "https://www.ncbi.nlm.nih.gov/books/NBK232861/"
+      ]
+    },
+    "energy_intake_and_appetite_suppression": {
+      "intake_as_pct_of_requirement": [
+        50,
+        70
+      ],
+      "decrease_in_energy_intake_pct": [
+        30,
+        50
+      ],
+      "ad_libitum_intake_reduction_vs_sea_level_kcal_per_day": 180,
+      "total_daily_energy_deficit_kcal": 480,
+      "anorexia": "Described as 'nearly universal' at altitude and hormonally mediated; weight loss occurs even when palatable food is freely available.",
+      "counter_evidence": "Butterfield's enforced-feeding studies at 4300 m reduced weight loss to under 50 g/day, or abolished it, when energy needs were matched from day one - i.e. much of the wasting is intake-driven, not obligatory.",
+      "practical_intake_above_7000m": "Small portions of easy-to-digest energy (gels, chocolate) with one to one-and-a-half litres of available water.",
+      "macronutrients": {
+        "carbohydrate_g_per_kg_per_day_sea_level_reference": [
+          8,
+          12
+        ],
+        "carbohydrate_g_per_h_during_exercise": [
+          30,
+          70
+        ],
+        "carbohydrate_pct_of_calories_in_practice_up_to": 80,
+        "protein_g_per_kg_per_day": [
+          1.3,
+          1.8
+        ],
+        "note": "Protein intakes above 2.0 g/kg/day did not prevent lean mass loss during energy deficit."
+      },
+      "sources": [
+        "https://www.mdpi.com/1660-4601/20/4/3186",
+        "https://www.mdpi.com/2072-6643/6/2/665",
+        "https://www.ncbi.nlm.nih.gov/books/NBK232861/"
+      ]
+    },
+    "respiratory_water_loss_and_hydration": {
+      "respiratory_water_loss_up_to_4000m_ml_per_day": {
+        "men": 1900,
+        "women": 850
+      },
+      "additional_urinary_loss_ml_per_day": 500,
+      "fluid_replacement_recommendation": "400-800 mL/h with 0.5-1 g sodium per litre of water",
+      "above_4000m": null,
+      "above_4000m_note": "NOT SOURCED as a measured number above 4000 m. The mechanism is documented (very low absolute humidity plus the large increase in minute ventilation from ventilatory acclimatisation raise insensible respiratory loss), and alveolar ventilation rises from 4.5 to 5.5 L/min between 1400 and 4300 m at rest, with maximal exercise ventilation of 185 L/min BTPS even at a simulated Everest summit - but no accessible study reports L/day of respiratory water loss at 7000-8600 m.",
+      "sources": [
+        "https://www.mdpi.com/1660-4601/20/4/3186",
+        "https://par.nsf.gov/servlets/purl/10636127",
+        "https://paulogentil.com/pdf/Operation%20Everest%20II%20-%20maximal%20oxygen%20uptake%20at%20extreme%20altitude.pdf"
+      ]
+    },
+    "snow_melt_water_production_at_c3_c4": {
+      "litres_produced_per_climber_per_day": null,
+      "litres_drunk_per_climber_per_day": null,
+      "note": "NOT SOURCED. No measured study of snow-melt water production or intake at 7000-8000 m camps was found. The only quantitative practitioner figures located are fuel budgets, below.",
+      "fuel_budget_practitioner_figures": {
+        "white_gas_ml_per_person_per_day_summer": 120,
+        "white_gas_ml_per_person_per_day_winter_expedition": 200,
+        "possible_reduction_with_optimised_setup_pct": 30,
+        "relative_yield": "A given unit of fuel produces about 10x more cold water than boiling water, and about 5x as much hot water as boiling water.",
+        "stove_output_BTU": {
+          "MSR_Reactor": 9000,
+          "MSR_WhisperLite": 9500,
+          "Jetboil_Zip": 4500,
+          "Trangia": 3500
+        },
+        "source": "https://www.andy-kirkpatrick.com/blog/view/snow-melting-nazi"
+      },
+      "closest_sourced_intake_statement": "The IJERPH nutrition/hydration review describes summit-day practice as eating gels and chocolate with 'one or one and a half litres of available water', which is the only altitude-specific intake figure located.",
+      "closest_sourced_intake_source": "https://www.mdpi.com/1660-4601/20/4/3186"
+    }
+  },
+  "10_cognition_and_decision_making": {
+    "meta_analysis_of_acute_hypoxia": {
+      "study": "Systematic review and meta-analysis of acute simulated-altitude hypoxia in healthy adults (Biology 2024).",
+      "altitude_range_m": [
+        1300,
+        9500
+      ],
+      "FiO2_range_pct": [
+        6,
+        18
+      ],
+      "mean_simulated_altitude_m": 3526,
+      "mean_FiO2_pct": 13.2,
+      "exposure_duration_min": [
+        10,
+        540
+      ],
+      "mean_exposure_min": 63.6,
+      "effect_sizes_SMD": {
+        "reaction_time": {
+          "SMD": -0.23,
+          "CI": [
+            -0.38,
+            -0.07
+          ],
+          "p": 0.004,
+          "size": "small"
+        },
+        "response_accuracy": {
+          "SMD": -0.2,
+          "CI": [
+            -0.38,
+            -0.03
+          ],
+          "p": 0.02,
+          "size": "small"
+        },
+        "memory": {
+          "SMD": -0.93,
+          "CI": [
+            -1.68,
+            -0.17
+          ],
+          "p": 0.02,
+          "size": "large"
+        },
+        "attention": {
+          "SMD": -0.06,
+          "CI": [
+            -0.23,
+            0.11
+          ],
+          "p": 0.47,
+          "size": "not significant"
+        }
+      },
+      "ranking": "Memory most impaired, then reaction time and response accuracy; attention unaffected.",
+      "caveat": "These are ACUTE, mostly normobaric exposures at a mean of only ~3500 m and ~1 hour. They are the best-quality pooled evidence available but they underestimate the extreme-altitude, multi-day, sleep-deprived, energy-depleted case relevant to a summit day.",
+      "source": "https://www.mdpi.com/2079-7737/13/10/835"
+    },
+    "reaction_time_vs_spo2": {
+      "quantitative_relationship": null,
+      "note": "NOT SOURCED as an equation or per-percent coefficient. No accessible source provides a validated function of reaction time (or judgement) against SpO2 or altitude. The meta-analysis above gives direction and effect size only."
+    },
+    "turnaround_time_and_mortality": {
+      "study": "Firth PG et al. Mortality on Mount Everest, 1921-2006: descriptive study. BMJ 2008;337:a2654. Data from the Himalayan Database.",
+      "median_summit_time_survivors": "09:00-09:59",
+      "median_summit_time_non_survivors": "13:00-13:59",
+      "p_value": "<0.001",
+      "gap_hours": 4,
+      "total_summit_ascents_1953_2006": 3058,
+      "summit_ascents_by_climbers": 1768,
+      "summit_ascents_by_sherpas": 1290,
+      "overall_mortality_above_base_camp_pct": {
+        "all": 1.3,
+        "climbers": 1.6,
+        "sherpas": 1.1
+      },
+      "deaths_above_8000m_n": 94,
+      "stage_of_death_above_8000m": {
+        "descending_from_summit": {
+          "n": 53,
+          "pct": 56
+        },
+        "after_turning_back": {
+          "n": 16,
+          "pct": 17
+        },
+        "during_ascent": {
+          "n": 9,
+          "pct": 10
+        },
+        "before_leaving_final_camp": {
+          "n": 4,
+          "pct": 5
+        },
+        "unknown": {
+          "n": 12,
+          "pct": 13
+        }
+      },
+      "descent_mortality_standard_routes_pct": {
+        "climbers": {
+          "pct": 2.7,
+          "n": "43/1585"
+        },
+        "sherpas": {
+          "pct": 0.4,
+          "n": "5/1231"
+        }
+      },
+      "clinical_features_preceding_death_above_8000m_n": {
+        "profound_fatigue": 34,
+        "cognitive_change": 21,
+        "ataxia": 12,
+        "respiratory_distress": 5,
+        "nausea_or_vomiting": 3,
+        "headache": 0
+      },
+      "causes_of_death_above_base_camp_n192": {
+        "trauma_falls_objective_hazard": 113,
+        "non_traumatic_altitude_illness_hypothermia_sudden_death": 52,
+        "disappearances": 27
+      },
+      "spring_season_1982_2006": "82.3% of climber deaths occurred during summit attempts on standard routes.",
+      "interpretation": "The single strongest documented statistical correlate of death above 8000 m is a late summit time; deaths cluster on the descent, and the antecedent symptoms recorded are exhaustion, cognitive change and ataxia rather than the classic AMS symptoms (headache was recorded in ZERO of the fatalities).",
+      "sources": [
+        "https://www.himalayandatabase.com/downloads/MME%20Supplemental%20Data.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/19074222/"
+      ]
+    },
+    "summit_fever": {
+      "definition_used_in_literature": "Goal fixation in which a climber continues toward the summit past a pre-agreed turnaround time or past evident physical/environmental warning signs.",
+      "quantitative_evidence": null,
+      "note": "NOT SOURCED as a measured construct. No peer-reviewed study quantifies 'summit fever' as such. The Firth/Himalayan Database summit-time finding above is the empirical proxy that is actually sourced: non-survivors summited a median of ~4 hours later than survivors."
+    },
+    "k2_specific_mortality": {
+      "total_summits_1930_2025_approx": 964,
+      "total_deaths_1930_2025": 92,
+      "overall_deaths_per_summit_pct": 9.5,
+      "pre_2000_deaths_per_summit_pct": 29,
+      "deadliest_years": {
+        "1986": 13,
+        "2008": 11,
+        "2021": 6
+      },
+      "record_year": {
+        "2022": {
+          "summits": 200,
+          "deaths": 3
+        }
+      },
+      "caveat": "Compiled from ExplorersWeb, 8000ers.com and Alan Arnette by a commercial operator, not from a peer-reviewed dataset; deaths-per-summit is not the same as deaths-per-attempt.",
+      "source": "https://broadpeakadventures.com/k2-summits-and-deaths/"
+    }
+  },
+  "11_supplemental_oxygen": {
+    "west_oxygen_enrichment_rule": {
+      "rule": "Each 1% increase in the oxygen concentration of inspired gas reduces the equivalent altitude by approximately 300 m.",
+      "metres_per_percent_O2": 300,
+      "equivalent_altitude_definition": "the altitude that gives the same PiO2 when ambient air with an O2 concentration of 21% is inhaled",
+      "attribution": "West JB (1995, 2002), as restated in the ALMA oxygen-enrichment study",
+      "caveat": "Derived for oxygen-enriched ROOM air at a fixed altitude, not for open-circuit mask flow. Converting an L/min flow rate to an effective FiO2 requires an assumption about the climber's minute ventilation and about mask/reservoir efficiency; the rule alone does not do that.",
+      "source": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.775240/full"
+    },
+    "documented_flow_rate_to_equivalent_altitude": {
+      "study": "Ferretti (J Physiol 2024), reconstructing the 1953 Everest first ascent, and the CXE/AMREE data.",
+      "everest_summit_PB_mmHg": 253,
+      "PiO2_no_oxygen_mmHg": 43,
+      "at_4_L_per_min": {
+        "assumed_ventilation_l_per_min": {
+          "Hillary": 96,
+          "Norgay": 83
+        },
+        "resulting_FiO2": {
+          "Hillary": 0.205,
+          "Norgay": 0.21
+        },
+        "resulting_PiO2_mmHg": {
+          "Hillary": 51.9,
+          "Norgay": 53.1
+        },
+        "equivalent_ambient_air_altitude_m": [
+          7200,
+          7700
+        ],
+        "equivalent_altitude_reduction_from_8848m_m": [
+          1148,
+          1648
+        ],
+        "derived_reduction": true,
+        "derived_note": "The 7200-7700 m equivalent altitude is the paper's own statement; the 1148-1648 m reduction is simply 8848 minus that range."
+      },
+      "important_caveat": "Ferretti's point is that FiO2 barely rises above 0.21 with 4 L/min added to a 83-96 L/min ventilation - the benefit at extreme altitude comes because a small absolute rise in PiO2 sits on the steep part of the VO2max-vs-PaO2 relationship, not because FiO2 becomes large.",
+      "sources": [
+        "https://physoc.onlinelibrary.wiley.com/doi/full/10.1113/JP285606"
+      ]
+    },
+    "expedition_practice": {
+      "sleeping_flow_l_per_min": [
+        0.5,
+        1.0
+      ],
+      "climbing_above_8000m_flow_l_per_min": [
+        2,
+        3
+      ],
+      "modern_regulator_range_l_per_min": {
+        "Poisk": [
+          1,
+          4
+        ],
+        "increment": 0.25,
+        "Summit_2023_increment": 0.5,
+        "max": 4
+      },
+      "cylinder_specs": {
+        "Poisk_internal_volume_l": [
+          3,
+          4
+        ],
+        "Poisk_pressure_bar_at_20C": 260,
+        "Poisk_weight_kg": "<2.7",
+        "Poisk_duration_h_at_2_l_per_min": 6.5,
+        "Summit_2023": {
+          "volume_l": 4,
+          "pressure_bar": 300,
+          "full_weight_kg": 3.89
+        }
+      },
+      "bottle_weights_by_size_kg": {
+        "3_litre": 2.5,
+        "4_litre": 3.5,
+        "5.5_litre": 7
+      },
+      "duration_span_h": "from 15+ hours (low flow) down to a couple of hours or less (high flow)",
+      "summit_day_requirement_h_up_to": 18,
+      "historic_1953": {
+        "flow_l_per_min": [
+          2,
+          5
+        ],
+        "summit_flow_l_per_min": 4,
+        "total_capacity_l": 2400,
+        "apparatus_mass_kg": 18,
+        "apparatus_pct_of_body_mass": {
+          "Hillary": 24,
+          "Norgay": 28
+        }
+      },
+      "reliability_note": "A demand-valve system trialled on Everest in 2005 had an 80% system failure rate and teams reverted to constant-flow.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/High_altitude_breathing_apparatus",
+        "https://everestexpedition.co.uk/everest/using-oxygen/",
+        "https://physoc.onlinelibrary.wiley.com/doi/full/10.1113/JP285606"
+      ]
+    },
+    "when_oxygen_runs_out_at_8300m": {
+      "immediate_physiology": [
+        {
+          "item": "PiO2 collapses to the ambient value",
+          "value": "47.2 mmHg at 8300 m (West equation), vs the ~52-53 mmHg an open-circuit mask at 4 L/min sustains near the summit",
+          "derived": true,
+          "source": "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850"
+        },
+        {
+          "item": "Arterial values revert to the unsupplemented extreme-altitude state measured at 8400 m",
+          "value": "PaO2 24.6 mmHg (range 19.1-29.5), PaCO2 13.3 mmHg, pH 7.53, SaO2 54.0% (range 34.4-69.7), arterial O2 content 145.8 mL/L",
+          "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa0801581"
+        },
+        {
+          "item": "Arterial oxygen CONTENT falls below sea-level values for the first time in the ascent",
+          "value": "content was maintained at or above sea level up to 7100 m (197.1 mL/L) and only fell at 8400 m (145.8 mL/L), a ~26% drop",
+          "source": "https://www.nejm.org/doi/full/10.1056/NEJMoa0801581"
+        },
+        {
+          "item": "Aerobic power ceiling drops to the unsupplemented value",
+          "value": "VO2max ~15.3-17.8 mL/kg/min, i.e. ~31% of sea level, capping sustainable ascent at roughly 170-225 m/h and dropping it further with any additional stress",
+          "sources": [
+            "https://paulogentil.com/pdf/Operation%20Everest%20II%20-%20maximal%20oxygen%20uptake%20at%20extreme%20altitude.pdf",
+            "https://www.mdpi.com/1660-4601/18/6/3040"
+          ]
+        },
+        {
+          "item": "Metabolic power ceiling falls, removing thermal reserve",
+          "value": "~435 W total metabolic power for a 70 kg climber, derived; heat production can no longer be raised to defend core temperature",
+          "derived": true
+        },
+        {
+          "item": "Cognitive and motor decline",
+          "value": "the symptoms recorded in Everest fatalities above 8000 m were profound fatigue (n=34), cognitive change (n=21) and ataxia (n=12), with headache in none",
+          "source": "https://www.himalayandatabase.com/downloads/MME%20Supplemental%20Data.pdf"
+        },
+        {
+          "item": "Sharply increased probability of death on descent",
+          "value": "Everest 1978-1999: 8/96 (8.3%) died descending without supplemental O2 vs 32/1077 (3.0%) with it; on K2 22/117 (18.8%) vs 0/47 (0%), P<0.001",
+          "source": "https://digital.lib.washington.edu/server/api/core/bitstreams/41ecf2ea-c9f1-4475-adc6-958d173a598e/content"
+        }
+      ],
+      "epidemiology_of_oxygen_failure": {
+        "study": "Huey RB, Eguskitza X. Supplemental oxygen and mountaineer death rates on Everest and K2. JAMA 2000;284(2):181.",
+        "everest_1978_1999": {
+          "with_O2": {
+            "deaths": 32,
+            "ascents": 1077,
+            "pct": 3.0
+          },
+          "without_O2": {
+            "deaths": 8,
+            "ascents": 96,
+            "pct": 8.3
+          }
+        },
+        "k2_1978_1999": {
+          "with_O2": {
+            "deaths": 0,
+            "ascents": 47,
+            "pct": 0.0
+          },
+          "without_O2": {
+            "deaths": 22,
+            "ascents": 117,
+            "pct": 18.8
+          }
+        },
+        "summit_teams_everest_1978_1992": {
+          "with_O2": {
+            "teams_with_deaths": 8,
+            "teams": 93,
+            "pct": 8.6
+          },
+          "without_O2": {
+            "teams_with_deaths": 4,
+            "teams": 28,
+            "pct": 14.3
+          },
+          "p": 0.03
+        },
+        "headline": "Roughly 1 in 29 climbers died during descent on Everest and about 1 in 5 on K2 when not using supplemental oxygen.",
+        "interpretation_caveat": "Observational; climbers who choose to go without oxygen are self-selected and may take other risks, so this is a correlation with a plausible physiological mechanism rather than a controlled effect estimate.",
+        "sources": [
+          "https://digital.lib.washington.edu/server/api/core/bitstreams/41ecf2ea-c9f1-4475-adc6-958d173a598e/content",
+          "https://pubmed.ncbi.nlm.nih.gov/10889590/"
+        ]
+      },
+      "no_sourced_time_to_incapacitation": "NOT SOURCED: no accessible study measures time-to-collapse after supplemental oxygen ceases at 8300 m. Note that the unsupplemented state at 8400 m is one in which acclimatised climbers HAVE walked and been arterially sampled (CXE), so oxygen exhaustion at 8300 m is not instantly fatal - the documented hazard is loss of aerobic and thermal reserve plus cognitive decline during a long descent."
+    }
+  },
+  "12_pharmacology": {
+    "reference": "Wilderness Medical Society Clinical Practice Guidelines for the Prevention, Diagnosis, and Treatment of Acute Altitude Illness: 2024 Update. Luks AM et al., Wilderness Environ Med.",
+    "acetazolamide": {
+      "mechanism": "Carbonic anhydrase inhibition produces a renal bicarbonate diuresis and metabolic acidosis, which removes the alkalotic brake on ventilation and so accelerates ventilatory acclimatisation; it also reduces periodic breathing during sleep.",
+      "prevention_of_ams_hace": {
+        "adult_dose": "125 mg every 12 h",
+        "paediatric": "1.25 mg/kg every 12 h, max 125 mg/dose",
+        "start": "the night before ascent",
+        "continue": "2 days at the target elevation when adhering to the recommended ascent rate; 2-4 days when ascending faster"
+      },
+      "treatment_of_ams": {
+        "adult_dose": "250 mg every 12 h",
+        "paediatric": "2.5 mg/kg every 12 h, max 250 mg/dose"
+      },
+      "time_course": "Acts by shifting acid-base status, so benefit accrues over hours to a day or two rather than immediately; it accelerates acclimatisation rather than masking symptoms.",
+      "sources": [
+        "https://journals.sagepub.com/doi/pdf/10.1016/j.wem.2023.05.013",
+        "https://journals.sagepub.com/doi/10.1016/j.wem.2023.05.013"
+      ]
+    },
+    "dexamethasone": {
+      "mechanism": "Glucocorticoid; reduces cerebral oedema and AMS/HACE symptoms. Does NOT accelerate acclimatisation - it masks. Abrupt cessation at altitude risks rebound.",
+      "prevention_of_ams_hace": {
+        "adult_dose": "2 mg every 6 h OR 4 mg every 12 h",
+        "paediatric": "should not be used for prophylaxis"
+      },
+      "treatment_of_ams": {
+        "adult_dose": "4 mg every 6 h"
+      },
+      "treatment_of_hace": {
+        "adult_dose": "8 mg once, then 4 mg every 6 h",
+        "paediatric": "0.15 mg/kg/dose every 6 h, max 4 mg/dose",
+        "routes": "IV, IM or PO"
+      },
+      "time_course": "Symptomatic improvement typically within hours; used to enable descent, not to enable continued ascent.",
+      "sources": [
+        "https://journals.sagepub.com/doi/pdf/10.1016/j.wem.2023.05.013",
+        "https://www.ncbi.nlm.nih.gov/books/NBK430916/"
+      ]
+    },
+    "nifedipine": {
+      "mechanism": "Calcium channel blocker; blunts hypoxic pulmonary vasoconstriction and lowers pulmonary artery pressure, the proximate cause of HAPE.",
+      "prevention_of_hape": {
+        "dose": "30 mg extended-release every 12 h OR 20 mg extended-release every 8 h",
+        "start": "the day prior to ascent",
+        "continue": "4 days after arrival at the target elevation, or 4-7 days when ascending faster"
+      },
+      "treatment_of_hape": {
+        "dose": "same as prevention dosing, as an adjunct to descent and oxygen"
+      },
+      "caution": "Systemic hypotension; descent and oxygen are the primary treatments.",
+      "sources": [
+        "https://journals.sagepub.com/doi/pdf/10.1016/j.wem.2023.05.013",
+        "https://www.ncbi.nlm.nih.gov/books/NBK430819/"
+      ]
+    },
+    "other_agents_in_the_same_guideline": {
+      "tadalafil_hape_prevention": {
+        "dose": "10 mg every 12 h",
+        "duration": "as for nifedipine"
+      },
+      "sildenafil_hape_prevention": {
+        "dose": "50 mg every 8 h",
+        "duration": "as for nifedipine"
+      },
+      "sources": [
+        "https://journals.sagepub.com/doi/pdf/10.1016/j.wem.2023.05.013"
+      ]
+    },
+    "expedition_use_note": "The WMS guideline is the standard reference actually cited by expedition medical protocols; no accessible source documents expedition-specific dosing that differs from it. Doses above are for adults unless stated."
+  },
+  "_source_index": [
+    "http://www.lakesidepress.com/pulmonary/MtEverest/bloodgases.htm",
+    "https://academic.oup.com/icb/article/46/1/25/661337",
+    "https://broadpeakadventures.com/k2-summits-and-deaths/",
+    "https://cdn.standards.iteh.ai/samples/38900/92fb892385a24045a2decbbf2ba0d6c7/ISO-11079-2007.pdf",
+    "https://digital.lib.washington.edu/server/api/core/bitstreams/41ecf2ea-c9f1-4475-adc6-958d173a598e/content",
+    "https://en.wikipedia.org/wiki/Barometric_formula",
+    "https://en.wikipedia.org/wiki/Death_zone",
+    "https://en.wikipedia.org/wiki/High_altitude_breathing_apparatus",
+    "https://en.wikipedia.org/wiki/Pandolf_equation",
+    "https://everestexpedition.co.uk/everest/everest-acclimatisation-schedule/",
+    "https://everestexpedition.co.uk/everest/using-oxygen/",
+    "https://journals.ametsoc.org/view/journals/bams/86/10/bams-86-10-1453.xml",
+    "https://journals.physiology.org/doi/full/10.1152/jappl.1996.81.4.1850",
+    "https://journals.physiology.org/doi/full/10.1152/jappl.1999.86.3.1062",
+    "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0108788",
+    "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0345796",
+    "https://journals.sagepub.com/doi/10.1016/j.wem.2023.05.013",
+    "https://journals.sagepub.com/doi/10.1580/08-WEME-BR-187R2.1",
+    "https://journals.sagepub.com/doi/full/10.1089/ham.2017.0164",
+    "https://journals.sagepub.com/doi/pdf/10.1016/j.wem.2023.05.013",
+    "https://lipidity.com/clo/required/",
+    "https://marveltreks.com/acclimatize-during-k2-expedition/",
+    "https://par.nsf.gov/servlets/purl/10636127",
+    "https://paulogentil.com/pdf/Operation%20Everest%20II%20-%20maximal%20oxygen%20uptake%20at%20extreme%20altitude.pdf",
+    "https://pdfs.semanticscholar.org/3886/6b81737f7f1f1f5618065b5f70c048d6fa38.pdf",
+    "https://physoc.onlinelibrary.wiley.com/doi/full/10.1113/JP285606",
+    "https://pubmed.ncbi.nlm.nih.gov/10889590/",
+    "https://pubmed.ncbi.nlm.nih.gov/16306495/",
+    "https://pubmed.ncbi.nlm.nih.gov/19074222/",
+    "https://pubmed.ncbi.nlm.nih.gov/2745305/",
+    "https://ruckauthority.com/guides/pandolf-equation-rucking",
+    "https://soldiersystems.net/2021/08/21/arctic-environment-why-the-insulation-in-your-clothing-system-is-critical-to-mission-success/",
+    "https://web.njit.edu/~bose/West-Wagner-gas-exchange.pdf",
+    "https://www.academia.edu/263539/Arterial_blood_gases_and_oxygen_content_in_climbers_on_Mount_Everest",
+    "https://www.academia.edu/57389685/Frostbite_incidence_and_predisposing_factors_in_mountaineers_Commentary",
+    "https://www.andy-kirkpatrick.com/blog/view/snow-melting-nazi",
+    "https://www.canada.ca/en/services/environment/weather/severeweather/wind-chill-index.html",
+    "https://www.engineeringtoolbox.com/clo-clothing-thermal-insulation-d_732.html",
+    "https://www.engineeringtoolbox.com/met-metabolic-rate-d_733.html",
+    "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.696335/full",
+    "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.775240/full",
+    "https://www.himalayandatabase.com/downloads/MME%20Supplemental%20Data.pdf",
+    "https://www.intechopen.com/chapters/75697",
+    "https://www.liebertpub.com/doi/10.1089/ham.2022.0049",
+    "https://www.mdpi.com/1660-4601/18/6/3040",
+    "https://www.mdpi.com/1660-4601/20/4/3186",
+    "https://www.mdpi.com/2072-6643/6/2/665",
+    "https://www.mdpi.com/2079-7737/13/10/835",
+    "https://www.ncbi.nlm.nih.gov/books/NBK232861/",
+    "https://www.ncbi.nlm.nih.gov/books/NBK430819/",
+    "https://www.ncbi.nlm.nih.gov/books/NBK430916/",
+    "https://www.ncbi.nlm.nih.gov/books/NBK482268/",
+    "https://www.ncbi.nlm.nih.gov/books/NBK539701/",
+    "https://www.ncbi.nlm.nih.gov/books/NBK557466/",
+    "https://www.nejm.org/doi/full/10.1056/NEJMoa0801581",
+    "https://www.physio-pedia.com/Lake_Louise_Questionnaire_for_the_Symptoms_of_Acute_Mountain_Sickness",
+    "https://www.weather.gov/safety/cold-wind-chill-chart"
+  ]
+}

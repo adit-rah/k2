@@ -1,0 +1,318 @@
+{
+ "_meta": {
+  "title": "K2 Abruzzi Spur - canonical route model",
+  "summit_m": 8611.0,
+  "summit_coords": "35 deg 52'57\"N 76 deg 30'48\"E",
+  "geometry_provenance": "Backbone traced along the SE ridge crest through a 32x33 grid at 0.00125 deg (~140 m) interpolated from 301 SRTM 30m point measurements (opentopodata). Traced profile: 4034 m horizontal, 3310 m vertical, 39.4 deg mean. DEM summit cell 8486 m vs true 8611 m (SRTM under-samples sharp summits); DEM glacier terminus 5176 m vs documented Base Camp 5150 m. 69 of 289 coarse grid cells were interpolated, not measured, because the API daily quota was exhausted.",
+  "dem_validation": "The trace independently reproduces two features it was not told about: a 6.3 deg step at 6112-6132 m where Camp 1 actually sits, and 20-22 deg summit snowfields above 8361 m. It fails on the Shoulder, where 140 m grid spacing smears the 7232-8163 m step into a single 70 deg face - documented angles are used above 7350 m and flagged as such. The Camp 2 and Camp 3 bands are also overridden: both are known ledge/snowfield terrain (35 deg and 25-40 deg documented) but their 100 m and 50 m altitude bands straddle the steep steps above them, so the DEM returned 51 deg and 72 deg.",
+  "angle_source_legend": {
+   "dem": "derived from the traced SRTM profile",
+   "documented": "from literature; DEM cannot resolve the feature"
+  }
+ },
+ "segments": [
+  {
+   "id": "bc_abc",
+   "name": "Godwin-Austen Glacier",
+   "alt_from": 5150.0,
+   "alt_to": 5300.0,
+   "vertical_m": 150.0,
+   "slope_deg": 31.3,
+   "angle_source": "dem",
+   "length_m": 288.7,
+   "terrain": "glacier",
+   "grade": null,
+   "fixed_rope": false,
+   "protection": "rope team",
+   "serac_exposure": 0.05,
+   "hazards": {
+    "crevasse": 0.01
+   },
+   "camp": null,
+   "camp_alt": null,
+   "platforms": null,
+   "description": "Crevassed glacier flat below the spur. Roped travel; the only ground on the route where a rope team, not a fixed line, is the protection."
+  },
+  {
+   "id": "spur_base",
+   "name": "Base of the Spur",
+   "alt_from": 5300.0,
+   "alt_to": 6050.0,
+   "vertical_m": 750.0,
+   "slope_deg": 33.8,
+   "angle_source": "dem",
+   "length_m": 1348.2,
+   "terrain": "mixed_snow_scree",
+   "grade": "AD- snow/scree",
+   "fixed_rope": true,
+   "protection": "fixed rope",
+   "serac_exposure": 0.35,
+   "hazards": {
+    "avalanche": 0.006,
+    "rockfall": 0.01
+   },
+   "camp": null,
+   "camp_alt": null,
+   "platforms": null,
+   "description": "Loose scree and snow at ~35-40 deg. Climbers hug the left side near the rocks to reduce avalanche exposure. A Pakistani HAP was killed here on 18 July 2025 when a slide cut the fixed rope he was clipped to."
+  },
+  {
+   "id": "c1",
+   "name": "Camp 1",
+   "alt_from": 6050.0,
+   "alt_to": 6100.0,
+   "vertical_m": 50.0,
+   "slope_deg": 29.1,
+   "angle_source": "dem",
+   "length_m": 102.8,
+   "terrain": "rock_ledge",
+   "grade": null,
+   "fixed_rope": true,
+   "protection": "fixed rope",
+   "serac_exposure": 0.2,
+   "hazards": {
+    "rockfall": 0.004
+   },
+   "camp": "C1",
+   "camp_alt": 6050.0,
+   "platforms": 8,
+   "description": "Exposed rocky shelf. The DEM shows a genuine 6 deg step here at 6112-6132 m - the only low-angle ground between the glacier and Camp 2."
+  },
+  {
+   "id": "buttress",
+   "name": "First Rock Buttress",
+   "alt_from": 6100.0,
+   "alt_to": 6550.0,
+   "vertical_m": 450.0,
+   "slope_deg": 45,
+   "angle_source": "documented",
+   "length_m": 636.4,
+   "terrain": "mixed_rock_ice",
+   "grade": "4th/low 5th class",
+   "fixed_rope": true,
+   "protection": "fixed rope",
+   "serac_exposure": 0.55,
+   "hazards": {
+    "rockfall": 0.022
+   },
+   "camp": null,
+   "camp_alt": null,
+   "platforms": null,
+   "description": "The most rockfall-exposed band on the route. 45 deg mixed ground, 3-4 h from Camp 1 to the foot of the chimney."
+  },
+  {
+   "id": "houses_chimney",
+   "name": "House's Chimney",
+   "alt_from": 6550.0,
+   "alt_to": 6600.0,
+   "vertical_m": 50.0,
+   "slope_deg": 88,
+   "angle_source": "documented",
+   "length_m": 30,
+   "terrain": "rock_chimney",
+   "grade": "5.6-5.7 YDS",
+   "fixed_rope": true,
+   "protection": "fixed rope + cable ladder",
+   "serac_exposure": 0.95,
+   "hazards": {
+    "rockfall": 0.015,
+    "gear_failure": 0.004
+   },
+   "camp": null,
+   "camp_alt": null,
+   "platforms": null,
+   "description": "A 24-30 m near-vertical shoulder-width chimney at 6600 m, first climbed free by Bill House on 14 July 1938. Fixed with old rope and a cable ladder. A descent bottleneck: 2 h for a queue to clear."
+  },
+  {
+   "id": "c2",
+   "name": "Camp 2",
+   "alt_from": 6600.0,
+   "alt_to": 6700.0,
+   "vertical_m": 100.0,
+   "slope_deg": 35,
+   "angle_source": "documented",
+   "length_m": 174.3,
+   "terrain": "rock_ledge",
+   "grade": null,
+   "fixed_rope": true,
+   "protection": "fixed rope",
+   "serac_exposure": 0.3,
+   "hazards": {
+    "rockfall": 0.005
+   },
+   "camp": "C2",
+   "camp_alt": 6600.0,
+   "platforms": 6,
+   "description": "Cramped rock and snow ledges just above the chimney. Tent platforms are the limiting resource, not space."
+  },
+  {
+   "id": "black_pyramid",
+   "name": "The Black Pyramid",
+   "alt_from": 6700.0,
+   "alt_to": 7300.0,
+   "vertical_m": 600.0,
+   "slope_deg": 34.2,
+   "angle_source": "dem",
+   "length_m": 1067.5,
+   "terrain": "mixed_rock_ice",
+   "grade": "class 4 to mid class 5, sustained",
+   "fixed_rope": true,
+   "protection": "fixed rope",
+   "serac_exposure": 0.85,
+   "hazards": {
+    "rockfall": 0.018,
+    "gear_failure": 0.003
+   },
+   "camp": null,
+   "camp_alt": null,
+   "platforms": null,
+   "description": "600 m of sustained mixed rock and ice - the technical crux of the Abruzzi. 4.5 h for a fast team, up to 9 h for a commercial rope. Rockfall worsens sharply after dawn. Three hours of rappels on descent."
+  },
+  {
+   "id": "c3",
+   "name": "Camp 3",
+   "alt_from": 7300.0,
+   "alt_to": 7350.0,
+   "vertical_m": 50.0,
+   "slope_deg": 32,
+   "angle_source": "documented",
+   "length_m": 94.4,
+   "terrain": "snow_slope",
+   "grade": null,
+   "fixed_rope": true,
+   "protection": "fixed rope",
+   "serac_exposure": 0.45,
+   "hazards": {
+    "avalanche": 0.008
+   },
+   "camp": "C3",
+   "camp_alt": 7300.0,
+   "platforms": 6,
+   "description": "Platforms cut into a 25-40 deg snowfield in the funnel between K2 and Broad Peak. Routinely buried, scoured or destroyed; ~2 m of storm load wiped this camp out in 2016."
+  },
+  {
+   "id": "c3_c4",
+   "name": "Slopes to the Shoulder",
+   "alt_from": 7350.0,
+   "alt_to": 7700.0,
+   "vertical_m": 350.0,
+   "slope_deg": 50,
+   "angle_source": "documented",
+   "length_m": 456.9,
+   "terrain": "snow_ice",
+   "grade": "steep snow/ice",
+   "fixed_rope": true,
+   "protection": "fixed rope",
+   "serac_exposure": 0.6,
+   "hazards": {
+    "avalanche": 0.007
+   },
+   "camp": null,
+   "camp_alt": null,
+   "platforms": null,
+   "description": "400 m of 50 deg snow and ice onto the Shoulder. The DEM cannot resolve this: at 140 m grid spacing the whole 7232-8163 m step reads as a single 70 deg face, so the documented angle is used."
+  },
+  {
+   "id": "shoulder",
+   "name": "The Shoulder",
+   "alt_from": 7700.0,
+   "alt_to": 8200.0,
+   "vertical_m": 500.0,
+   "slope_deg": 12,
+   "angle_source": "documented",
+   "length_m": 2404.9,
+   "terrain": "broad_snow",
+   "grade": "non-technical at 7700-8000 m",
+   "fixed_rope": false,
+   "protection": "none - unroped snow plateau",
+   "serac_exposure": 0.3,
+   "hazards": {
+    "cornice": 0.004,
+    "navigation": 0.012
+   },
+   "camp": "C4",
+   "camp_alt": 7700,
+   "platforms": 10,
+   "description": "A broad, almost flat snow shoulder - and the most lethal ground on K2 for reasons that have nothing to do with difficulty. Both the 1986 and 1995 storm deaths happened here: it is fully wind-exposed, featureless in a whiteout, and there is nothing to clip to. Camp 4 is pitched anywhere between 7600 and 7950 m depending on the operator."
+  },
+  {
+   "id": "bottleneck",
+   "name": "The Bottleneck",
+   "alt_from": 8200.0,
+   "alt_to": 8300.0,
+   "vertical_m": 100.0,
+   "slope_deg": 55,
+   "angle_source": "documented",
+   "length_m": 100,
+   "terrain": "ice_couloir",
+   "grade": "50-60 deg live ice",
+   "fixed_rope": true,
+   "protection": "fixed rope",
+   "serac_exposure": 1.0,
+   "hazards": {
+    "serac": 0.055,
+    "fall": 0.012
+   },
+   "camp": null,
+   "camp_alt": null,
+   "platforms": null,
+   "description": "A 100 m couloir of 50-60 deg live ice, 400 m below the summit, running directly beneath the hanging serac. 13 of the last 14 K2 fatalities happened at or near here. Crampons skate on the ice; the fixed line is the only thing between a slip and the SE face."
+  },
+  {
+   "id": "traverse",
+   "name": "The Traverse",
+   "alt_from": 8300.0,
+   "alt_to": 8400.0,
+   "vertical_m": 100.0,
+   "slope_deg": 55,
+   "angle_source": "documented",
+   "length_m": 100,
+   "terrain": "hard_ice_ledge",
+   "grade": "hard ice traverse",
+   "fixed_rope": true,
+   "protection": "fixed rope",
+   "serac_exposure": 1.0,
+   "hazards": {
+    "serac": 0.075,
+    "fall": 0.016
+   },
+   "camp": null,
+   "camp_alt": null,
+   "platforms": null,
+   "description": "100 m leftward on hard ice across a ledge described as ten inches wide, directly under the serac for its entire length. There is no alternative - vertical ice blocks the direct line. A fall here is unarrestable. On 1 August 2008 the serac cut every fixed rope on this section and it became undescendable in the dark; eleven people died."
+  },
+  {
+   "id": "summit_fields",
+   "name": "Summit Snowfields",
+   "alt_from": 8400.0,
+   "alt_to": 8611.0,
+   "vertical_m": 211.0,
+   "slope_deg": 20.3,
+   "angle_source": "dem",
+   "length_m": 608.2,
+   "terrain": "deep_snow",
+   "grade": "steep snow at 8400-8611 m",
+   "fixed_rope": false,
+   "protection": "none - trail breaking",
+   "serac_exposure": 0.75,
+   "hazards": {
+    "cornice": 0.006,
+    "fall": 0.008
+   },
+   "camp": null,
+   "camp_alt": null,
+   "platforms": null,
+   "description": "Snow ramps to the summit, frequently deep and unconsolidated. The DEM gives 20-22 deg here, consistent with the documented 40-50 deg ramps being short steps within lower-angle fields. Trail-breaking at 8500 m is where summit-day time budgets are actually lost."
+  }
+ ],
+ "hazard_documentation": {
+  "serac": "The hanging serac above the Bottleneck, ~8260 m. No documented correlation with temperature or time of day - modelled as memoryless, so exposure TIME is the only lever a climber has. Collapsed 1 Aug 2008 after hanging in place for decades.",
+  "avalanche": "Peaks 12-36 h AFTER a storm clears, on the first sunny morning - not during the storm.",
+  "rockfall": "Safe at night, worsens from dawn as the sun loosens the face. Worse in dry seasons.",
+  "crevasse": "Godwin-Austen glacier; mitigated by roped travel, not by fixed line.",
+  "cornice": "Ridge-edge collapse. Qualitative only - no sourced dimensions exist.",
+  "navigation": "Route loss in whiteout on the featureless Shoulder.",
+  "fall": "Unroped or unclipped slip on steep ice.",
+  "gear_failure": "Old fixed rope, anchor pull, ladder failure."
+ }
+}

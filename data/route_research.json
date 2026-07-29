@@ -1,0 +1,1040 @@
+{
+  "meta": {
+    "title": "K2 Abruzzi Spur (SE Ridge) — sourced route topography and operational facts",
+    "compiled": "2026-07-28",
+    "scope": "Facts only. Every numeric claim carries a source URL. Where sources disagree, a range is given plus a disagreement note. Unknown values are null with a note.",
+    "units": "Altitudes in metres (m) unless the source used feet, in which case both are recorded. Slope angles in degrees. Distances/lengths in metres.",
+    "source_quality_tiers": {
+      "tier_1_primary_firsthand": [
+        "https://www.countryhighpoints.com/k2/ (Eric Gilbertson + Andreas Frydensberg, unguided no-O2 ascent 2014, detailed timings)",
+        "https://www.alanarnette.com/blog/2014/08/27/k2-summit-unkowns/ (first-hand summit-day account published by Alan Arnette)",
+        "https://www.alanarnette.com/blog/2014/09/04/k2-descending-real-climb/ (descent timings)",
+        "https://madisonmountaineering.com/k2-black-pyramid/ (2016 expedition dispatch, dated, timed)"
+      ],
+      "tier_2_specialist_journalism": [
+        "https://explorersweb.com/how-safe-are-the-ropes-on-k2/",
+        "https://explorersweb.com/k2-teams-are-running-out-of-time/",
+        "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/",
+        "https://www.nationalgeographic.com/adventure/article/is-k2-the-new-everest"
+      ],
+      "tier_3_academic": [
+        "https://publications.americanalpineclub.org/articles/12200013500/Supplemental-Oxygen-and-Mountaineering-Deaths (Huey & Eguskitza, JAMA 2000;284:181)",
+        "Karpecka-Galka & Fraczek 2024, Frontiers in Sports and Active Living 6:1435494"
+      ],
+      "tier_4_operator_marketing_treat_with_caution": [
+        "https://sevensummittreks.com/page/mt-k2-expedition-8611m.html",
+        "https://www.furtenbachadventures.com/en/trips/k2/",
+        "https://www.eliteexped.com/k2",
+        "https://madisonmountaineering.com/expedition/k2/",
+        "https://www.mtnprofessionals.com/climbing-expeditions/k2-expedition/"
+      ],
+      "tier_5_aggregator_unverified": [
+        "https://broadpeakadventures.com/k2-summits-and-deaths/",
+        "https://globalsummitguide.com/k2-death-rate/",
+        "https://www.summitpost.org/the-abruzzi-spur-south-east-ridge/159540 (user-generated, internally inconsistent — see notes)"
+      ]
+    },
+    "summit_altitude_m": 8611,
+    "summit_altitude_source": "https://en.wikipedia.org/wiki/K2",
+    "summit_altitude_note": "8,611 m / 28,251 ft is the standard figure. One first-hand GPS-era account states 8,614 m (https://www.countryhighpoints.com/k2/). Abruzzi Spur carries ~75% of all K2 ascents (https://en.wikipedia.org/wiki/K2)."
+  },
+
+  "1_camp_altitudes": {
+    "summary_ranges_m": {
+      "base_camp": { "low": 4980, "high": 5685, "modal": 5150, "note": "Wide spread. Trekking operators who actually walk to the site give 4,980–5,150 m; Alan Arnette gives 5,334 m; Madison Mountaineering's page gives 18,650 ft/5,685 m which is almost certainly a label error (their own page lists 'Advanced Base Camp' at 17,400 ft = 5,304 m, i.e. LOWER than their stated Base Camp — the two labels appear swapped). Treat 5,100–5,200 m as the defensible modal value." },
+      "advanced_base_camp": { "low": 5300, "high": 5650, "modal": 5300, "note": "ABC is an ephemeral gear-staging camp at the toe of the spur on the Godwin-Austen glacier, not always used. Gilbertson (first-hand) ~5,300 m; Arnette 5,650 m." },
+      "camp_1": { "low": 6000, "high": 6100, "modal": 6050, "note": "Tightest agreement of any camp." },
+      "camp_2": { "low": 6600, "high": 6700, "modal": 6700, "note": "Sits on small ledges; tent platforms limited." },
+      "camp_3": { "low": 7200, "high": 7400, "modal": 7300, "note": "Real spread — 7,200/7,250/7,300/7,350/7,400 all documented in the same era." },
+      "camp_4": { "low": 7600, "high": 7950, "modal": 7700, "note": "LARGEST DISAGREEMENT ON THE ROUTE. 7,600 m (Arnette, Gilbertson) vs 7,711 m (Madison, 25,300 ft) vs 7,900 m (Furtenbach) vs 7,950 m (Seven Summit Treks). Physically real: C4 is placed anywhere on the broad Shoulder depending on snow, time of season and team strategy, so the 350 m spread reflects genuine variation in siting, not just sloppy marketing copy. A sim should treat C4 as a placeable zone 7,600–7,950 m." }
+    },
+    "by_operator_or_source": [
+      {
+        "source_name": "Alan Arnette (route breakdown, winter Abruzzi analysis)",
+        "source": "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/",
+        "tier": 2,
+        "base_camp_m": 5334, "base_camp_ft": 17500,
+        "abc_m": 5650, "abc_ft": 18650,
+        "c1_m": 6050, "c1_ft": 19965,
+        "c2_m": 6700, "c2_ft": 22110,
+        "c3_m": 7200, "c3_ft": 23760,
+        "c4_m": 7600, "c4_ft": 25080
+      },
+      {
+        "source_name": "Eric Gilbertson / Andreas Frydensberg — unguided, no-oxygen ascent, first-hand trip report",
+        "source": "https://www.countryhighpoints.com/k2/",
+        "tier": 1,
+        "base_camp_m": 5000,
+        "abc_m": 5300,
+        "c1_m": 6000,
+        "c2_m": 6700,
+        "c3_m": 7300,
+        "c4_m": 7600,
+        "note": "Most reliable single set for a sim because it is tied to logged ascent times on the same trip."
+      },
+      {
+        "source_name": "Furtenbach Adventures (K2 8000m Summit Expedition)",
+        "source": "https://www.furtenbachadventures.com/en/trips/k2/",
+        "tier": 4,
+        "base_camp_m": null,
+        "base_camp_note": "Stated only as 'on the Godwin-Austen Glacier', no altitude.",
+        "c1_m": 6000, "c2_m": 6600, "c3_m": 7350, "c4_m": 7900
+      },
+      {
+        "source_name": "Seven Summit Treks (K2 Expedition)",
+        "source": "https://sevensummittreks.com/page/mt-k2-expedition-8611m.html",
+        "tier": 4,
+        "base_camp_m": 5150,
+        "c1_m": null, "c2_m": null, "c3_m": null,
+        "c4_m": 7950,
+        "note": "Describes C4 as 'below The Shoulder (8000 m)'. Intermediate camp altitudes not published."
+      },
+      {
+        "source_name": "Madison Mountaineering (K2 expedition page)",
+        "source": "https://madisonmountaineering.com/expedition/k2/",
+        "tier": 4,
+        "base_camp_m": 5685, "base_camp_ft": 18650,
+        "abc_m": 5304, "abc_ft": 17400,
+        "c1_m": 6065, "c1_ft": 19900,
+        "c2_m": 6699, "c2_ft": 21980,
+        "c3_m": 7254, "c3_ft": 23800,
+        "c4_m": 7711, "c4_ft": 25300,
+        "note": "BC/ABC figures are internally contradictory (ABC listed below BC). Do not trust their BC value."
+      },
+      {
+        "source_name": "Mountain Professionals",
+        "source": "https://www.mtnprofessionals.com/climbing-expeditions/k2-expedition/",
+        "tier": 4,
+        "base_camp_m": 5100,
+        "c1_m": null, "c2_m": null, "c3_m": null, "c4_m": null
+      },
+      {
+        "source_name": "Elite Exped",
+        "source": "https://www.eliteexped.com/k2",
+        "tier": 4,
+        "base_camp_m": null, "c1_m": null, "c2_m": null, "c3_m": null, "c4_m": null,
+        "note": "Publishes only max altitude 8,611 m; camp altitudes are in a gated PDF. Unknown."
+      },
+      {
+        "source_name": "SummitPost (user-generated route page)",
+        "source": "https://www.summitpost.org/the-abruzzi-spur-south-east-ridge/159540",
+        "tier": 5,
+        "c1_m": 6000, "c2_m": 6700, "c3_m": 7250,
+        "c4_m_range": [7500, 8000],
+        "note": "Also contains an obvious error ('House Chimney: a 50-meter wide crack'). Use only as a cross-check."
+      },
+      {
+        "source_name": "ExplorersWeb dispatches",
+        "source": "https://explorersweb.com/weather-window-approaches-k2-broad-peak-too-late/",
+        "tier": 2,
+        "c3_m": 7350,
+        "note": "A 2025 ExplorersWeb dispatch gives C3 at 7,300 m (https://explorersweb.com/k2-teams-are-running-out-of-time/); Arnette's 2025 coverage gives ~7,400 m (https://www.alanarnette.com/blog/2025/08/10/k2-2025-coverage-risk-taking-case-study/). C3 genuinely moves year to year."
+      },
+      {
+        "source_name": "Adventure Alternative (trekking itinerary, arrives at the same BC site)",
+        "source": "https://www.adventurealternative.com/pakistan/concordia-k2-base-camp-trek/",
+        "tier": 4,
+        "base_camp_m": 4980
+      },
+      {
+        "source_name": "1938 American Karakoram Expedition (historical, seven-camp system — NOT modern practice)",
+        "source": "https://en.wikipedia.org/wiki/1938_American_Karakoram_expedition_to_K2",
+        "tier": 3,
+        "camps_m": { "base": 5100, "I": 5400, "II": 5900, "III": 6300, "IV": 6600, "V": 6700, "VI": 7100, "VII": 7500 },
+        "note": "Included as calibration for the fixed geography of ledges on the spur. Their Camp IV at 6,600 m = top of House's Chimney, which is the same ledge modern teams pass through between C1 and C2."
+      }
+    ]
+  },
+
+  "2_features_in_ascent_order": [
+    {
+      "order": 1,
+      "name": "Godwin-Austen glacier approach (Base Camp to Advanced Base Camp / toe of the spur)",
+      "altitude_range_m": [5000, 5300],
+      "altitude_range_alt_m": [5334, 5650],
+      "altitude_source": "https://www.countryhighpoints.com/k2/ ; https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/",
+      "length_m": null,
+      "length_note": "No sourced horizontal distance found for BC→ABC. Unknown.",
+      "slope_angle_deg": null,
+      "slope_note": "Effectively flat to low-angle glacier walking; no sourced figure.",
+      "terrain": "glacier / moraine, crevassed",
+      "technical_grade": "non-technical glacier travel (roped for crevasses)",
+      "hazards": ["crevasse fall", "rockfall from the flanks near the toe of the spur"],
+      "hazard_source": "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/ (lists crevasses near Advanced Base Camp)"
+    },
+    {
+      "order": 2,
+      "name": "Base of the spur — ABC to Camp 1",
+      "altitude_range_m": [5300, 6050],
+      "vertical_gain_m_per_arnette": 400,
+      "vertical_gain_note": "Arnette gives the ABC→C1 leg as '1315 ft / 400 m'. That is inconsistent with his own ABC (5,650 m) and C1 (6,050 m) only if you assume ABC is lower; using his own numbers 6,050 − 5,650 = 400 m, so his figure is self-consistent. Using Gilbertson's ABC (5,300 m) the gain is ~700 m. RANGE 400–750 m depending on where ABC is placed.",
+      "source": "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/ ; https://www.countryhighpoints.com/k2/",
+      "slope_angle_deg": { "min": 40, "max": null },
+      "slope_source": "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/ ('40-degree minimum snow slope angles')",
+      "terrain": "snow and loose scree/rock, mixed",
+      "terrain_source": "https://www.summitpost.org/the-abruzzi-spur-south-east-ridge/159540 ('loose scree' on the approach to Camp 1)",
+      "technical_grade": null,
+      "grade_note": "No published grade. Fixed-roped snow/scree, described as non-technical but exposed.",
+      "hazards": ["avalanche", "rockfall"],
+      "hazard_detail": "Climbers 'hug the left side of the slope close to the rocks to minimize the danger'. Fatal avalanche here 18 July 2025 (Iftikhar Hussain Sadpara, Pakistani HAP) at ~14:30; he was clipped to the fixed rope and the rope was cut in the slide.",
+      "hazard_source": "https://www.alanarnette.com/blog/2025/07/18/k2-2025-coverage-death-reported-on-k2/",
+      "hazard_location_conflict": "Arnette's report locates the 2025 avalanche both 'between Advanced Base Camp and Camp 1' and '~500 m above Camp 1'. These are inconsistent; the ABC–C1 location is the more widely repeated one (see also https://explorersweb.com/pakistani-climber-dies-in-an-avalanche-on-k2/)."
+    },
+    {
+      "order": 3,
+      "name": "Camp 1",
+      "altitude_m": 6050,
+      "altitude_range_m": [6000, 6100],
+      "source": "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/",
+      "terrain": "exposed rocky patch / small platforms",
+      "terrain_source": "https://www.summitpost.org/the-abruzzi-spur-south-east-ridge/159540",
+      "hazards": ["rockfall — a Sherpa (Jangbu) was seriously injured by rockfall at Camp 1 and helicopter-evacuated"],
+      "hazard_source": "https://explorersweb.com/k2-climbers-beyond-the-bottleneck/"
+    },
+    {
+      "order": 4,
+      "name": "First rock buttress — Camp 1 to the foot of House's Chimney",
+      "altitude_range_m": [6050, 6550],
+      "source": "https://www.alanarnette.com/2014/07/19/k2-housess-chimney-camp-2/",
+      "length_m": null,
+      "slope_angle_deg": 45,
+      "slope_source": "https://www.alanarnette.com/2014/07/19/k2-housess-chimney-camp-2/ ('45 degree angled rock')",
+      "terrain": "rock with snow/ice patches, mixed",
+      "technical_grade": null,
+      "grade_note": "No published grade for this buttress specifically. Fully fixed-roped in modern seasons.",
+      "time_c1_to_chimney_base_h": [3, 4],
+      "time_source": "https://www.alanarnette.com/2014/07/19/k2-housess-chimney-camp-2/",
+      "hazards": ["rockfall — this band and the C1–C2 stretch generally is the most rockfall-exposed part of the lower route"],
+      "hazard_source": "https://www.countryhighpoints.com/k2/ ('Significant rockfall danger during this section' for C1→C2)"
+    },
+    {
+      "order": 5,
+      "name": "House's Chimney",
+      "altitude_m": 6600,
+      "altitude_ft": 21500,
+      "altitude_source": "https://en.wikipedia.org/wiki/1938_American_Karakoram_expedition_to_K2 ; https://www.alanarnette.com/2014/07/19/k2-housess-chimney-camp-2/ (both give 21,500 ft)",
+      "height_m_range": [24, 30],
+      "height_disagreement": "24 m / 80 ft per Wikipedia's 1938 expedition article; 30 m / 100 ft per Alan Arnette (both his 2014 and 2020 posts); 'a 30 m tall vertical chimney' per Gilbertson's first-hand account. SummitPost's '50-meter wide crack' is an error and should be discarded. Use 24–30 m; 30 m is the more commonly repeated modern figure.",
+      "height_sources": [
+        "https://en.wikipedia.org/wiki/1938_American_Karakoram_expedition_to_K2",
+        "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/",
+        "https://www.countryhighpoints.com/k2/"
+      ],
+      "slope_angle_deg": 90,
+      "slope_note": "Described as 'near-vertical' / 'vertical'. No measured angle published; treat as 80–90 degrees.",
+      "slope_source": "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/ ('100 ft near-vertical rock crack at 21,500 ft')",
+      "terrain": "rock (shoulder-width chimney/crack), often iced",
+      "technical_grade": "5.6 (Arnette) to 5.7 (Gilbertson) YDS, free; described as the hardest rock climb at any comparable altitude at the time of first ascent",
+      "grade_sources": [
+        "https://www.alanarnette.com/2014/07/19/k2-housess-chimney-camp-2/ ('5.6 without aid')",
+        "https://www.countryhighpoints.com/k2/ ('around 5.7')",
+        "https://en.wikipedia.org/wiki/1938_American_Karakoram_expedition_to_K2"
+      ],
+      "aid_in_place": "Fixed rope plus etriers/aid slings described as 'narrow, a foot wide with rope rungs covered with thin metal covering'; Gilbertson describes a metal cable ladder in place.",
+      "aid_source": "https://www.alanarnette.com/2014/07/19/k2-housess-chimney-camp-2/ ; https://www.countryhighpoints.com/k2/",
+      "first_ascent": "Bill House, 14 July 1938, 2.5 hours, effectively free-soloed because 1938 pitons were too soft for the hard rock.",
+      "first_ascent_source": "https://en.wikipedia.org/wiki/1938_American_Karakoram_expedition_to_K2",
+      "first_ascent_conflict": "Alan Arnette's 2014 post says 'first free-climbed by American Bob House in 1939'. Both the name and the year appear to be errors; Wikipedia's dated account (Bill House, 14 July 1938) is the better source.",
+      "descent_time_h": 2,
+      "descent_note": "Rappel/down-climb of the ~30 m chimney and the ground immediately below took ~2 hours on descent versus ~4 hours climbing up.",
+      "descent_source": "https://www.alanarnette.com/2014/07/19/k2-housess-chimney-camp-2/ ; https://www.alanarnette.com/blog/2014/09/04/k2-descending-real-climb/"
+    },
+    {
+      "order": 6,
+      "name": "Camp 2",
+      "altitude_m": 6700,
+      "altitude_range_m": [6600, 6700],
+      "source": "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/ (22,110 ft / 6,700 m)",
+      "vertical_gain_c1_to_c2_m": 650,
+      "gain_source": "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/ ('2145 ft / 650 m')",
+      "slope_angle_deg_on_leg": { "max": 45 },
+      "slope_source": "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/ ('approaching 45-degrees')",
+      "terrain": "small rock/snow ledges above the chimney",
+      "hazards": ["rockfall", "constricted tent platforms"]
+    },
+    {
+      "order": 7,
+      "name": "The Black Pyramid (Camp 2 to Camp 3)",
+      "altitude_range_m": [6700, 7300],
+      "altitude_range_alt_m": [6700, 7200],
+      "midpoint_altitude_m": 7010,
+      "midpoint_source": "https://madisonmountaineering.com/k2-black-pyramid/ ('approximately 23,000 feet')",
+      "vertical_gain_m": 500,
+      "gain_source": "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/ ('1650 ft / 500 m')",
+      "gain_conflict": "Arnette's 500 m matches his C2 6,700 → C3 7,200. Using C3 at 7,300–7,400 the gain is 600–700 m.",
+      "slope_angle_deg": null,
+      "slope_note": "No measured angle published for the Black Pyramid. Described as 'steep, rocky and icy' with 'near vertical climbing' in places. Unknown as a number.",
+      "slope_sources": [
+        "https://madisonmountaineering.com/k2-black-pyramid/",
+        "https://www.summitpost.org/the-abruzzi-spur-south-east-ridge/159540"
+      ],
+      "terrain": "mixed rock and ice, sustained",
+      "technical_grade": "high class 4 to mid class 5 (YDS) sustained rock climbing; the most technical sustained section of the route",
+      "grade_source": "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/ ('rock climbing ranging from high class 4 to mid 5s')",
+      "ascent_time_h_range": [4.5, 9],
+      "ascent_time_disagreement": "Gilbertson logged 4.5 hours of climbing C2→C3 in good conditions; Madison Mountaineering's 2016 dispatch logged ~9 hours C2→C3. Both are dated first-hand records. Conditions (fresh snow, queueing, load) dominate. Use 4.5–9 h.",
+      "ascent_time_sources": [
+        "https://www.countryhighpoints.com/k2/",
+        "https://madisonmountaineering.com/k2-black-pyramid/"
+      ],
+      "descent_time_h": 3,
+      "descent_source": "https://www.alanarnette.com/blog/2014/09/04/k2-descending-real-climb/ ('three hours' C3 24,000 ft → C2 22,000 ft, multiple rappels with anchor changes)",
+      "hazards": ["rockfall (crampons on rock, loose blocks)", "difficult retreat in storm — the multi-rappel descent is a documented bottleneck", "verglas/iced rock"],
+      "hazard_source": "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/ (rockfall in the Black Pyramid section)"
+    },
+    {
+      "order": 8,
+      "name": "Camp 3",
+      "altitude_m": 7300,
+      "altitude_range_m": [7200, 7400],
+      "source": "https://www.countryhighpoints.com/k2/ ; https://explorersweb.com/k2-teams-are-running-out-of-time/",
+      "terrain": "snow slope, cut platforms",
+      "nearby_slope_angle_deg": [25, 40],
+      "nearby_slope_source": "https://www.summitpost.org/the-abruzzi-spur-south-east-ridge/159540 ('snow fields ranging from 25 to 40 degree slopes' near Camp 3)",
+      "hazards": ["avalanche on the snowfields above/below", "wind scouring — C3 is frequently destroyed or buried"]
+    },
+    {
+      "order": 9,
+      "name": "Camp 3 to Camp 4 / onto the Shoulder",
+      "altitude_range_m": [7300, 7700],
+      "altitude_range_alt_m": [7200, 7950],
+      "vertical_gain_m": 400,
+      "gain_source": "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/ ('1320 ft / 400 m' — the source's own text reads '1320m/400m' which is a typo; 1,320 ft = 402 m)",
+      "slope_angle_deg": 50,
+      "slope_source": "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/ ('50 degrees')",
+      "terrain": "snow and ice, some mixed",
+      "technical_grade": null,
+      "ascent_time_h": null,
+      "ascent_time_note": "Gilbertson departed C3 ~10:00 and reached C4 'early afternoon' — implies roughly 3–5 h but no exact figure is stated. Unknown precisely.",
+      "ascent_time_source": "https://www.countryhighpoints.com/k2/",
+      "descent_time_h": 2,
+      "descent_source": "https://www.alanarnette.com/blog/2014/09/04/k2-descending-real-climb/ ('approximately 2 hours' C4→C3)",
+      "hazards": ["avalanche", "high wind exposure once on the Shoulder"]
+    },
+    {
+      "order": 10,
+      "name": "The Shoulder (Camp 4 zone)",
+      "altitude_range_m": [7600, 8000],
+      "altitude_disagreement": "Seven Summit Treks describes the Shoulder as at 8,000 m with C4 at 7,950 m just below it; Arnette and Gilbertson put C4 (on the Shoulder) at 7,600 m; the 2008 disaster accounts put Camp IV at 7,800–7,900 m; Madison at 7,711 m. The Shoulder is a broad feature, so all are compatible with different siting.",
+      "sources": [
+        "https://sevensummittreks.com/page/mt-k2-expedition-8611m.html",
+        "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/",
+        "https://www.countryhighpoints.com/k2/",
+        "https://en.wikipedia.org/wiki/2008_K2_disaster"
+      ],
+      "terrain": "broad flat/low-angle snow shoulder",
+      "terrain_source": "https://www.countryhighpoints.com/k2/ ('C4 location: 7600 m (broad flat shoulder)')",
+      "slope_angle_deg": null,
+      "slope_note": "Low angle; no published number. Snow above the Shoulder toward the Bottleneck given as ~40 degrees by Arnette on the traverse/summit leg.",
+      "technical_grade": "non-technical but at 7,600–8,000 m",
+      "hazards": ["catastrophic wind exposure — this is where the 1986 and 1995 storm deaths happened", "cornices along the ridge edge", "avalanche on the slopes leading off it", "navigation/whiteout — climbers have died unable to find C4"],
+      "hazard_source": "https://en.wikipedia.org/wiki/1986_K2_disaster ; https://en.wikipedia.org/wiki/1995_K2_disaster",
+      "cornice_note": "Cornices are repeatedly referenced qualitatively on the Shoulder and summit ridge but NO sourced cornice dimensions or specific locations were found. Unknown."
+    },
+    {
+      "order": 11,
+      "name": "The Bottleneck",
+      "altitude_range_m": [8200, 8300],
+      "altitude_values_found": {
+        "8200": "https://en.wikipedia.org/wiki/Bottleneck_(K2) and https://explorersweb.com/k2-climbers-beyond-the-bottleneck/",
+        "8260": "https://www.nationalgeographic.com/adventure/article/is-k2-the-new-everest (27,100 ft, referring to the serac above the Bottleneck)"
+      },
+      "altitude_disagreement": "8,200 m is the most-cited figure for the Bottleneck couloir; National Geographic's 27,100 ft (8,260 m) refers to the overhanging serac above it. These are consistent if the Bottleneck runs ~8,200 m at its base to ~8,300 m where the traverse begins.",
+      "below_summit_m": 400,
+      "below_summit_source": "https://en.wikipedia.org/wiki/Bottleneck_(K2) ('only 400 m (1,300 ft) below the summit')",
+      "length_m": 100,
+      "length_source": "https://en.wikipedia.org/wiki/Bottleneck_(K2)",
+      "slope_angle_deg_range": [50, 60],
+      "slope_angle_source": "https://en.wikipedia.org/wiki/Bottleneck_(K2) ('steepness of 50 to 60 degrees')",
+      "slope_angle_conflict": "Gilbertson (first-hand, 2014) describes the Bottleneck as 'mostly a snow climb with short sections of rock... probably less than 50 degrees'. The 50–60 degree figure may reflect harder/icier years or the ice directly under the serac. Record the range 45–60 degrees and note year-to-year variation in snow cover.",
+      "slope_angle_conflict_source": "https://www.countryhighpoints.com/k2/",
+      "terrain": "snow couloir with short rock steps; hard ice in lean years",
+      "terrain_sources": [
+        "https://www.countryhighpoints.com/k2/",
+        "https://www.alanarnette.com/blog/2014/08/27/k2-summit-unkowns/ ('full of black rocks, solid ice')"
+      ],
+      "technical_grade": null,
+      "grade_note": "No YDS/alpine grade published. Steep snow/ice at 8,200 m, fixed-roped when the fixing team gets there.",
+      "time_to_climb_h": 3,
+      "time_source": "https://www.countryhighpoints.com/k2/ ('Bottleneck traversed in approximately three hours')",
+      "time_alt": "In the 2021 winter first ascent, the Nepali team radioed from the Bottleneck at ~09:30 and reported 'Bottleneck crossed' at ~11:00 — about 90 minutes.",
+      "time_alt_source": "https://explorersweb.com/k2-climbers-beyond-the-bottleneck/",
+      "hazards": ["THE hanging serac directly overhead (see hazards section)", "no escape route — the couloir funnels everything", "queueing: a single fixed line and 20–30 climbers creates hours of standing exposure directly under the serac"],
+      "fatality_concentration": "AdventureStats via Wikipedia: '13 out of the last 14 fatalities on K2 have occurred at or near the Bottleneck.'",
+      "fatality_source": "https://en.wikipedia.org/wiki/Bottleneck_(K2)"
+    },
+    {
+      "order": 12,
+      "name": "The Traverse (leftwards, under the hanging serac)",
+      "altitude_range_m": [8300, 8400],
+      "altitude_note": "Derived: begins at the top of the Bottleneck (~8,300 m) and exits onto the summit snowfields. No source gives a precise start/end altitude. Approximate.",
+      "length_m": 100,
+      "length_source": "https://en.wikipedia.org/wiki/Bottleneck_(K2) ('a climber must traverse leftwards 100 m (330 ft) at the bottom of the icefield until it is possible to pass it')",
+      "length_alt_m": 30,
+      "length_alt_note": "One first-hand account describes 'a vertical snow face crossing, approximately 100 feet' (~30 m) as the crux of the traverse — likely the single most exposed pitch within the 100 m traverse, not the whole thing.",
+      "length_alt_source": "https://www.alanarnette.com/blog/2014/08/27/k2-summit-unkowns/",
+      "slope_angle_deg_range": [50, 60],
+      "slope_angle_source": "https://en.wikipedia.org/wiki/Bottleneck_(K2)",
+      "terrain": "hard ice; a narrow snow-and-rock ledge",
+      "ledge_width": "described as 'only 10 inches wide and very exposed'",
+      "ledge_width_source": "https://www.countryhighpoints.com/k2/",
+      "technical_grade": null,
+      "grade_note": "No formal grade. Front-pointing on hard ice, fixed rope required; the rope must be fixed on hard ice as the team goes.",
+      "grade_sources": [
+        "https://madisonmountaineering.com/expedition/k2/ ('The Traverse: mostly front pointing')",
+        "https://explorersweb.com/k2-climbers-beyond-the-bottleneck/ ('traverse left under the Great Serac, fixing the rope on hard ice as they go')"
+      ],
+      "hazards": ["direct serac exposure for the full 100 m", "a fall here is unarrestable — the fall line runs over the SE face", "when the serac cut the ropes in 2008 this section became undescendable in the dark"],
+      "why_the_traverse_exists": "Direct ascent above the Bottleneck is blocked by vertical ice, so the leftward traverse is the only passage.",
+      "why_source": "https://en.wikipedia.org/wiki/Bottleneck_(K2)"
+    },
+    {
+      "order": 13,
+      "name": "Summit snowfields / summit pyramid",
+      "altitude_range_m": [8400, 8611],
+      "vertical_gain_traverse_plus_summit_m": 1011,
+      "gain_source": "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/ ('3171 ft / 1011 m' for the combined Traverse & Summit leg from C4 at 7,600 m)",
+      "slope_angle_deg_values": [40, 50, 60],
+      "slope_angle_note": "Arnette gives '40 degrees' for the general angle and '50-60 degree angles' for steeper sections on the Traverse & Summit leg.",
+      "slope_angle_source": "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/",
+      "terrain": "snow ramps and snowfields; frequently deep unconsolidated snow requiring trail-breaking",
+      "terrain_sources": [
+        "https://explorersweb.com/k2-climbers-beyond-the-bottleneck/ ('energy-sapping climb up steep snowy ramps to the summit pyramid')",
+        "https://madisonmountaineering.com/expedition/k2/ ('knee-deep snow requiring trail-breaking to the summit')"
+      ],
+      "technical_grade": "steep snow; non-technical relative to the Black Pyramid but at 8,400–8,611 m",
+      "hazards": ["deep snow / trail-breaking exhaustion", "cornices on the summit ridge (qualitative only, no sourced dimensions)", "descent navigation — this is where most late-descending climbers get benighted"]
+    }
+  ],
+
+  "3_objective_hazards": {
+    "hanging_serac_above_the_bottleneck": {
+      "names_used": ["the Serac", "the Great Serac", "the Motivator (Ed Viesturs)"],
+      "position": "Overhangs the Bottleneck couloir from the ice field on the east side of the summit. Height above sea level of the serac given as 27,100 ft / 8,260 m by National Geographic; the Bottleneck it hangs over is at ~8,200 m.",
+      "position_sources": [
+        "https://www.nationalgeographic.com/adventure/article/is-k2-the-new-everest",
+        "https://en.wikipedia.org/wiki/Bottleneck_(K2)"
+      ],
+      "size_m": 91,
+      "size_note": "One first-hand summit account describes the ice serac as a '300-foot high ice wall' (~91 m) resembling 'a tiger sitting on its haunches'. This is the only dimensional estimate found and it is an eyeball estimate, not a survey.",
+      "size_source": "https://www.alanarnette.com/blog/2014/08/27/k2-summit-unkowns/",
+      "stability_history": "Ed Viesturs and others reported the serac 'looked the same year after year' and 'seemed to be pretty stable' — it had 'hung in place for decades' — before it suddenly collapsed on 1 August 2008.",
+      "stability_source": "https://www.nationalgeographic.com/adventure/article/is-k2-the-new-everest",
+      "documented_collapses": [
+        { "date": "2008-08-01 ~20:30 PKT", "effect": "Killed Rolf Bae ~100 m below the summit and severed ALL fixed lines in the Bottleneck, stranding climbers above 8,000 m in the dark.", "source": "https://en.wikipedia.org/wiki/2008_K2_disaster" },
+        { "date": "2008-08-02 morning", "effect": "A second avalanche/serac fall swept away four men (Jumik Bhote, 'Big' Pasang Bhote and two Korean climbers) minutes after they had been freed from tangled ropes above the Bottleneck.", "source": "https://en.wikipedia.org/wiki/2008_K2_disaster" }
+      ],
+      "post_2008_state": null,
+      "post_2008_note": "No authoritative, sourced description of the serac's current geometry (post-2008 shape, retreat, or new instability) was found. The serac still overhangs the Bottleneck and is still traversed under, but its present dimensions are unknown from published sources."
+    },
+    "rockfall_zones": [
+      {
+        "zone": "C1 to C2 / the first rock buttress and House's Chimney approach",
+        "evidence": "Gilbertson's first-hand account flags 'significant rockfall danger during this section'. A Sherpa was seriously injured by rockfall at Camp 1 and helicopter-evacuated (2021).",
+        "sources": ["https://www.countryhighpoints.com/k2/", "https://explorersweb.com/k2-climbers-beyond-the-bottleneck/"]
+      },
+      {
+        "zone": "The Black Pyramid (C2–C3)",
+        "evidence": "Arnette lists rockfall as a primary hazard in the Black Pyramid section. Rope-fixing in 2024 and 2025 was repeatedly halted by 'continuous rockfall'.",
+        "sources": [
+          "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/",
+          "https://explorersweb.com/mingma-david-sherpa-describes-continuous-rockfall-and-high-winds-on-k2/",
+          "https://explorersweb.com/k2-teams-are-running-out-of-time/"
+        ]
+      },
+      {
+        "zone": "Route-wide, on descent, in warm seasons",
+        "evidence": "Rockfall killed two climbers in the 2025 Pakistan season on K2 (Iftikhar Hussain Sadpara 18 July, and Guan Jing of Hong Kong during descent on 12 August). Extreme heat in 2025 (46 C / 115 F at Chilas) was noted as context. One guide predicted 'a 90% chance of tragedy when all teams come down' because of rockfall.",
+        "sources": [
+          "https://www.alanarnette.com/blog/2025/08/24/k2-2025-coverage-wrap-a-rocky-season/",
+          "https://www.alanarnette.com/blog/2025/08/10/k2-2025-coverage-risk-taking-case-study/"
+        ]
+      }
+    ],
+    "avalanche_slopes": [
+      {
+        "zone": "ABC to C1",
+        "evidence": "Fatal avalanche 18 July 2025 killed HAP Iftikhar Hussain and caught four climbers; the fixed rope was cut by the slide. Standard mitigation is to hug the left side against the rocks.",
+        "source": "https://www.alanarnette.com/blog/2025/07/18/k2-2025-coverage-death-reported-on-k2/"
+      },
+      {
+        "zone": "Snowfields around C3 (25–40 degrees) and the C3–C4 slope (50 degrees)",
+        "evidence": "Listed as avalanche terrain; 'avalanche danger throughout upper camps'.",
+        "sources": [
+          "https://www.summitpost.org/the-abruzzi-spur-south-east-ridge/159540",
+          "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/"
+        ]
+      },
+      {
+        "zone": "Southwest Pillar (not the Abruzzi, but same massif)",
+        "evidence": "Killed John Smolich and Alan Pennington, 21 June 1986.",
+        "source": "https://en.wikipedia.org/wiki/1986_K2_disaster"
+      }
+    ],
+    "crevasse_fields": {
+      "location": "Godwin-Austen glacier between Base Camp and Advanced Base Camp / the toe of the spur.",
+      "evidence": "Arnette lists 'crevasses near Advanced Base Camp' as a hazard. Renato Casarotto died in a crevasse fall on 16 July 1986 on the Southwest Pillar approach.",
+      "sources": [
+        "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/",
+        "https://en.wikipedia.org/wiki/1986_K2_disaster"
+      ],
+      "crevasse_dimensions": null,
+      "crevasse_note": "No sourced crevasse widths, depths or a mapped field. Unknown."
+    },
+    "cornices": {
+      "locations_referenced": ["the Shoulder / upper ridge", "summit ridge"],
+      "dimensions": null,
+      "note": "Cornices are mentioned generically in route descriptions but NO source found gives cornice locations with altitudes or dimensions on the Abruzzi. Unknown. Do not fabricate."
+    },
+    "wind_and_storm": {
+      "evidence": "1986 storm at Camp IV: winds over 160 km/h (99 mph), heavy snow, sub-zero, lasting ~4 days (6–10 August). 1995: 'brutal cold and 160 km/h-plus (100 mph) winds' on descent. Arnette on winter conditions: 50 kph/30 mph at K2 BC corresponded to ~80 kph/50 mph at C2 (~6,300 m); Everest at 8,000 m gusts to 150 kph/93 mph in winter.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/1986_K2_disaster",
+        "https://en.wikipedia.org/wiki/1995_K2_disaster",
+        "https://www.alanarnette.com/blog/2018/01/31/winter-climbs-k2-everest-and-wind/"
+      ]
+    },
+    "calibration_disasters": {
+      "2008_08_01_to_02": {
+        "deaths": 11,
+        "summits_that_day": 18,
+        "climbers_attempting": "~20-30 from separate expeditions",
+        "description": "Worst single accident in K2 history.",
+        "sequence": [
+          { "when": "31 July", "what": "Multiple teams occupy Camp IV at 7,800–7,900 m awaiting weather." },
+          { "when": "before 03:00, 1 Aug", "what": "HAPs/Sherpas begin fixing lines. The most experienced HAP, Shaheen Baig, had descended with altitude sickness, leaving a leadership gap. Rope was wasted above Camp IV where it was not needed and RAN OUT before the critical traverse above the Bottleneck. Climbers had to strip lower ropes and carry them up. Hours lost." },
+          { "when": "03:00", "what": "Ascent begins. Eric Meyer, Fredrik Strang, Chris Klinke and Jelle Staleman abort over timing and icefall exposure." },
+          { "when": "08:00", "what": "DEATH 1 — Dren Mandic (Serbia) unclips from the fixed rope to adjust his oxygen and pass another climber, loses balance, falls over 100 m down the Bottleneck." },
+          { "when": "during body recovery", "what": "DEATH 2 — Jehan Baig (HAP, French team), showing altitude sickness, loses footing and does not self-arrest; falls to his death." },
+          { "when": "15:00", "what": "Alberto Zerain (Spain) summits first and alone, in daylight, with no incident." },
+          { "when": "late afternoon to 20:00", "what": "18 summit in total, many as late as 20:00 — far outside the 15:00–17:00 safe window." },
+          { "when": "~20:30, dark", "what": "DEATH 3 — a serac breaks off. Ice cuts ALL the fixed lines in the Bottleneck and fatally injures Rolf Bae (Norway) ~100 m below the summit; he had stopped to wait for his wife Cecilie Skog." },
+          { "when": "night of 1-2 Aug", "what": "Climbers stranded above 8,000 m in darkness with no ropes must free-solo down or bivouac. DEATHS 4-8 in unclear sequence: Hugues D'Aubarede (France, fell in darkness), Ger McDonnell (Ireland, found dead after the serac fall, possibly after freeing stranded Koreans), Meherban Karim (HAP)." },
+          { "when": "morning, 2 Aug", "what": "DEATHS 9-11 — minutes after 'Big' Pasang Bhote radioed that he had freed Jumik Bhote and two Koreans from tangled ropes above the Bottleneck, a second avalanche/serac fall swept away all four men." }
+        ],
+        "causal_factors_named_by_sources": [
+          "pre-summit fixed-rope logistics failure (rope placed where not needed, ran out at the traverse)",
+          "loss of the most experienced HAP to altitude sickness before the push",
+          "crowding causing hours of delay",
+          "summiting 3-5 hours past a safe turnaround",
+          "night descent with no fixed lines after the serac cut them",
+          "altitude-impaired judgement during rescue attempts",
+          "climbers not carrying personal ice screws / spare rope, unlike earlier generations"
+        ],
+        "sources": [
+          "https://en.wikipedia.org/wiki/2008_K2_disaster",
+          "https://www.nationalgeographic.com/adventure/article/is-k2-the-new-everest"
+        ]
+      },
+      "1995": {
+        "deaths": 7,
+        "deaths_note": "Six died in the storm on 13 August returning from the summit; Jeff Lakes died of exposure after turning back earlier; Jordi Angles had died earlier in the season in a fall (some counts give 6, some 7, some 8 for the season).",
+        "victims": ["Alison Hargreaves (GB)", "Javier Olivar (ES)", "Rob Slater (US)", "Javier Escartin (ES)", "Lorenzo Ortiz (ES)", "Bruce Grant (NZ)", "Jeff Lakes (CA)"],
+        "location": "On descent from the summit; the team had been at Camp 4 around 7,600 m.",
+        "conditions": "Weather had been fine for the previous four days then deteriorated rapidly; brutal cold and 160+ km/h (100 mph) winds. Hargreaves' scattered equipment led survivors to conclude she had been blown off the mountain.",
+        "calibration_lesson": "A four-day settled spell is NOT a guarantee; the killing mechanism was a fast-onset windstorm catching climbers high on descent above the Shoulder.",
+        "source": "https://en.wikipedia.org/wiki/1995_K2_disaster"
+      },
+      "1986": {
+        "deaths_season": 13,
+        "deaths_in_the_august_storm": 5,
+        "storm_duration_days": 4,
+        "storm_dates": "6-10 August 1986",
+        "storm_conditions": "Heavy snowfall, winds over 160 km/h (99 mph), sub-zero temperatures, at Camp IV (~8,000 m)",
+        "deaths_detail": [
+          { "name": "John Smolich (US)", "date": "1986-06-21", "cause": "avalanche", "location": "Southwest Pillar" },
+          { "name": "Alan Pennington (US)", "date": "1986-06-21", "cause": "avalanche", "location": "Southwest Pillar" },
+          { "name": "Liliane Barrard (FR)", "date": "1986-06-23/24", "cause": "disappeared on descent", "location": "near summit" },
+          { "name": "Maurice Barrard (FR)", "date": "1986-06-23/24", "cause": "disappeared on descent", "location": "near summit" },
+          { "name": "Tadeusz Piotrowski (PL)", "date": "1986-07-10", "cause": "fall after summit", "location": "central rib, south face" },
+          { "name": "Renato Casarotto (IT)", "date": "1986-07-16", "cause": "crevasse fall", "location": "Southwest Pillar" },
+          { "name": "Wojciech Wroz (PL)", "date": "1986-08-03", "cause": "fell from fixed rope (rappelled off the end)", "location": "upper Abruzzi" },
+          { "name": "Muhammad Ali (PK, sardar)", "date": "1986-08-04", "cause": "falling rocks", "location": "Abruzzi Spur" },
+          { "name": "Julie Tullis (GB)", "date": "1986-08-06/07", "cause": "HAPE / storm", "location": "Camp IV ~8,000 m" },
+          { "name": "Alan Rouse (GB)", "date": "1986-08-10", "cause": "exposure / exhaustion after 4 days pinned in the storm", "location": "Camp IV" },
+          { "name": "Alfred Imitzer (AT)", "date": "1986-08-10", "cause": "collapsed near camp", "location": "near Camp IV" },
+          { "name": "Hannes Wieser (AT)", "date": "1986-08-10", "cause": "collapsed near camp", "location": "near Camp IV" },
+          { "name": "Dobroslawa Miodowicz-Wolf (PL)", "date": "1986-08-10", "cause": "never returned", "location": "between Camp IV and Camp III" }
+        ],
+        "note": "Wanda Rutkiewicz is listed in some summaries as dying in June 1986 on K2. She did NOT — she summited K2 in 1986 and died on Kangchenjunga in 1992. The Wikipedia-derived table used here includes her erroneously; discard that entry.",
+        "calibration_lesson": "Being pinned at Camp IV for four days is survivable for hours, not days: deaths clustered on day 4-5 of the storm, and the survivors who died did so within a few hundred metres of Camp IV while descending.",
+        "source": "https://en.wikipedia.org/wiki/1986_K2_disaster"
+      },
+      "2021_winter": {
+        "deaths": 3,
+        "date": "2021-02-05",
+        "victims": ["Muhammad Ali Sadpara (PK)", "John Snorri Sigurjonsson (IS)", "Juan Pablo Mohr Prieto (CL)"],
+        "location": "Near the Bottleneck",
+        "cause": "Precise details unknown; likely hypothermia and exhaustion",
+        "survivor": "Sajid Sadpara turned back and descended to Camp 3",
+        "source": "https://en.wikipedia.org/wiki/2021_K2_disaster",
+        "note": "Sergi Mingote (died 16 Jan 2021 in a fall while descending) and Atanas Skatov (died 5 Feb 2021 in a fall while rappelling) also died on K2 that winter season but were not part of this summit-push group."
+      }
+    }
+  },
+
+  "4_typical_timings": {
+    "per_section_ascent_h": {
+      "abc_to_c1": { "value": 6, "source": "https://www.countryhighpoints.com/k2/ (started ~04:00, at C1 by 10:00)" },
+      "c1_to_c2": { "value": 5, "source": "https://www.countryhighpoints.com/k2/ (C1 to C2 by 15:00)" },
+      "c1_to_base_of_houses_chimney": { "range": [3, 4], "source": "https://www.alanarnette.com/2014/07/19/k2-housess-chimney-camp-2/" },
+      "houses_chimney_itself": { "value": null, "note": "Arnette says 'multiple hours' without a figure; Bill House took 2.5 h on the 1938 first ascent unprotected. Modern fixed-rope ascent time unknown as a documented number.", "source": "https://en.wikipedia.org/wiki/1938_American_Karakoram_expedition_to_K2" },
+      "c2_to_c3_black_pyramid": { "range": [4.5, 9], "sources": ["https://www.countryhighpoints.com/k2/", "https://madisonmountaineering.com/k2-black-pyramid/"], "note": "4.5 h in good conditions by a fast unguided pair; 9 h for a commercial team in 2016." },
+      "c3_to_c4": { "value": null, "note": "Implied 3-5 h from a 10:00 departure reaching C4 'early afternoon'. No exact sourced figure.", "source": "https://www.countryhighpoints.com/k2/" },
+      "c4_to_summit": { "range": [9, 13], "sources": ["https://www.countryhighpoints.com/k2/ (departed 23:00, summit ~08:00 = ~9 h)", "https://www.alanarnette.com/blog/2014/08/27/k2-summit-unkowns/ ('13 hours from Camp 4 to summit', summit at 09:00)"], "note": "The 2008 disaster saw climbers starting at 03:00 and summiting as late as 20:00 = 17 h, which is the pathological case." },
+      "bottleneck_only": { "range": [1.5, 3], "sources": ["https://explorersweb.com/k2-climbers-beyond-the-bottleneck/ (~90 min, 2021 winter first ascent)", "https://www.countryhighpoints.com/k2/ (~3 h)"] }
+    },
+    "per_section_descent_h": {
+      "c4_to_c3": { "value": 2, "source": "https://www.alanarnette.com/blog/2014/09/04/k2-descending-real-climb/" },
+      "c3_to_c2_black_pyramid": { "value": 3, "source": "https://www.alanarnette.com/blog/2014/09/04/k2-descending-real-climb/", "note": "~600 m of descent, multiple rappels with anchor changes." },
+      "houses_chimney_rappel": { "value": 2, "source": "https://www.alanarnette.com/2014/07/19/k2-housess-chimney-camp-2/", "note": "Versus ~4 h to climb it going up." },
+      "summit_to_abc_total": { "value": 48, "source": "https://www.alanarnette.com/blog/2014/09/04/k2-descending-real-climb/", "note": "Roughly 48 h summit-to-ABC in that account." },
+      "summit_to_base_camp_total": { "range": [48, 72], "note": "Derived from the two first-hand accounts: Gilbertson summited ~08:00 on 28 July, reached C1 that night and Base Camp on 29 July (~36-48 h); Arnette's account spans ~48 h to ABC. Treat 2-3 days as normal." }
+    },
+    "summit_day": {
+      "typical_departure_from_c4": "22:00-02:00 local",
+      "departure_source": "https://www.alanarnette.com/blog/2014/07/21/k2-summit-schedule/ ('leave for summit anywhere from 10PM to 2AM depending on many factors (winds, other teams, ropes)')",
+      "documented_departures": [
+        { "time": "23:00", "source": "https://www.countryhighpoints.com/k2/" },
+        { "time": "03:00", "source": "https://en.wikipedia.org/wiki/2008_K2_disaster", "note": "Delayed by the rope fiasco; this late start is a named contributor to the disaster." }
+      ],
+      "target_summit_arrival": "05:00-10:00 local",
+      "target_source": "https://www.alanarnette.com/blog/2014/07/21/k2-summit-schedule/",
+      "documented_summit_times": [
+        { "time": "08:00", "source": "https://www.countryhighpoints.com/k2/" },
+        { "time": "09:00", "source": "https://www.alanarnette.com/blog/2014/08/27/k2-summit-unkowns/", "note": "30 minutes spent on the summit." },
+        { "time": "15:00", "source": "https://en.wikipedia.org/wiki/2008_K2_disaster", "note": "Zerain, first and alone, 1 Aug 2008." },
+        { "time": "15:32 PKT", "source": "https://www.alanarnette.com/blog/2025/08/10/k2-2025-coverage-risk-taking-case-study/", "note": "Imagine Nepal, 11 Aug 2025 — a late but successful modern summit." }
+      ],
+      "turnaround_time": {
+        "value": "15:00-17:00 local",
+        "source": "https://en.wikipedia.org/wiki/2008_K2_disaster",
+        "note": "This is the only explicitly documented safe-window statement found: the 2008 climbers summited 'as late as 8:00 PM, well outside the safe 3-5 PM window'. No operator publishes a hard turnaround time. Treat 15:00-17:00 as the documented soft limit and note that it is regularly violated (a 15:32 summit in 2025 was survivable)."
+      },
+      "summit_day_round_trip_h": { "range": [12, 24], "source": "https://www.summitpost.org/the-abruzzi-spur-south-east-ridge/159540", "note": "Tier-5 source; consistent with the first-hand figures of 9-13 h up plus descent." }
+    },
+    "expedition_duration_days": [
+      { "operator": "Madison Mountaineering", "total": 42, "climbing_window": 21, "climbing_days": "days 16-36", "source": "https://madisonmountaineering.com/expedition/k2/" },
+      { "operator": "Mountain Professionals", "total": 45, "climbing_window": 26, "climbing_days": "days 13-38", "source": "https://www.mtnprofessionals.com/climbing-expeditions/k2-expedition/" },
+      { "operator": "Elite Exped", "total": 47, "climbing_window": 28, "climbing_days": "days 12-39", "source": "https://www.eliteexped.com/k2" },
+      { "operator": "Furtenbach Adventures", "total": 51, "climbing_window": "~35 (about 5 weeks for the ascent)", "source": "https://www.furtenbachadventures.com/en/trips/k2/" },
+      { "operator": "Seven Summit Treks", "total": 52, "climbing_window": 31, "climbing_days": "days 13-43", "source": "https://sevensummittreks.com/page/mt-k2-expedition-8611m.html" }
+    ],
+    "acclimatisation_rotations": {
+      "madison_mountaineering": { "count": 1, "detail": "'at least one rotation climbing up to Camps 1, 2 and 3 before making our summit attempt'", "source": "https://madisonmountaineering.com/expedition/k2/" },
+      "furtenbach": { "count": 0, "detail": "Pre-acclimatised (hypoxic tent) 'flash' model — no formal rotation schedule published, 'direct ascent attempt'.", "source": "https://www.furtenbachadventures.com/en/trips/k2/" },
+      "no_o2_minimum": { "detail": "For a no-oxygen attempt, one climber quoted by ExplorersWeb said that without at least one night at Camp 3 (~7,300 m) plus a recovery descent, 'it's going to be pretty tough to even consider an ascent without oxygen'.", "source": "https://explorersweb.com/k2-teams-are-running-out-of-time/" },
+      "typical_range": { "count": [1, 2], "note": "Documented practice is 1-2 rotations reaching C2 or C3 before the summit push. No source found publishing a standard 3-rotation plan for K2." }
+    },
+    "season": {
+      "window": "Late June to mid-August (summer). 2025 was anomalous: NO July summits at all — every 2025 summit was in August.",
+      "source": "https://www.alanarnette.com/blog/2025/08/24/k2-2025-coverage-wrap-a-rocky-season/"
+    }
+  },
+
+  "5_fixed_rope_reality": {
+    "sections_fixed": "In modern commercial seasons the route is fixed effectively continuously from ABC to the summit, including the Bottleneck and the traverse under the serac.",
+    "documented_2024_segment_allocation": [
+      { "segment": "ABC to Camp 2", "team": "Karakorum Expeditions (Mirza Ali)", "rope": "Korean polypropylene (flagged as problematic)", "source": "https://explorersweb.com/how-safe-are-the-ropes-on-k2/" },
+      { "segment": "Camp 2 to the Black Pyramid", "team": "Pioneer Adventure Sherpas (led by Lakpa Sherpa)", "rope_m": 900, "date": "8 July", "source": "https://explorersweb.com/how-safe-are-the-ropes-on-k2/" },
+      { "segment": "Black Pyramid to Camp 3", "team": "Madison Mountaineering Sherpas", "rope_m": 200, "date": "9 July", "source": "https://explorersweb.com/how-safe-are-the-ropes-on-k2/" },
+      { "segment": "Camp 3 to Camp 4", "team": "Madison Mountaineering + Pioneer Adventure", "rope_m": "500 (Madison, 17 July) + 300+ (Pioneer)", "source": "https://explorersweb.com/how-safe-are-the-ropes-on-k2/" }
+    ],
+    "rope_stock_at_base_camp_m": 3000,
+    "rope_stock_note": "Mirza Ali maintained 'more than 3,000 m of both types of rope at Base Camp' in 2024. This is a plausible order-of-magnitude for the whole-route requirement.",
+    "rope_stock_source": "https://explorersweb.com/how-safe-are-the-ropes-on-k2/",
+    "total_rope_on_route_m": null,
+    "total_rope_note": "No source gives a single authoritative total metres of fixed rope for the full Abruzzi Spur. Summing the 2024 documented segments gives ~1,900 m for C2→C4 alone, plus unspecified amounts ABC→C2 and C4→summit. A 3,000-5,000 m whole-route figure is consistent with the BC stock but is NOT directly sourced. Unknown.",
+    "rope_types": {
+      "good": "semi-static kernmantle",
+      "bad": "cheap and frail Korean polypropylene rope, which deteriorates badly where it runs over rock",
+      "diameter_mm": null,
+      "diameter_note": "Not published in any source found. Unknown.",
+      "source": "https://explorersweb.com/how-safe-are-the-ropes-on-k2/"
+    },
+    "rope_condition": "In good years the route is 'much a cleaner route' with new-looking rope in House's Chimney; in bad years there is 'a mess of old ropes'. Gilbertson (first-hand) found 'primarily white Korean static line with newer dynamic rope sections, particularly high-quality rope in the bottleneck area'.",
+    "rope_condition_sources": ["https://explorersweb.com/how-safe-are-the-ropes-on-k2/", "https://www.countryhighpoints.com/k2/"],
+    "who_fixes": "A rotating consortium of commercial operators' Sherpa/HAP staff, not a single ICEFALL-doctor-style body. Named contributors across seasons: Seven Summit Treks, Imagine Nepal (Mingma G), 8K Expeditions, Madison Mountaineering, Glacier Himalaya, Elite Exped (Mingma David Sherpa), Pioneer Adventure, Karakorum Expeditions. Pakistani climbers support the Nepali Sherpas.",
+    "who_fixes_sources": [
+      "https://www.alanarnette.com/2024/07/28/k2-2024-coverage-summits/",
+      "https://explorersweb.com/k2-teams-are-running-out-of-time/",
+      "https://explorersweb.com/how-safe-are-the-ropes-on-k2/"
+    ],
+    "cost_model": "Seven Summit Treks states 'the team of experienced Sherpas will fix the route on K2 (no extra charge will be applied to members)'.",
+    "cost_source": "https://sevensummittreks.com/page/mt-k2-expedition-8611m.html",
+    "when_fixing_is_incomplete": {
+      "consequences": [
+        "Every team is forced into the SAME weather window, producing maximum crowding at the Bottleneck — the exact 2008 precondition.",
+        "No-oxygen and under-acclimatised climbers lose their C3 night, effectively cancelling no-O2 attempts.",
+        "Teams wait at C2/C3 burning food, fuel and oxygen.",
+        "In 2008 the fixing failure was mid-push: rope was placed above Camp IV where it was not needed and RAN OUT before the traverse above the Bottleneck, forcing climbers to strip lower ropes and carry them up, costing hours and directly contributing to 11 deaths."
+      ],
+      "sources": [
+        "https://explorersweb.com/k2-teams-are-running-out-of-time/",
+        "https://en.wikipedia.org/wiki/2008_K2_disaster"
+      ]
+    },
+    "2025_progress_example": {
+      "detail": "By 10 August 2025 ropes extended only ~200 m above Camp 3, around 7,400 m. Earlier in 2025 fixing had reached 7,200 m across the Black Pyramid to ~7,000 m. Rockfall, high winds, rain and snow repeatedly halted work.",
+      "sources": [
+        "https://www.alanarnette.com/blog/2025/08/10/k2-2025-coverage-risk-taking-case-study/",
+        "https://explorersweb.com/k2-teams-are-running-out-of-time/"
+      ]
+    },
+    "rope_as_a_hazard": "Fixed rope is not a guarantee: the 2025 avalanche CUT the rope Iftikhar Hussain was clipped to; the 2008 serac cut every line in the Bottleneck; Wojciech Wroz died in 1986 falling from a fixed rope (rappelled off the end). A sim should model rope as failable.",
+    "rope_hazard_sources": [
+      "https://www.alanarnette.com/blog/2025/07/18/k2-2025-coverage-death-reported-on-k2/",
+      "https://en.wikipedia.org/wiki/2008_K2_disaster",
+      "https://en.wikipedia.org/wiki/1986_K2_disaster"
+    ]
+  },
+
+  "6_supplemental_oxygen": {
+    "start_altitude_practice": {
+      "furtenbach": { "policy": "Oxygen mandatory 'from Camp 4 at the latest'; rationale is to pass the hanging serac and Bottleneck faster and therefore safer. Members may climb without O2 if suitably experienced.", "source": "https://www.furtenbachadventures.com/en/trips/k2/" },
+      "mountain_professionals": { "policy": "'High flow rate' during summit push 'from Camp Two onward'.", "source": "https://www.mtnprofessionals.com/climbing-expeditions/k2-expedition/", "caution": "This is a marketing page and 'from Camp Two' (6,700 m) is unusually low for K2. Treat with scepticism; it may refer to O2 being available/cached from C2 rather than breathed from C2." },
+      "consensus": "C3 (~7,300 m) to C4 (~7,600-7,950 m) is the practical range at which most guided K2 climbers go on oxygen, with C4 being the documented mandatory point. No source found gives a single industry-standard altitude for K2 specifically."
+    },
+    "flow_rates_l_per_min": {
+      "documented_in_use_on_k2": { "values": [2, 3], "detail": "A first-hand K2 summit account records starting at 2 L/min then being turned up to 3 L/min by the guide (Kami) during the summit push; the climber later ran out entirely and continued without.", "source": "https://www.alanarnette.com/blog/2014/08/27/k2-summit-unkowns/" },
+      "regulator_capability": {
+        "poisk": { "range": [1, 4], "increment": 0.25, "source": "https://en.wikipedia.org/wiki/Bottled_oxygen_(climbing)" },
+        "summit_oxygen": { "range": [0.5, 4], "increment": 0.5, "source": "https://en.wikipedia.org/wiki/Bottled_oxygen_(climbing)" }
+      },
+      "sleeping_flow": { "value": null, "note": "No source found giving a specific sleeping flow rate FOR K2. Sleeping O2 is universally described as lower than climbing flow (commonly stated as 0.5-1 L/min in general mountaineering practice) but I found no citable number tied to K2 or to a primary source. UNKNOWN — do not guess.", "related_fact": "Summit Oxygen supplies two masks: one for climbing and one with a heat/humidity exchanger for rest/sleep, confirming a distinct sleeping regime exists.", "related_source": "https://en.wikipedia.org/wiki/Bottled_oxygen_(climbing)" }
+    },
+    "bottles": [
+      {
+        "brand": "Poisk (Russia, manufacturing since 1982) — the dominant 8000 m bottle",
+        "water_capacity_l": [3, 4],
+        "pressure_bar": 260,
+        "pressure_temp_c": 20,
+        "gas_capacity_l": null,
+        "gas_capacity_note": "Not directly stated. DERIVED: 3 L x 260 bar ~= 780 L; 4 L x 260 bar ~= 1,040 L. Marked derived, not sourced.",
+        "mass_kg": "under 2.7 (Wikipedia) / 3.5 kg = 7.7 lb (Arnette)",
+        "mass_disagreement": "Wikipedia says 'under 2.7 kg per cylinder'; Alan Arnette says 7.7 lb / 3.5 kg. The difference is probably cylinder size (3 L vs 4 L) and whether the regulator (0.35 kg) is included. Range 2.7-3.5 kg full.",
+        "dimensions_mm": { "length": 480, "diameter": 108 },
+        "regulator_mass_kg": 0.35,
+        "duration_h_at_2_lpm": 6.5,
+        "duration_h_at_2_lpm_alt": 6,
+        "construction": "Titanium alloy with kevlar fibre overwrap; inner sealed container of carbon fibre, fibreglass or organic fibres",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Bottled_oxygen_(climbing)",
+          "https://www.alanarnette.com/2013/08/19/oxygen-on-everest-reviewing-the-options/"
+        ]
+      },
+      {
+        "brand": "Summit Oxygen (UK), 2023 spec",
+        "water_capacity_l": 4,
+        "pressure_bar": 300,
+        "gas_capacity_l": null,
+        "gas_capacity_note": "DERIVED: 4 L x 300 bar ~= 1,200 L. Not sourced directly. Summit Oxygen's own public pages are promotional and publish no litre/bar/duration tables (verified: https://summitoxygen.com/himalayan-mountaineering/).",
+        "mass_kg_full": 3.89,
+        "duration_h_at_2_lpm": null,
+        "duration_note": "DERIVED from 1,200 L: 10 h at 2 L/min, 6.7 h at 3 L/min, 5.0 h at 4 L/min. Not sourced.",
+        "source": "https://en.wikipedia.org/wiki/Bottled_oxygen_(climbing)"
+      },
+      {
+        "brand": "IMG custom (larger than standard Poisk)",
+        "duration_h_at_3_lpm": 10,
+        "gas_capacity_l": null,
+        "gas_capacity_note": "DERIVED: 10 h x 3 L/min = 1,800 L. Not sourced.",
+        "source": "https://www.alanarnette.com/2013/08/19/oxygen-on-everest-reviewing-the-options/"
+      },
+      {
+        "brand": "Historical reference set (for cross-checking the arithmetic)",
+        "detail": "'Four cylinders contained a total of 960 litres' and would last 'eight hours at the standard rate of 2 litres per minute' — i.e. 240 L per bottle, 2 h each at 2 L/min.",
+        "source": "https://en.wikipedia.org/wiki/Bottled_oxygen_(climbing)",
+        "note": "Confirms the simple duration model: hours = litres_of_gas / (60 x flow_lpm). Use this formula, it is arithmetically consistent with the Poisk 780 L / 6.5 h figure."
+      }
+    ],
+    "duration_model": {
+      "formula": "duration_hours = gas_capacity_litres / (60 * flow_lpm)",
+      "validated_against": "Poisk ~780 L at 2 L/min -> 6.5 h (matches the published 6.5 h); 960 L at 2 L/min -> 8 h (matches the published 8 h).",
+      "source": "https://en.wikipedia.org/wiki/Bottled_oxygen_(climbing)",
+      "derived_table_4l_300bar_1200l": { "2_lpm_h": 10.0, "3_lpm_h": 6.7, "4_lpm_h": 5.0, "flag": "DERIVED, not sourced" },
+      "derived_table_3l_260bar_780l": { "1_lpm_h": 13.0, "2_lpm_h": 6.5, "3_lpm_h": 4.3, "4_lpm_h": 3.25, "flag": "6.5 h at 2 L/min is SOURCED; the rest is derived" }
+    },
+    "bottles_allocated_per_climber": [
+      { "operator": "Seven Summit Treks", "member_bottles": 5, "bottle_size_l": 4, "hap_sherpa_bottles": 2, "source": "https://sevensummittreks.com/page/mt-k2-expedition-8611m.html" },
+      { "operator": "Elite Exped", "member_bottles": 5, "bottle_size_l": null, "hap_sherpa_bottles": 3, "source": "https://www.eliteexped.com/k2" },
+      { "operator": "Mountain Professionals", "member_bottles": 5, "bottle_size_l": null, "source": "https://www.mtnprofessionals.com/climbing-expeditions/k2-expedition/" }
+    ],
+    "bottles_note": "Five 4 L bottles per member is the modal commercial allocation. DERIVED total gas: 5 x ~1,040-1,200 L = 5,200-6,000 L per climber, i.e. ~43-50 h at 2 L/min. That comfortably covers a C3/C4-to-summit-and-back push with reserve, which is consistent with the practice of caching bottles rather than carrying all of them.",
+    "caching_practice": "Modern systems 'often employ cylinder caching along climbing routes rather than carrying all supplies to the summit and back'.",
+    "caching_source": "https://en.wikipedia.org/wiki/Bottled_oxygen_(climbing)",
+    "running_out": {
+      "documented_case": "A climber in a first-hand K2 account ran out of oxygen on an ice bulge during descent and continued without supplemental oxygen; a fresh bottle had earlier been handed to him by his guide before the final summit push.",
+      "source": "https://www.alanarnette.com/blog/2014/08/27/k2-summit-unkowns/"
+    },
+    "no_oxygen_record": {
+      "most_no_o2_ascents": { "holder": "Fazal Ali (Pakistan)", "count": 3, "dates": ["2014-07-26", "2017-07-28", "2018-07-22"], "source": "https://www.guinnessworldrecords.com/world-records/737366-most-ascents-of-k2-without-supplementary-oxygen" },
+      "first_winter_ascent_without_o2": { "climber": "Nirmal 'Nims' Purja", "date": "2021-01-16", "context": "Part of the 10-strong all-Nepali team that made the first winter ascent of K2; the other nine used oxygen. Purja did not.", "sources": ["https://www.planetmountain.com/en/news/alpinism/nirmal-purja-climbed-k2-in-winter-without-supplementary-oxygen.html", "https://www.ukclimbing.com/news/2021/01/first_winter_ascent_of_k2_made_by_all-nepali_team-72688"] },
+      "other_notable_no_o2": [
+        { "climber": "Carla Perez (Ecuador)", "note": "Summited Everest, K2, Cho Oyu and Manaslu all without O2.", "source": "https://explorersweb.com/the-oxygen-dilemma-summit-with-o2-or-retreat/" },
+        { "climber": "Jan Polacek (Czechia)", "date": "2025", "note": "Summited K2 without supplemental oxygen in the 2025 season.", "source": "https://www.alanarnette.com/blog/2025/08/24/k2-2025-coverage-wrap-a-rocky-season/" }
+      ],
+      "historical_prevalence": {
+        "detail": "1978-1997: of 164 K2 summits, 117 were WITHOUT supplemental oxygen and 47 WITH. 2004: 28 of 47 summiteers used oxygen — the tipping point year.",
+        "sources": [
+          "https://publications.americanalpineclub.org/articles/12200013500/Supplemental-Oxygen-and-Mountaineering-Deaths",
+          "https://en.wikipedia.org/wiki/K2"
+        ]
+      },
+      "total_no_o2_ascents_all_time": null,
+      "total_no_o2_note": "No authoritative all-time count of no-oxygen K2 ascents was found. 8000ers.com holds the data but its public tables are 'updated to 14.08.2009' and the numbers are behind downloads (verified: https://www.8000ers.com/cms/en/k2-general-info-192.html?task=view). UNKNOWN."
+    },
+    "oxygen_and_survival": {
+      "finding": "In 1978-1997 K2 data, deaths during descent from the summit were 0 of 47 (0%) for climbers using supplemental oxygen versus 22 of 117 (18.8%) for those not using it. At team level, 34.3% of no-O2 summit teams lost one or more climbers on descent versus 0% of O2-using teams.",
+      "overall_descent_death_rate": "22 of 164 = 13.4%",
+      "citation": "Huey RB & Eguskitza X, 'Supplemental Oxygen and Mountaineering Deaths', JAMA 2000;284:181",
+      "source": "https://publications.americanalpineclub.org/articles/12200013500/Supplemental-Oxygen-and-Mountaineering-Deaths",
+      "caveat": "Small sample (47 O2 summits) and confounded — O2 users were disproportionately on larger, better-supported expeditions. Still the single best quantitative O2-vs-survival figure for K2."
+    }
+  },
+
+  "7_weather_window_practice": {
+    "how_forecasts_are_obtained": {
+      "named_providers": [
+        { "name": "Weather4Expeditions (Marc de Keyser)", "evidence": "Provided the 2024 K2 window assessment quoted by ExplorersWeb: 'From July 26 till July 28-29, the weather should be favorable to summit', citing decreasing high-level wind, a drier and more stable air mass, and requiring the Arabian Sea / central India high-pressure belt to expand north and push the jet stream into China/Kazakhstan.", "source": "https://explorersweb.com/k2-weekend-summit-push-ahead/" }
+      ],
+      "operator_hosted_forecasts": { "evidence": "Seven Summit Treks publishes a K2 weather report page for its expeditions.", "source": "https://sevensummittreks.com/weather-report/K2-Weather-Report" },
+      "public_model_sources_used_by_climbers": ["https://www.mountain-forecast.com/peaks/K2/forecasts/8000", "https://meteoexploration.com/en/forecasts/K2/", "https://www.meteoblue.com/en/weather/week/k2_pakistan_1114951"],
+      "note": "Named private forecasters commonly cited for 8000 m peaks (Karl Gabl, Meteotest, Chris Tomer, Michael Fagin) could NOT be confirmed for K2 Abruzzi specifically in the sources searched. Only Weather4Expeditions / Marc de Keyser is directly documented. Do not attribute the others without evidence."
+    },
+    "usable_window_length_days": { "range": [2, 4], "documented_examples": [ { "value": "3-4", "detail": "26 July to 28-29 July 2024", "source": "https://explorersweb.com/k2-weekend-summit-push-ahead/" }, { "value": "3-4", "detail": "27-30 July 2025 forecast window", "source": "https://explorersweb.com/k2-teams-are-running-out-of-time/" }, { "value": "2", "detail": "'Winter K2: A Two-Day Window for Climbers'", "source": "https://explorersweb.com/2019/03/15/winter-k2-a-two-day-window-for-climbers" } ], "note": "2-4 days is the documented range. A window must be long enough to cover C4 arrival + summit night + descent, i.e. ~3 days minimum for a safe push." },
+    "wind_no_go_threshold_at_8000m": {
+      "value": null,
+      "note": "NO source found publishes a numeric wind threshold at 8,000 m that guides treat as a no-go for K2. Arnette explicitly declines to name one: safety is 'situational rather than based on absolute wind speed thresholds'. DO NOT INVENT A NUMBER.",
+      "source": "https://www.alanarnette.com/blog/2018/01/31/winter-climbs-k2-everest-and-wind/",
+      "calibration_points_that_ARE_sourced": [
+        { "condition": "K2 Base Camp 50 kph / 30 mph corresponded to an estimated 80 kph / 50 mph at Camp 2 (~6,300 m) — conditions in which climbing was not happening.", "source": "https://www.alanarnette.com/blog/2018/01/31/winter-climbs-k2-everest-and-wind/" },
+        { "condition": "Everest at 8,000 m: winter gusts to 150 kph / 93 mph — unsurvivable.", "source": "https://www.alanarnette.com/blog/2018/01/31/winter-climbs-k2-everest-and-wind/" },
+        { "condition": "Winds over 160 km/h (99 mph) at Camp IV killed five people over four days in August 1986.", "source": "https://en.wikipedia.org/wiki/1986_K2_disaster" },
+        { "condition": "160+ km/h (100 mph) winds killed six descending summiteers in August 1995, including blowing Alison Hargreaves off the mountain.", "source": "https://en.wikipedia.org/wiki/1995_K2_disaster" },
+        { "condition": "Arnette's route-hazard list flags 'high winds' exceeding 60 kph / 40 mph as a hazard on the Abruzzi.", "source": "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/" }
+      ],
+      "defensible_bracket_for_a_sim": "Sourced anchors: hazardous above ~60 kph; lower-mountain climbing stopped when BC saw 50 kph / C2 saw 80 kph; lethal at 160 kph. A ~50-60 kph no-go at 8,000 m is CONSISTENT with these anchors but is an inference, not a documented guide threshold."
+    },
+    "other_window_criteria_documented": [
+      "Jet stream position — the window requires the subtropical jet to be pushed north off the Karakoram.",
+      "Air-mass dryness and stability, not just wind.",
+      "Snow condition: 'deep snow above Camp 3', 'hip-deep snow to break trail' and rain below 6,000 m all shut down pushes independently of wind.",
+      "Heat: the 2025 season's extreme heat (46 C / 115 F at Chilas) was linked to unprecedented rockfall, making WARM weather a hazard, not just cold."
+    ],
+    "other_criteria_sources": [
+      "https://explorersweb.com/k2-weekend-summit-push-ahead/",
+      "https://explorersweb.com/weather-window-approaches-k2-broad-peak-too-late/",
+      "https://www.alanarnette.com/blog/2025/08/24/k2-2025-coverage-wrap-a-rocky-season/"
+    ],
+    "forecast_reliability": {
+      "detail": "Arnette noted that in July 2025 'weather forecasts proved unreliable throughout the period'. A sim should model forecast error.",
+      "source": "https://www.alanarnette.com/blog/2025/07/18/k2-2025-coverage-death-reported-on-k2/"
+    }
+  },
+
+  "8_fatality_and_success_statistics": {
+    "headline_conflict": "Sources materially disagree on the cumulative totals. Record all of them; do not pick one silently.",
+    "cumulative_figures": [
+      { "as_of": "August 2023", "summits": "~800", "deaths": 96, "death_rate_stated": "roughly one fatality per four successful summits prior to 2021 (~25%)", "source": "https://en.wikipedia.org/wiki/K2", "tier": 2 },
+      { "as_of": "2025", "summits": 964, "deaths": 92, "death_rate_stated": "9.5% (deaths/summits), ~10.5 summits per death", "breakdown": "1930-2000: 164 summits / 47 deaths (~29%); 2000-2025: ~800 summits / 45 deaths", "source": "https://broadpeakadventures.com/k2-summits-and-deaths/", "tier": 5 },
+      { "as_of": "2025", "summits": 964, "deaths": 92, "death_rate_stated": "9.5%", "note": "Independently repeats the Broad Peak Adventures figures; cites 8000ers.com, BPA, Arnette and AP.", "source": "https://globalsummitguide.com/k2-death-rate/", "tier": 5 },
+      { "as_of": "1954-2007", "summits": 284, "deaths": 66, "death_rate_stated": "~4x more dangerous than Everest by fatality-to-success ratio (Everest same period: 3,681 summits / 210 deaths)", "source": "https://www.nationalgeographic.com/adventure/article/is-k2-the-new-everest", "tier": 2 },
+      { "as_of": "1978-1997", "summits": 164, "deaths_on_descent": 22, "death_rate_stated": "13.4% descent death rate", "source": "https://publications.americanalpineclub.org/articles/12200013500/Supplemental-Oxygen-and-Mountaineering-Deaths", "tier": 3 }
+    ],
+    "conflict_analysis": "Wikipedia (96 deaths, ~800 summits as of Aug 2023) and the aggregators (92 deaths, 964 summits through 2025) cannot both be right — deaths cannot fall. The 92 figure is likely an undercount (aggregator omissions of porters/HAPs and non-Abruzzi routes). The DEFENSIBLE statement is: roughly 800-1,000 summits and roughly 90-100 deaths through 2025, giving a deaths-per-summit ratio of roughly 9-12%. The often-quoted 25% figure is historical (pre-2000 era) and is NOT the modern rate.",
+    "authoritative_source_gap": "The Himalayan Database does not cover the Karakoram (it is Nepal-only), so there is no Himalayan-Database-grade registry for K2. 8000ers.com is the closest, but its public K2 tables are 'updated to 14.08.2009' and the numeric tables are behind downloads (verified). This is the single biggest data-quality gap in K2 statistics.",
+    "authoritative_source_gap_evidence": "https://www.8000ers.com/cms/en/k2-general-info-192.html?task=view",
+    "deaths_on_descent_vs_ascent": {
+      "quantitative": "The only hard number found: 1978-1997, 22 deaths occurred during descent from the summit out of 164 summits (13.4%). No source found gives a clean all-time ascent-vs-descent split for K2.",
+      "quantitative_source": "https://publications.americanalpineclub.org/articles/12200013500/Supplemental-Oxygen-and-Mountaineering-Deaths",
+      "qualitative": "'A significant proportion of fatalities occur during descent... reaching the summit can place a climber at the beginning of the most vulnerable phase.' Arnette titled a whole post 'K2: Descending is the Real Climb'.",
+      "qualitative_sources": ["https://globalsummitguide.com/k2-death-rate/", "https://www.alanarnette.com/blog/2014/09/04/k2-descending-real-climb/"],
+      "spatial_concentration": "13 of the last 14 fatalities on K2 (per AdventureStats, via Wikipedia) occurred at or near the Bottleneck.",
+      "spatial_source": "https://en.wikipedia.org/wiki/Bottleneck_(K2)",
+      "case_evidence": "1995: all 6 storm deaths were on descent. 2008: 9 of 11 deaths were on or after descent from the summit. 1986: the August cluster all died at or below Camp IV on descent. 2025: Guan Jing died from rockfall during descent after summiting.",
+      "case_sources": ["https://en.wikipedia.org/wiki/1995_K2_disaster", "https://en.wikipedia.org/wiki/2008_K2_disaster", "https://en.wikipedia.org/wiki/1986_K2_disaster", "https://www.alanarnette.com/blog/2025/08/24/k2-2025-coverage-wrap-a-rocky-season/"]
+    },
+    "cause_breakdown": {
+      "quantified": null,
+      "quantified_note": "NO source found provides a quantified cause-of-death breakdown for K2 with counts per cause. Aggregators list causes without numbers. UNKNOWN — do not fabricate percentages.",
+      "causes_named": ["serac collapse / icefall (Bottleneck)", "avalanche", "falls on steep terrain", "rockfall (increasingly prominent 2024-2025)", "storm exposure / hypothermia", "altitude illness (HAPE/HACE) and exhaustion", "crevasse fall", "fixed-rope failure / rappelling off the end of a rope"],
+      "causes_source": "https://globalsummitguide.com/k2-death-rate/",
+      "worst_events_by_toll": [
+        { "year": 1986, "deaths": 13, "note": "Whole-season toll; 5 in the single August storm. 27 summits that year." },
+        { "year": 2008, "deaths": 11, "note": "Worst single accident; 18 summits that day." },
+        { "year": 1995, "deaths": 7, "note": "6 in one storm on descent." }
+      ],
+      "worst_events_source": "https://broadpeakadventures.com/k2-summits-and-deaths/"
+    },
+    "recent_seasons": [
+      { "year": 2022, "summits": "~200", "deaths": 3, "note": "Record summit year.", "source": "https://broadpeakadventures.com/k2-summits-and-deaths/" },
+      { "year": 2024, "summits": "50+", "permits": "~175", "summit_rate": "28%", "deaths": 2, "deaths_detail": "Kazuya Hiraide (45) and Kenro Nakajima (39) fell on K2's WEST FACE around 7,500 m climbing alpine style — not on the Abruzzi.", "source": "https://www.alanarnette.com/2024/07/28/k2-2024-coverage-summits/" },
+      { "year": 2025, "summits": 42, "deaths": 2, "deaths_detail": "Iftikhar Hussain Sadpara (avalanche/rockfall, 18 July, ABC-C1 section) and Guan Jing, Hong Kong (rockfall during descent, 12 August).", "note": "No July summits at all in 2025 — all summits in August. Pakistan issued 555 permits across all 8000ers in 2025 vs 423 in 2024.", "sources": ["https://www.alanarnette.com/blog/2025/08/24/k2-2025-coverage-wrap-a-rocky-season/", "https://broadpeakadventures.com/k2-summits-and-deaths/"], "minor_conflict": "Arnette gives 42 summits / 2 deaths; Broad Peak Adventures gives 41 summits as of 15 August. Effectively the same." }
+    ],
+    "success_rate": {
+      "value": "28% (2024: ~50 summits from ~175 permits)",
+      "source": "https://www.alanarnette.com/2024/07/28/k2-2024-coverage-summits/",
+      "note": "This is summits/permits, not summits/attempts, and permits do not all equal serious attempts. It is the only sourced season success rate found. A 2025 comparison is not computable because the 555-permit figure covers all 8000ers, not K2 alone.",
+      "first_ascent": { "date": "1954-07-31", "climbers": ["Lino Lacedelli", "Achille Compagnoni"], "route": "Abruzzi Spur", "source": "https://en.wikipedia.org/wiki/K2" }
+    }
+  },
+
+  "9_base_camp_logistics": {
+    "location": "On the Godwin-Austen Glacier at the foot of K2's south side, in the Central Karakoram National Park, Gilgit-Baltistan, Pakistan. Reached from Concordia (the confluence of the Baltoro and Godwin-Austen glaciers).",
+    "location_sources": ["https://www.furtenbachadventures.com/en/trips/k2/", "https://en.wikipedia.org/wiki/K2", "https://www.adventurealternative.com/pakistan/concordia-k2-base-camp-trek/"],
+    "altitude_m": { "range": [4980, 5334], "modal": 5150, "values": [ { "value": 4980, "source": "https://www.adventurealternative.com/pakistan/concordia-k2-base-camp-trek/" }, { "value": 5100, "source": "https://www.mtnprofessionals.com/climbing-expeditions/k2-expedition/" }, { "value": 5150, "source": "https://sevensummittreks.com/page/mt-k2-expedition-8611m.html" }, { "value": 5334, "source": "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/" } ], "note": "Also 5,100 m was the 1938 expedition's base (https://en.wikipedia.org/wiki/1938_American_Karakoram_expedition_to_K2), which agrees with the modern lower figures. 5,100-5,150 m is the best estimate; Arnette's 5,334 m is the outlier high." },
+    "approach": {
+      "road_head": "Askole (3,000-3,040 m), reached by jeep from Skardu (2,220-2,230 m); Skardu reached by air or road from Islamabad.",
+      "road_head_sources": ["https://www.adventurealternative.com/pakistan/concordia-k2-base-camp-trek/", "https://madisonmountaineering.com/climb/k2-expedition/"],
+      "trek_days_askole_to_bc": { "range": [6, 11], "values": [ { "days": 6, "operator": "Elite Exped (Skardu-Jhula-Paiyu-Urdukas-Goro II-Concordia-BC)", "source": "https://www.eliteexped.com/k2" }, { "days": 8, "operator": "Seven Summit Treks (Askole-Jhola-Paiyu-Urdukas-Goro II-Concordia-BC, days 5-12)", "source": "https://sevensummittreks.com/page/mt-k2-expedition-8611m.html" }, { "days": 9, "operator": "Madison Mountaineering (9 days up, 4 days down)", "source": "https://madisonmountaineering.com/expedition/k2/" }, { "days": 11, "operator": "Furtenbach Adventures", "source": "https://www.furtenbachadventures.com/en/trips/k2/" }, { "days": 14, "operator": "Adventure Alternative (trekking-only itinerary with rest days, includes return)", "source": "https://www.adventurealternative.com/pakistan/concordia-k2-base-camp-trek/" } ], "note": "6-9 days one-way is the expedition norm; 4 days for the return walk-out. Differences are mostly rest-day placement and whether the count starts at Skardu or Askole." },
+      "stage_altitudes_m": { "Askole": 3000, "Korophone": 3150, "Jhola": 3150, "Paiyu": 3480, "Khoburse": 3800, "Urdukas": 4130, "Goro_II": 4500, "Concordia": 4720, "Broad_Peak_BC": 4850, "K2_BC": 4980, "source": "https://www.adventurealternative.com/pakistan/concordia-k2-base-camp-trek/", "conflict": "Concordia is given as 4,720 m by Adventure Alternative and 4,650 m by Mountain Professionals (https://www.mtnprofessionals.com/climbing-expeditions/k2-expedition/). Paiyu is 3,480 m (Adventure Alternative) vs commonly cited 3,450 m. Baltoro approach total distance ~60 km per Mountain Professionals." },
+      "stage_hours": { "Askole_to_Korophone": 4, "Korophone_to_Jhola": 4, "Jhola_to_Paiyu": 7, "Paiyu_to_Khoburse": 3, "Khoburse_to_Urdukas": 5, "Urdukas_to_Goro_II": 7, "Goro_II_to_Concordia": 6, "Concordia_to_K2_BC": 3, "source": "https://www.adventurealternative.com/pakistan/concordia-k2-base-camp-trek/" }
+    },
+    "porter_logistics": {
+      "load_limit_kg": { "value": 25, "source": "https://adventurepakistan.com/k2-climbing-expedition-in-pakistan-everything-you-need-to-know/", "note": "Stated as 'maximum 25 kg' per porter as an ethical standard. This matches the widely cited Pakistani norm but I could NOT find the Gilgit-Baltistan / Ministry of Tourism regulation text itself. Treat 25 kg as industry practice, not as a verified statute." },
+      "client_baggage_limit_kg": { "value": 20, "source": "https://www.adventurealternative.com/pakistan/concordia-k2-base-camp-trek/", "note": "Client duffel limit; excess requires paying for additional porters." },
+      "number_of_porters_per_expedition": { "value": null, "note": "No sourced figure found. A large commercial K2 expedition is widely described as requiring dozens to low hundreds of porters for the 6-9 day Baltoro carry, but no source gives a number. UNKNOWN." },
+      "staff_roles": ["guide", "sirdar", "cook", "kitchen boy", "porters", "high-altitude porters (HAPs, Balti — distinct from Nepali Sherpa staff)"],
+      "staff_source": "https://www.adventurealternative.com/pakistan/concordia-k2-base-camp-trek/",
+      "hap_note": "Balti HAPs from Skardu/Sadpara do much of the high carrying and rope-fixing support and are disproportionately represented in the death toll: Muhammad Ali (1986), Jehan Baig and Meherban Karim (2008), Iftikhar Hussain Sadpara (2025), Ali Sadpara (2021).",
+      "rescue": { "horse_rescue_usd": 500, "source": "https://www.adventurealternative.com/pakistan/concordia-k2-base-camp-trek/", "helicopter": "Helicopter evacuation from Base Camp to Skardu is documented (e.g. Jangbu Sherpa after rockfall injury at Camp 1). Helicopters cannot recover bodies from high on the mountain (2024 West Face deaths at 7,500 m were located by helicopter but recovery was impossible).", "helicopter_sources": ["https://explorersweb.com/k2-climbers-beyond-the-bottleneck/", "https://www.alanarnette.com/2024/07/28/k2-2024-coverage-summits/"] }
+    },
+    "facilities": {
+      "documented": [
+        "Large individual sleeping tents, carpeted, lit, with power (Mountain Professionals)",
+        "Heated, carpeted dining dome (Mountain Professionals)",
+        "Starlink Wi-Fi (Mountain Professionals)",
+        "Solar panel charging (Mountain Professionals)",
+        "Professional cook staff (Mountain Professionals, Adventure Alternative)",
+        "Personal 3-person tent per climber at Base Camp; communal dining and communications tents (Madison Mountaineering)",
+        "Satellite communication terminals and high-altitude trauma kits (Adventure Pakistan)"
+      ],
+      "sources": [
+        "https://www.mtnprofessionals.com/climbing-expeditions/k2-expedition/",
+        "https://madisonmountaineering.com/expedition/k2/",
+        "https://adventurepakistan.com/k2-climbing-expedition-in-pakistan-everything-you-need-to-know/"
+      ],
+      "caveat": "All facility claims come from operator marketing pages (tier 4). There is no gas-piped-kitchen / bakery / medical clinic infrastructure comparable to Everest South Base Camp; K2 BC is a glacier camp reached only on foot with no permanent structures and no resupply road.",
+      "no_permanent_infrastructure_evidence": "Base camp is on a moving glacier reached by a 6-9 day walk from the last jeep road at Askole; all materiel is portered in and out each season."
+    }
+  },
+
+  "10_sim_relevant_physics_numbers": {
+    "vertical_ascent_rates_m_per_h": {
+      "method": "DERIVED by dividing sourced altitude gains by sourced section times. Both inputs are cited; the quotient is not itself published anywhere. Flagged accordingly.",
+      "flag": "ALL VALUES IN THIS BLOCK ARE DERIVED, NOT DIRECTLY SOURCED",
+      "abc_to_c1": { "gain_m": 700, "hours": 6, "rate_m_per_h": 117, "altitude_band_m": [5300, 6000], "inputs": "https://www.countryhighpoints.com/k2/" },
+      "c1_to_c2": { "gain_m": 700, "hours": 5, "rate_m_per_h": 140, "altitude_band_m": [6000, 6700], "inputs": "https://www.countryhighpoints.com/k2/", "note": "Faster than the lower leg because it followed a rest at C1 and the fixed lines are continuous; but this is technical rock ground, so the high rate is suspicious. Possibly the 5 h excludes a rest." },
+      "c2_to_c3_fast": { "gain_m": 600, "hours": 4.5, "rate_m_per_h": 133, "altitude_band_m": [6700, 7300], "inputs": "https://www.countryhighpoints.com/k2/" },
+      "c2_to_c3_commercial": { "gain_m": 300, "hours": 9, "rate_m_per_h": 33, "altitude_band_m": [6700, 7300], "inputs": "https://madisonmountaineering.com/k2-black-pyramid/", "note": "Madison's dispatch gives ~9 h for C2 (21,980 ft) to C3 (24,000 ft) = ~615 m, so ~68 m/h. The 33 m/h figure using their stated '1,000 ft' gain is inconsistent with their own camp altitudes. Use 68 m/h. This is the realistic loaded-commercial-team rate through the Black Pyramid." },
+      "c3_to_c4": { "gain_m": 300, "hours": null, "rate_m_per_h": null, "note": "Time not sourced precisely (10:00 departure, 'early afternoon' arrival). If 4 h, ~75 m/h." },
+      "c4_to_summit_fast": { "gain_m": 1011, "hours": 9, "rate_m_per_h": 112, "altitude_band_m": [7600, 8611], "inputs": "https://www.countryhighpoints.com/k2/ (23:00 depart, ~08:00 summit)", "note": "112 m/h above 7,600 m is exceptionally fast and this climber was on NO oxygen. Treat as an elite outlier." },
+      "c4_to_summit_typical": { "gain_m": 1011, "hours": 13, "rate_m_per_h": 78, "altitude_band_m": [7600, 8611], "inputs": "https://www.alanarnette.com/blog/2014/08/27/k2-summit-unkowns/ ('13 hours from Camp 4 to summit', on oxygen at 2-3 L/min)" },
+      "c4_to_summit_disaster_case": { "gain_m": 1011, "hours": 17, "rate_m_per_h": 59, "inputs": "https://en.wikipedia.org/wiki/2008_K2_disaster (03:00 start, summits to 20:00)", "note": "Crowded, rope-delayed. This is the failure-mode rate." },
+      "bottleneck_only": { "gain_m": 100, "hours_range": [1.5, 3], "rate_m_per_h_range": [33, 67], "altitude_band_m": [8200, 8300], "inputs": "https://explorersweb.com/k2-climbers-beyond-the-bottleneck/ ; https://www.countryhighpoints.com/k2/", "note": "The single slowest documented ground on the route in m/h terms — and it is directly under the serac. This is the crux of the risk model." },
+      "descent_rates": {
+        "c4_to_c3": { "loss_m": 300, "hours": 2, "rate_m_per_h": 150, "inputs": "https://www.alanarnette.com/blog/2014/09/04/k2-descending-real-climb/" },
+        "c3_to_c2_black_pyramid": { "loss_m": 600, "hours": 3, "rate_m_per_h": 200, "inputs": "https://www.alanarnette.com/blog/2014/09/04/k2-descending-real-climb/", "note": "Multiple rappels with anchor changes; 200 m/h is the rappelling rate, not walking." },
+        "houses_chimney": { "loss_m": 30, "hours": 2, "rate_m_per_h": 15, "inputs": "https://www.alanarnette.com/2014/07/19/k2-housess-chimney-camp-2/", "note": "Includes queueing/anchor transitions on a single-line rappel. The chimney is a throughput bottleneck for a whole team on descent." }
+      },
+      "summary_bands_derived": {
+        "5000_6000m": "~115 m/h",
+        "6000_6700m": "~70-140 m/h (technical rock, wide variance)",
+        "6700_7300m_black_pyramid": "~68 m/h commercial, ~133 m/h elite",
+        "7300_7600m": "~75 m/h (weakly constrained)",
+        "7600_8611m": "~60-112 m/h, with ~78 m/h as the typical on-oxygen figure",
+        "8200_8300m_bottleneck": "~33-67 m/h",
+        "caveat": "These are trip-averages including short rests and queueing. No peer-reviewed study of vertical rates by altitude on K2 was found; a search for such literature returned nothing usable."
+      }
+    },
+    "load_weights_kg": {
+      "climber_pack_weight": { "value": null, "note": "NO sourced figure found for what a K2 climber or HAP carries between camps. Searches for high-altitude porter load weights on K2 returned nothing citable. UNKNOWN — do not guess." },
+      "trekking_porter_load": { "value": 25, "source": "https://adventurepakistan.com/k2-climbing-expedition-in-pakistan-everything-you-need-to-know/", "note": "Baltoro trekking porter, BC approach only, not above BC." },
+      "client_duffel_limit": { "value": 20, "source": "https://www.adventurealternative.com/pakistan/concordia-k2-base-camp-trek/" },
+      "known_component_weights": {
+        "oxygen_bottle_poisk_full_kg": { "range": [2.7, 3.5], "source": "https://en.wikipedia.org/wiki/Bottled_oxygen_(climbing) ; https://www.alanarnette.com/2013/08/19/oxygen-on-everest-reviewing-the-options/" },
+        "oxygen_bottle_summit_4l_300bar_full_kg": { "value": 3.89, "source": "https://en.wikipedia.org/wiki/Bottled_oxygen_(climbing)" },
+        "oxygen_regulator_kg": { "value": 0.35, "source": "https://en.wikipedia.org/wiki/Bottled_oxygen_(climbing)" }
+      },
+      "derived_implication": "A summit-day climber carrying 2 bottles + regulator carries ~6-8 kg of oxygen system alone. DERIVED."
+    },
+    "tents": {
+      "camp_by_camp_models": null,
+      "note": "NO source found identifies specific tent models used at each K2 camp, and NO manufacturer publishes a wind rating in km/h for expedition tents (wind ratings are not a standard published spec for the Mountain Hardwear Trango or The North Face VE-25 families). UNKNOWN on both counts. Do not fabricate wind ratings.",
+      "what_is_documented": [
+        { "fact": "Madison Mountaineering: personal 3-person tents at Base Camp per climber; dedicated pre-positioned tents at Camps 1-4, limited to 6-8 tents maximum per camp.", "source": "https://madisonmountaineering.com/expedition/k2/", "sim_relevance": "6-8 tents per camp is a real capacity constraint per operator — camp platform space, not tent strength, is the binding limit on the Abruzzi." },
+        { "fact": "Mountain Professionals: large carpeted, lit, powered personal tents plus a heated carpeted dining dome at Base Camp.", "source": "https://www.mtnprofessionals.com/climbing-expeditions/k2-expedition/" },
+        { "fact": "Camp 2 tent platforms sit on small ledges; C3 platforms are cut into snow and are regularly destroyed or buried by wind and snowfall.", "source": "https://www.summitpost.org/the-abruzzi-spur-south-east-ridge/159540 ; https://explorersweb.com/weather-window-approaches-k2-broad-peak-too-late/ (deep snow above Camp 3)" }
+      ],
+      "storm_survivability_calibration": "The 1986 August storm destroyed/buried tents at Camp IV (~8,000 m) with 160+ km/h winds over four days and five of the seven people there died. That is the empirical upper bound on high-camp tent survivability. Source: https://en.wikipedia.org/wiki/1986_K2_disaster"
+    },
+    "stove_fuel_for_melting_snow": {
+      "best_available_data": {
+        "source": "https://www.acccalgary.ca/2015/04/back-country-stoves-fuel-consumption/",
+        "test_conditions": "Bench tests at -2 C, calm, near sea level; three MSR stove models, burn rates 2.2-2.7 g/min, 1 L boil times 5:30-7:00.",
+        "figures": {
+          "pair_on_snow_ml_per_night": 230,
+          "pair_on_snow_detail": "3 L boiled + 3 L melted total",
+          "increment_ml_per_extra_litre_melted_from_snow": 70,
+          "per_person_per_day_winter_ml": 90,
+          "per_person_per_day_summer_ml": 60,
+          "field_data_pair_per_night_ml": [215, 240],
+          "field_conditions": "-10 to +2 C"
+        },
+        "altitude_caveat": "The article does NOT specify altitude for any test. Explicitly stated."
+      },
+      "altitude_adjusted_value": null,
+      "altitude_note": "NO source found gives fuel consumption for melting snow AT 7,000-8,000 m. This is a genuine gap. Physical reasons consumption is higher up high: lower ambient temperature, colder snow, wind, reduced stove efficiency at low pressure, and the need to melt rather than merely heat. A sea-level-calibrated figure of ~70 ml per litre melted plus ~90-115 ml/person/day is the ONLY citable anchor; treat any altitude multiplier as an assumption, not a fact.",
+      "supporting_qualitative": "A commenter on the same source notes 'the energy requirement to melt the snow is probably the same again, as to boil a pot of water' — i.e. melting roughly doubles fuel per litre versus starting from liquid water.",
+      "cross_check": "https://www.summitpost.org/fuel-consumption-how-much-fuel-to-bring/754460 gives ~0.26 oz (~7.4 g) white gas per person per day at 10,000 ft for 3 meals from LIQUID water, and notes boiling is 7-9% more 'efficient' at 10,000 ft but takes longer because the boiling point is lower. Not directly usable for snow-melt at 8,000 m."
+    },
+    "daily_water_and_calorie_requirements": {
+      "altitude_band": "5,000-8,000 m",
+      "energy_expenditure_kcal_per_day": { "range": [4500, 6000], "source": "Karpecka-Galka E & Fraczek B (2024), 'Nutrition, hydration and supplementation considerations for mountaineers in high-altitude conditions: A narrative review', Frontiers in Sports and Active Living 6:1435494, via https://mtntactical.com/research/research-review-alpine-climbers-at-5000-8000m-require-4500-6000-kcal-day-many-burn-muscle/" },
+      "actual_intake": { "value": null, "detail": "Actual intake 'often falls short due to appetite suppression', producing a persistent energy deficit. No sourced number for actual intake at 7,000-8,000 m." },
+      "fluid_requirement_l_per_day": { "range": [4, 5], "reason": "Increased loss from hyperventilation and dry air", "source": "same review, via https://mtntactical.com/research/research-review-alpine-climbers-at-5000-8000m-require-4500-6000-kcal-day-many-burn-muscle/" },
+      "protein_requirement_g_per_kg_per_day": { "min": 1.4, "source": "same review" },
+      "body_composition_effect": "Up to 60% of altitude weight loss comes from LEAN body mass, not fat.",
+      "sim_implication_derived": "DERIVED: at 4-5 L/day/person of water needing to be melted from snow at high camps, and ~70 ml fuel per litre melted (sea-level bench figure), a climber needs ~280-350 ml of fuel per day for hydration alone before any altitude penalty. Both inputs are sourced; the product is derived.",
+      "caveat": "The 4,500-6,000 kcal/day and 4-5 L/day figures are for the 5,000-8,000 m band generally, from a narrative review, not measured on K2 summit day. The single most relevant primary study candidate (Westerterp et al., 'Energy expenditure and requirement while climbing above 6,000 m') was found only as a ResearchGate listing and could not be read; its figures are NOT recorded here rather than being paraphrased second-hand."
+    },
+    "other_sim_relevant": {
+      "oxygen_duration_formula": "duration_hours = gas_litres / (60 * flow_lpm) — validated against two independent published figures (see section 6).",
+      "camp_capacity": "6-8 tents maximum per camp per operator on the Abruzzi (Madison Mountaineering). https://madisonmountaineering.com/expedition/k2/",
+      "crowding_at_the_crux": "20-30 climbers from separate expeditions on a single fixed line through a 100 m couloir under a serac (1 Aug 2008). https://www.nationalgeographic.com/adventure/article/is-k2-the-new-everest",
+      "throughput_bottlenecks_ranked": [
+        "The Bottleneck + Traverse (100 m + 100 m, single line, 33-67 m/h, serac overhead)",
+        "House's Chimney (24-30 m, single line, ~15 m/h effective on descent)",
+        "The Black Pyramid rappels on descent (600 m, multiple anchor transitions)"
+      ],
+      "temperature": { "value": null, "note": "No sourced temperature profile for the Abruzzi by altitude was found. The only figure is a qualitative 'potentially -40 F/C' in winter (https://www.alanarnette.com/blog/2018/01/31/winter-climbs-k2-everest-and-wind/) and 'temperature of 3 degrees' at Base Camp at 08:30 in a summer 2024 dispatch (https://explorersweb.com/weather-window-approaches-k2-broad-peak-too-late/). Insufficient for a lapse-rate model. UNKNOWN." }
+    }
+  },
+
+  "known_gaps_unknowns": [
+    "Current geometry of the hanging serac above the Bottleneck post-2008 — no authoritative description found.",
+    "Numeric wind no-go threshold at 8,000 m used by guides — no source publishes one; Arnette explicitly says it is situational.",
+    "Sleeping oxygen flow rate specific to K2 — no citable number.",
+    "Quantified cause-of-death breakdown for K2 (counts per cause) — no source provides it.",
+    "All-time count of no-oxygen K2 ascents — 8000ers.com public tables are stale to 2009 and gated.",
+    "Authoritative cumulative summit/death registry — the Himalayan Database is Nepal-only, so K2 has no equivalent; sources disagree (92 vs 96 deaths).",
+    "Load weights carried by climbers and HAPs between K2 camps — nothing citable.",
+    "Specific tent models per camp and any tent wind rating in km/h — not published by anyone.",
+    "Stove fuel consumption for melting snow AT 7,000-8,000 m — only sea-level bench data exists.",
+    "Cornice locations and dimensions on the Shoulder/summit ridge — referenced qualitatively only.",
+    "Crevasse field dimensions on the Godwin-Austen approach — no data.",
+    "Number of porters required for a typical K2 expedition Baltoro carry — no data.",
+    "Temperature-vs-altitude profile on the Abruzzi — insufficient data for a lapse rate.",
+    "Time to climb House's Chimney with modern fixed rope/ladder in place — only 'multiple hours' and the 1938 unprotected 2.5 h figure."
+  ],
+
+  "source_errors_flagged": [
+    { "source": "https://www.alanarnette.com/2014/07/19/k2-housess-chimney-camp-2/", "error": "Credits House's Chimney to 'Bob House in 1939'. It was Bill House, 14 July 1938.", "correct_source": "https://en.wikipedia.org/wiki/1938_American_Karakoram_expedition_to_K2" },
+    { "source": "https://www.summitpost.org/the-abruzzi-spur-south-east-ridge/159540", "error": "'House Chimney: a 50-meter wide crack'. The chimney is 24-30 m TALL and shoulder-width. Discard.", "correct_source": "https://en.wikipedia.org/wiki/1938_American_Karakoram_expedition_to_K2" },
+    { "source": "https://madisonmountaineering.com/expedition/k2/", "error": "Lists Base Camp at 18,650 ft and Advanced Base Camp at 17,400 ft — ABC below BC. Labels appear swapped. Do not use their BC altitude.", "correct_source": "cross-check against https://sevensummittreks.com/page/mt-k2-expedition-8611m.html (5,150 m) and https://www.mtnprofessionals.com/climbing-expeditions/k2-expedition/ (5,100 m)" },
+    { "source": "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/", "error": "C3-C4 leg written as '1320m/400m' — a units typo; 1,320 ft = 402 m, so 400 m is the intended value.", "correct_source": "internal arithmetic" },
+    { "source": "https://en.wikipedia.org/wiki/1986_K2_disaster (as summarised)", "error": "Lists Wanda Rutkiewicz among June 1986 K2 deaths. She summited K2 in 1986 and died on Kangchenjunga in 1992. Discard that row.", "correct_source": "general record" },
+    { "source": "https://www.mtnprofessionals.com/climbing-expeditions/k2-expedition/", "error": "Claims 'high flow rate' oxygen 'from Camp Two onward' (6,700 m), which is far lower than every other documented K2 practice (C3-C4). Likely means bottles are staged from C2. Treat with scepticism.", "correct_source": "https://www.furtenbachadventures.com/en/trips/k2/ (O2 from Camp 4 at the latest)" }
+  ]
+}

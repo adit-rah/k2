@@ -1,0 +1,995 @@
+{
+  "meta": {
+    "title": "K2 (8611 m) June-August weather model — sourced meteorological research",
+    "compiled": "2026-07-29",
+    "scope": "Facts only. Every numeric claim carries a source URL. Values are labelled observed | reanalysis | derived | operator_anecdote | null. Unknown values are null with a note. Nothing is invented; where a number could not be sourced it is explicitly null.",
+    "units": "Altitude m ASL. Temperature °C. Wind m/s primary, km/h and mph recorded where the source used them (1 m/s = 3.6 km/h = 2.237 mph). Pressure hPa. Precipitation mm water equivalent. Snow depth cm.",
+    "k2_coordinates": "35°52'57\"N 76°30'48\"E, 8611 m",
+    "k2_coordinates_source": "https://en.wikipedia.org/wiki/K2",
+    "latitude_significance_note": "K2 at 35.9°N sits 8° north of Everest (27°59'N). This is the single most important fact in the whole model: it places K2 in the gap between the Subtropical Jet (20-35°N) and the Polar Front Jet (40-70°N), and it puts K2 on the arid, westerly-dominated side of the monsoon boundary rather than inside the monsoon core.",
+
+    "value_labels": {
+      "observed": "measured by an instrument at or near the stated altitude",
+      "reanalysis": "ERA5 / ERA-Interim gridded model output, not a direct measurement",
+      "derived": "computed here from a sourced anchor plus a sourced lapse rate; arithmetic shown",
+      "operator_anecdote": "first-hand climber/expedition report, no instrument",
+      "null": "could not be sourced"
+    },
+
+    "source_quality_tiers": {
+      "tier_1_peer_reviewed_instrumented": [
+        "https://www.mdpi.com/1660-4601/18/6/3040 (Szymczak et al. 2021, IJERPH 18(6):3040 — ERA5 1979-2019 summit climatology for K2 and Everest)",
+        "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.696335/full (Szymczak et al. 2021, Front Physiol 12:696335 — ERA5 conditions on 213 actual successful K2 ascent days)",
+        "https://journals.ametsoc.org/view/journals/bams/101/11/bamsD190198.xml (Matthews et al. 2020, BAMS 101(11) — Everest AWS network incl. Balcony 8430 m and South Col 7945 m; gust factor; ERA-Interim vs observed bias)",
+        "https://link.springer.com/article/10.1186/2046-7648-1-2 (Moore & Semple 2012, Extreme Physiol Med 1:2 — South Col 7986 m AWS, monthly and diurnal cycles)",
+        "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.765631/full (Szymczak/Frontiers 2021 — heat balance, measured solar irradiance to 7945 m)",
+        "https://doi.org/10.3390/w8050186 (Dahri-type altitudinal precipitation study, MDPI Water 8(5):186 — Karakoram seasonal lapse rates and altitudinal precipitation profile)",
+        "https://lib.icimod.org/records/jrdqk-s0f52 (Mihalcea et al., Ann Glaciol — Baltoro Glacier AWS at Urdukas 4022 m and K2 Base Camp 5033 m; measured local lapse rate)",
+        "https://wcd.copernicus.org/articles/6/43/2025/ (Hunt et al. 2025, Weather Clim Dynam 6:43 — western disturbance review: frequency, lifetime, propagation speed)",
+        "https://link.springer.com/chapter/10.1007/978-3-319-09300-0_7 (Climatic Characterization of Baltoro Glacier and Northern Pakistan from In-situ Stations — 16 stations; lapse-rate and precipitation-gradient statements only, numbers paywalled)",
+        "https://rmets.onlinelibrary.wiley.com/doi/abs/10.1002/wea.4094 (Matthews et al. 2022, Weather 77 — Weather on K2 during historic first winter ascent; full text paywalled, abstract via Loughborough repository)"
+      ],
+      "tier_2_professional_forecaster": [
+        "https://explorersweb.com/understanding-summer-weather-in-the-karakorum/ (Michael Fagin / Geoff Linsley, professional mountain forecasters — the single best source on Karakoram summer window mechanics and the 1986-2016 no-summit statistic)",
+        "https://www.mountain-forecast.com/peaks/K2 (altitude-resolved 6-level, 6-day forecast product for K2)",
+        "https://meteoexploration.com/en/forecasts/K2/?si=English (point forecast for K2 at 8611 m)",
+        "https://mountainmeteorology.org/articles/wind-speed-elevation-relationship/ (ridge/valley wind amplification, gap winds)"
+      ],
+      "tier_3_specialist_journalism_and_first_hand": [
+        "https://www.alanarnette.com/ (season-by-season K2 coverage with dated forecast and summit detail; operational wind thresholds)",
+        "https://explorersweb.com/ (K2 season coverage; storm and rockfall reports)",
+        "https://www.countryhighpoints.com/k2/ (Eric Gilbertson first-hand 2022 K2 account with dated weather, snowfall and rockfall observations)",
+        "https://publications.americanalpineclub.org/articles/12198700100/The-August-Catastrophe-on-K2 (AAJ 1987 primary account of the 1986 August storm)",
+        "https://www.nationalgeographic.com/adventure/article/k2-avalanche-no-summits (2016 Camp 3 avalanche, snow accumulation, trigger mechanism)"
+      ],
+      "tier_4_encyclopaedic_use_with_care": [
+        "https://en.wikipedia.org/wiki/K2",
+        "https://en.wikipedia.org/wiki/1986_K2_disaster",
+        "https://en.wikipedia.org/wiki/1995_K2_disaster",
+        "https://en.wikipedia.org/wiki/2008_K2_disaster",
+        "https://en.wikipedia.org/wiki/2021_K2_disaster",
+        "https://grokipedia.com/page/Bottleneck_(K2)",
+        "https://grokipedia.com/page/1986_K2_disaster"
+      ],
+      "tier_5_aggregator_unverified": [
+        "https://broadpeakadventures.com/k2-summits-and-deaths/ (year-by-year summit and death counts; internally plausible, not independently verified)"
+      ]
+    },
+
+    "established_baseline_given_in_brief": {
+      "note": "Independently re-verified against the primary paper during this research. All figures confirmed verbatim.",
+      "source": "https://www.mdpi.com/1660-4601/18/6/3040",
+      "july_summit_8611m": { "bp_hpa": "347 ± 1", "t_c": "-21 ± 1", "wind_ms": "15 ± 3", "wct_c": "-37 ± 2", "fft_min": "11 ± 2" },
+      "midwinter_summit_8611m": { "bp_hpa": "326 ± 2", "t_c": "-45 ± 1", "wind_ms": "27 ± 4", "wct_c": "-76 ± 2", "fft_min": "1" },
+      "additional_from_same_paper": {
+        "perceived_altitude_july_m": "8640 ± 20",
+        "perceived_altitude_midwinter_m": "9095 ± 48",
+        "vo2max_july_ml_kg_min": "17.8 ± 0.1",
+        "vo2max_midwinter_ml_kg_min": "15.3 ± 0.3",
+        "climb_speed_july_m_per_h": "223 ± 2",
+        "climb_speed_midwinter_m_per_h": "170 ± 6",
+        "seasonal_deltas_k2": "BP falls 21 ± 2 hPa, T falls 25 ± 2 °C, wind rises 12 ± 4 m/s from July to midwinter",
+        "era5_levels_used_hpa": [300, 350, 400],
+        "era5_method": "nonlinear regression fitted to the pressure-height profile for BP; linear interpolation between isobaric levels for temperature and wind components",
+        "era5_resolution_deg": 0.25,
+        "era5_period": "1979-2019"
+      },
+      "critical_companion_dataset": {
+        "what": "ERA5 conditions on the days of 213 actual successful non-winter K2 ascents without supplemental oxygen",
+        "bp_hpa": "349 ± 2",
+        "t_c": "-19 ± 3",
+        "wind_ms": "12 ± 5",
+        "lowest_bp_recorded_on_a_successful_k2_ascent_hpa": 336,
+        "lowest_t_recorded_on_a_k2_winter_ascent_c": -40,
+        "source": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.696335/full",
+        "model_relevance": "This is the CONDITIONAL distribution given a summit occurred, versus the July climatological mean of 15 ± 3 m/s. Climbers self-select the calmer, warmer, higher-pressure tail: 12 ± 5 m/s vs 15 ± 3 m/s, -19 ± 3 vs -21 ± 1 °C, 349 ± 2 vs 347 ± 1 hPa. A weather generator should reproduce the climatological distribution and let the agent's own go/no-go rule reproduce the conditional one. Note the ascent-day standard deviation for wind (± 5) is LARGER than the climatological one (± 3) because the ascent sample spans multiple months and years while the July climatology is a monthly mean of means."
+      }
+    }
+  },
+
+  "1_temperature_vs_altitude": {
+
+    "1a_lapse_rate_definitions": {
+      "free_air_lapse_rate": {
+        "definition": "Rate of temperature decrease with height in the free atmosphere away from any surface, measured by radiosonde or taken from reanalysis pressure levels.",
+        "karakoram_summer_value_c_per_1000m": 6.5,
+        "karakoram_seasonal_values_c_per_1000m": { "spring_MAM": 5.3, "summer_JJA": 6.5, "autumn_SON": 5.8, "winter_DJF": 5.3, "annual": 5.8 },
+        "label": "observed/reanalysis (published)",
+        "source": "https://doi.org/10.3390/w8050186",
+        "note": "Summer is the STEEPEST season in the Karakoram (6.5 °C/km) — the opposite of the Nepal Himalaya where the monsoon makes lapse rates shallower. Everest AWS data show lapse rates 'shifted to shallower values during the monsoon' from ~1 July (https://journals.ametsoc.org/view/journals/bams/101/11/bamsD190198.xml). The Karakoram, being outside the monsoon core, keeps a near-dry-adiabatic-to-moderate summer lapse rate. This distinction matters: do NOT use Everest-monsoon lapse rates for K2 in July."
+      },
+      "surface_lapse_rate": {
+        "definition": "Rate of temperature decrease with height measured between weather stations sitting on the ground/glacier surface. Contaminated by surface energy balance: debris heating, glacier cold-air pooling, katabatic drainage, aspect and shading.",
+        "baltoro_measured_value_c_per_1000m": 7.5,
+        "baltoro_measured_value_as_published": "0.0075 °C m-1",
+        "stations": [
+          { "name": "Urdukas", "altitude_m": 4022 },
+          { "name": "K2 Base Camp", "altitude_m": 5033 }
+        ],
+        "label": "observed",
+        "source": "https://lib.icimod.org/records/jrdqk-s0f52",
+        "note": "This is a MEASURED Karakoram summer surface lapse rate between two AWS on the Baltoro Glacier, one of which is at K2 Base Camp. It is steeper (7.5) than the free-air value (6.5) because both stations sit on a debris-covered ablation surface that heats strongly in sun, and the lower station heats more."
+      },
+      "moist_adiabatic_reference": {
+        "statement": "A study of 16 in-situ stations in high northern Pakistan concludes 'the temperature lapse rate is consistent with the moist adiabatic lapse rate of the atmosphere'.",
+        "source": "https://link.springer.com/chapter/10.1007/978-3-319-09300-0_7",
+        "numeric_value": null,
+        "note": "The chapter's actual numbers are paywalled. The moist adiabatic lapse rate at Karakoram summer temperatures and pressures is roughly 5-6.5 °C/km, consistent with the 6.5 value above."
+      },
+      "WHICH_APPLIES_TO_A_CLIMBER_ON_A_RIDGE": {
+        "answer": "The FREE-AIR lapse rate (6.5 °C/km in Karakoram summer) is the correct one for a climber on the Abruzzi Spur above roughly Camp 1.",
+        "reasoning_with_sources": [
+          "A narrow rock/snow ridge or spur has almost no boundary layer of its own: the air a climber breathes on the Abruzzi is essentially free-atmosphere air advected past the ridge, which is exactly why reanalysis pressure-level interpolation is the accepted method for summit conditions (https://www.mdpi.com/1660-4601/18/6/3040).",
+          "The steeper 7.5 °C/km surface value was measured between two stations on a DEBRIS-COVERED GLACIER SURFACE (https://lib.icimod.org/records/jrdqk-s0f52) — a strongly heated horizontal surface, physically unlike a ridge.",
+          "Surface lapse rates on glaciers are additionally distorted by katabatic drainage and cold-air pooling, which affect Base Camp and the Godwin-Austen/Baltoro glacier floor but not an exposed spur."
+        ],
+        "practical_rule": "Use 6.5 °C/km free-air for the ridge/spur from ~5600 m to the summit. Use the steeper 7.5 °C/km surface gradient, plus a warm daytime bias and a cold nocturnal pooling bias, for the glacier floor at and below Base Camp (5150 m and the Baltoro/Godwin-Austen approach)."
+      }
+    },
+
+    "1b_july_mean_temperature_by_altitude": {
+      "method": "Anchored on the ERA5 July summit mean of -21 ± 1 °C at 8611 m (https://www.mdpi.com/1660-4601/18/6/3040) and extrapolated DOWNWARD using the published Karakoram summer free-air lapse rate of 6.5 °C/km (https://doi.org/10.3390/w8050186). Arithmetic: T(z) = -21 + 6.5 * (8.611 - z_km).",
+      "independent_validation": {
+        "test": "Does the extrapolation match measured Base Camp temperature?",
+        "extrapolated_at_4970m_c": 2.7,
+        "arithmetic": "-21 + 6.5 * (8.611 - 4.970) = -21 + 23.67 = +2.67 °C",
+        "observed_at_4970m": "K2 Base Camp AWS (4970 m, SHARE project, installed July 2014) first readings fluctuated between -1 °C and +6.9 °C, i.e. a daily mean of roughly +3 °C",
+        "observed_source": "https://www.fao.org/mountain-partnership/news/newsroom/news-detail/Monitoring-K2-climate-data-in-real-time-/en",
+        "second_observed_check": "Broad Peak Base Camp region at 5000 m, late July: mean daily maximum ~+8 °C, mean daily minimum ~-1.5 °C, i.e. mean ~+3.3 °C",
+        "second_observed_source": "https://explorersweb.com/understanding-summer-weather-in-the-karakorum/",
+        "implied_bulk_lapse_rate_c_per_1000m": 6.6,
+        "implied_bulk_arithmetic": "(+3.1 - (-21)) / (8.611 - 4.970) = 24.1 / 3.641 = 6.62 °C/km",
+        "verdict": "The published 6.5 °C/km summer free-air lapse rate reproduces the two independent Base Camp observations to within 0.4 °C. The profile below is therefore internally consistent and defensible, but the intermediate altitudes are DERIVED, not observed."
+      },
+      "profile": [
+        { "altitude_m": 5150, "camp": "Base Camp", "july_mean_t_c": 1.5, "label": "derived", "arithmetic": "-21 + 6.5*3.461 = +1.50", "cross_check": "Consistent with AWS at 4970 m (mean ~+3 °C) and Broad Peak BC 5000 m (mean ~+3.3 °C), both slightly lower and warmer.", "sources": ["https://www.mdpi.com/1660-4601/18/6/3040", "https://doi.org/10.3390/w8050186", "https://www.fao.org/mountain-partnership/news/newsroom/news-detail/Monitoring-K2-climate-data-in-real-time-/en"] },
+        { "altitude_m": 6100, "camp": "Camp 1 (approx)", "july_mean_t_c": -4.7, "label": "derived", "arithmetic": "-21 + 6.5*2.511 = -4.68", "sources": ["https://www.mdpi.com/1660-4601/18/6/3040", "https://doi.org/10.3390/w8050186"] },
+        { "altitude_m": 6700, "camp": "Camp 2 (approx)", "july_mean_t_c": -8.6, "label": "derived", "arithmetic": "-21 + 6.5*1.911 = -8.58", "sources": ["https://www.mdpi.com/1660-4601/18/6/3040", "https://doi.org/10.3390/w8050186"] },
+        { "altitude_m": 7350, "camp": "Camp 3 (approx)", "july_mean_t_c": -12.8, "label": "derived", "arithmetic": "-21 + 6.5*1.261 = -12.80", "sources": ["https://www.mdpi.com/1660-4601/18/6/3040", "https://doi.org/10.3390/w8050186"] },
+        { "altitude_m": 7950, "camp": "Camp 4 / the Shoulder (approx)", "july_mean_t_c": -16.7, "label": "derived", "arithmetic": "-21 + 6.5*0.661 = -16.70", "nearest_real_observation": "Everest South Col AWS at 7945-7986 m recorded a July median temperature of -12.6 °C, but that is inside the monsoon and is a snow-terrace site; the Everest May median at the same station was -20.0 °C.", "nearest_real_observation_source": "https://link.springer.com/article/10.1186/2046-7648-1-2", "sources": ["https://www.mdpi.com/1660-4601/18/6/3040", "https://doi.org/10.3390/w8050186"] },
+        { "altitude_m": 8300, "camp": "Bottleneck / Traverse", "july_mean_t_c": -19.0, "label": "derived", "arithmetic": "-21 + 6.5*0.311 = -18.98", "sources": ["https://www.mdpi.com/1660-4601/18/6/3040", "https://doi.org/10.3390/w8050186"] },
+        { "altitude_m": 8611, "camp": "Summit", "july_mean_t_c": -21.0, "label": "reanalysis (observed anchor)", "uncertainty_c": 1, "sources": ["https://www.mdpi.com/1660-4601/18/6/3040"] }
+      ],
+      "sensitivity": {
+        "note": "If the steeper measured Baltoro SURFACE lapse rate of 7.5 °C/km were used instead of 6.5, the derived Base Camp July mean rises from +1.5 °C to +5.0 °C. That is the size of the free-air-vs-surface ambiguity at Base Camp. It shrinks to zero at the summit anchor. Prefer 6.5 above Camp 1 and treat 6.5-7.5 as the uncertainty band below it.",
+        "sources": ["https://lib.icimod.org/records/jrdqk-s0f52", "https://doi.org/10.3390/w8050186"]
+      },
+      "freezing_level": {
+        "derived_mean_0c_level_july_m": 5380,
+        "derived_arithmetic": "8611 - (21 / 6.5) * 1000 = 8611 - 3231 = 5380 m",
+        "forecast_daytime_freezing_level_late_july_m": "5650 - 6000",
+        "forecast_label": "operational forecast snapshot, late July",
+        "forecast_source": "https://www.mountain-forecast.com/peaks/K2/forecasts/5000",
+        "consistency_note": "A mean 0 °C level of ~5380 m and a daytime maximum freezing level of 5650-6000 m are mutually consistent given the ~9-10 °C diurnal range at that altitude.",
+        "MODEL_CRITICAL_CONSEQUENCE": "K2 Base Camp at 5150 m lies BELOW the July freezing level for much of the day. Precipitation at Base Camp in late July can fall as RAIN, not snow, and the glacier surface actively melts. Forecast snapshot showed 0.1-0.6 mm/day of RAIN at 5000 m with daily max +5 to +6 °C and daily min +3 to +5 °C. In 2025 a monsoon incursion brought 'heavy snowfall ... and rain below 6,000m'.",
+        "consequence_sources": ["https://www.mountain-forecast.com/peaks/K2/forecasts/5000", "https://explorersweb.com/late-season-k2-summits-a-history-of-great-climbs-and-tragedies/"]
+      }
+    },
+
+    "1c_diurnal_range": {
+      "base_camp_5000_5150m": {
+        "mean_daily_max_c": 8,
+        "mean_daily_min_c": -1.5,
+        "diurnal_range_c": 9.5,
+        "period": "late July",
+        "site": "Broad Peak Base Camp, 5000 m (same Baltoro/Godwin-Austen glacier system as K2 BC, ~10 km away)",
+        "label": "observed/forecaster climatology",
+        "source": "https://explorersweb.com/understanding-summer-weather-in-the-karakorum/"
+      },
+      "base_camp_aws_4970m": {
+        "observed_range_c": "-1 to +6.9",
+        "implied_diurnal_range_c": 7.9,
+        "caveat": "This is the range across the station's FIRST reported readings (July 2014), not a climatological mean diurnal range. Treat as a single-episode observation.",
+        "source": "https://www.fao.org/mountain-partnership/news/newsroom/news-detail/Monitoring-K2-climate-data-in-real-time-/en"
+      },
+      "base_camp_forecast_snapshot_5000m": {
+        "daily_max_c": "5 to 6",
+        "daily_min_c": "3 to 5",
+        "implied_diurnal_range_c": "1 to 3",
+        "caveat": "Model-gridded 5000 m level in a cloudy/wet late-July pattern; grid-cell smoothing plus cloud cover both suppress diurnal range. Real clear-sky glacier-surface diurnal range at BC is much larger than this.",
+        "source": "https://www.mountain-forecast.com/peaks/K2/forecasts/5000"
+      },
+      "at_altitude_7900_8600m": {
+        "summit_8612m_forecast_snapshot_diurnal_range_c": "1 to 2",
+        "summit_snapshot_detail": "Six consecutive forecast days showed daily high/low pairs of -20/-22, -18/-20, -17/-18, -20/-21, -18/-19, -19/-20 °C.",
+        "summit_snapshot_source": "https://www.mountain-forecast.com/peaks/K2/forecasts/8612",
+        "8000m_forecast_snapshot": "Morning -16 °C, afternoon -16 °C — no measurable diurnal change.",
+        "8000m_source": "https://www.mountain-forecast.com/peaks/K2/forecasts/8000",
+        "instrumented_evidence_from_everest_analogue": {
+          "statement": "The South Col AWS (7986 m) showed a 'pronounced diurnal cycle' in temperature in May and July, but essentially none in October. The July temperature peak occurred EARLIER in the day than the May peak. Wind speed showed a diurnal cycle in May (peak near 12:00 local) but NO diurnal cycle in July or October. Wind chill showed only a weak diurnal cycle in all months.",
+          "amplitude_c": null,
+          "amplitude_note": "The paper describes the diurnal cycles qualitatively and in figures; explicit amplitude values in °C and m/s were not stated in the accessible text. This is a genuine gap.",
+          "source": "https://link.springer.com/article/10.1186/2046-7648-1-2"
+        },
+        "MODEL_RULE": "Diurnal air-temperature range collapses with altitude: ~8-10 °C at Base Camp (glacier surface, strong daytime radiative heating), only 1-2 °C at 8000 m and above (free-atmosphere air, thin absorbing layer, little surface to heat). Do NOT scale the Base Camp diurnal range up the mountain. Above ~7500 m, model temperature as essentially flat over the day and let SOLAR RADIATION, not air temperature, carry the diurnal signal — see 1d.",
+        "MODEL_RULE_sources": ["https://link.springer.com/article/10.1186/2046-7648-1-2", "https://www.mountain-forecast.com/peaks/K2/forecasts/8612", "https://explorersweb.com/understanding-summer-weather-in-the-karakorum/"]
+      }
+    },
+
+    "1d_solar_radiation_and_perceived_temperature_above_7000m": {
+      "measured_peak_global_solar_radiation": [
+        { "site": "Phortse, Nepal", "altitude_m": 3810, "peak_w_m2": 1306, "label": "observed" },
+        { "site": "Everest Camp 2", "altitude_m": 6464, "peak_w_m2": 1527, "label": "observed" },
+        { "site": "Everest South Col", "altitude_m": 7945, "peak_w_m2": 1692, "label": "observed" }
+      ],
+      "source": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.765631/full",
+      "key_facts": [
+        {
+          "fact": "Peak global solar radiation at 7945 m reaches 1692 W/m2 — well above the solar constant at the top of the atmosphere (~1361 W/m2).",
+          "explanation": "This is physically possible because 'global' radiation at a snow site includes the direct beam plus diffuse plus multiple reflection off surrounding snow and ice. The Everest AWS paper independently confirms that daily maximum insolation 'approached, and occasionally exceeded, the top-of-atmosphere incident flux' at Phortse, Camp II and South Col.",
+          "sources": ["https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.765631/full", "https://journals.ametsoc.org/view/journals/bams/101/11/bamsD190198.xml"]
+        },
+        {
+          "fact": "'In summer two to three times more solar radiation can be absorbed at the summit of the mountain than at the foot.' Absorbed solar radiation at South Col was ~1.7x that at Phortse.",
+          "source": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.765631/full"
+        },
+        {
+          "fact": "Convective (wind-driven) heat loss at extreme altitude is reduced 'by up to half' compared with a low-altitude site at the same wind speed and air temperature, because low air density reduces the heat-carrying capacity of the air.",
+          "source": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.765631/full",
+          "model_relevance": "This is the physical reason a still, sunny day at 7000-8000 m can feel warm despite an air temperature of -15 °C: huge radiative gain, and halved convective loss. It is also the reason wind is disproportionately lethal once it starts — the radiative gain is removed by cloud and the (already halved) convective loss scales with wind speed."
+        },
+        {
+          "fact": "Metabolic heat production while climbing: 190 W/m2 (3 METs) at or below 5315 m, rising to 290 W/m2 (5 METs) above 6464 m.",
+          "source": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.765631/full"
+        }
+      ],
+      "absorbed_solar_component_in_heat_balance": {
+        "phortse_3810m_w_m2": "2.8 to 5",
+        "south_col_7945m_w_m2": "6 to 11.1",
+        "caveat": "These are the paper's ABSORBED-by-the-clothed-body values in its heat-balance model, and the paper explicitly notes their contribution to net heat gain is 'little' compared with convective and evaporative losses. Do not confuse them with the 1692 W/m2 incident flux.",
+        "source": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.765631/full"
+      },
+      "documented_tent_or_black_bulb_temperature_above_7000m": null,
+      "tent_black_bulb_note": "NOT SOURCED. Despite targeted searching I found no published measurement of tent-interior air temperature, black-bulb temperature, or globe temperature at or above 7000 m on K2 or any 8000 m peak. The Everest AWS network measured global solar radiation but not black-bulb or in-tent temperature (https://journals.ametsoc.org/view/journals/bams/101/11/bamsD190198.xml). Two independent quantities are therefore genuinely unavailable: (a) the in-tent temperature rise on a sunny still morning at 7000 m+, and (b) a mean radiant temperature or black-globe value at those altitudes. Any in-tent warming figure used in the simulation must be flagged as an assumption, not a source.",
+      "qualitative_first_hand_evidence_of_radiative_warmth": [
+        {
+          "observation": "Base Camp reported 'hot and sunny' during the same period that 6700-7300 m sat under a precipitating cloud layer (2022 season, first-hand).",
+          "source": "https://www.countryhighpoints.com/k2/"
+        },
+        {
+          "observation": "Serge Hardy, on the Shoulder/summit push, contrasted the two aspects directly: 'On the Chinese side, a strong wind is blowing. On the Pakistani side, it's like St. Tropez; we could put on a T-shirt, take a little nap, read a book…' and reported 'a blue sky and no wind' on his summit day.",
+          "altitude_context": "upper mountain, ~7900-8611 m",
+          "label": "operator_anecdote",
+          "source": "https://explorersweb.com/k2-surprise-summit-on-august-12/",
+          "model_relevance": "The single best first-hand datum on sun-plus-shelter at 8000 m on K2: T-shirt-tolerable in sun on the lee (Pakistani/SE) aspect while the windward (Chinese/N) aspect was being scoured. Perceived temperature at 8000 m is dominated by the sun/shade and wind/lee state, not by the ambient air temperature."
+        },
+        {
+          "observation": "2022 summit-day forecast temperature was 'around -10F/-2f' (about -23 to -19 °C), described by the climber as warmer than typical; Camp 3 overnight was around 0 °F (-18 °C).",
+          "label": "operator_anecdote",
+          "source": "https://www.countryhighpoints.com/k2/"
+        }
+      ]
+    }
+  },
+
+  "2_wind_vs_altitude": {
+
+    "2a_the_vertical_profile": {
+      "documented_anchors": [
+        { "altitude_m": 4970, "value_ms": 3.6, "value_as_published": "13 km/h", "label": "observed", "caveat": "single first-reported AWS reading, July 2014, not a climatological mean", "source": "https://www.fao.org/mountain-partnership/news/newsroom/news-detail/Monitoring-K2-climate-data-in-real-time-/en" },
+        { "altitude_m": 8611, "value_ms": "15 ± 3", "value_as_published": "15 ± 3 m/s = 55 km/h", "label": "reanalysis", "period": "July climatology, ERA5 1979-2019", "sources": ["https://www.mdpi.com/1660-4601/18/6/3040", "https://explorersweb.com/climbing-everest-k2-winter/"] },
+        { "altitude_m": 8611, "value_ms": "12 ± 5", "label": "reanalysis, conditional on a successful ascent", "period": "213 non-winter no-oxygen K2 ascents", "source": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.696335/full" },
+        { "altitude_m": 8611, "value_ms": "27 ± 4", "value_as_published": "27 ± 4 m/s = 100 km/h", "label": "reanalysis", "period": "midwinter climatology", "source": "https://www.mdpi.com/1660-4601/18/6/3040" }
+      ],
+      "july_climatological_means_at_5000_6000_7000_8000m": {
+        "value": null,
+        "note": "NOT SOURCED as a published climatology. No paper, dataset page or forecaster article located gives ERA5/ERA-Interim July mean wind speed over K2 at 5000, 6000, 7000 and 8000 m as separate published numbers. Szymczak et al. worked from the 300/350/400 hPa levels (approximately 9160, 8120 and 7180 m) but reported only the interpolated 8611 m summit values. This is the single largest genuine gap in the wind part of the model.",
+        "what_can_be_stated": "The DIRECTION and MONOTONICITY of the profile are well established (see 2a_qualitative_structure). Only the magnitudes at intermediate levels are unpublished."
+      },
+      "2a_qualitative_structure": {
+        "statement": "Within the 5000-8611 m band over K2 the mean wind increases monotonically with height, because the whole band lies BELOW the jet core.",
+        "evidence": [
+          { "fact": "Jet-stream winds 'start around the 400 mb (about 7187 m) atmospheric layer and increase until around 150-200 mb' (~11,787 m).", "source": "https://everestweather.com/mt-everest-weather/jet-stream/" },
+          { "fact": "Ridgetop wind gauges in the Rockies 'routinely record speeds that are three times the valley values during synoptic events with strong perpendicular flow'.", "source": "https://mountainmeteorology.org/articles/wind-speed-elevation-relationship/" }
+        ],
+        "important_exception": "The increase is NOT monotonic at any individual SITE, because local terrain sheltering dominates. On Everest the Balcony AWS at 8430 m recorded LIGHTER winds than the South Col AWS at 7945 m despite being 485 m higher (initial readings: Balcony 1.7 m/s gusting 5.5 m/s; South Col 8.5 m/s gusting 15 m/s), and the BAMS paper notes the Balcony had 'generally lower winds despite greater elevation'. Terrain exposure beats altitude at site scale.",
+        "important_exception_source": "https://journals.ametsoc.org/view/journals/bams/101/11/bamsD190198.xml"
+      },
+      "reanalysis_versus_observation_bias": {
+        "finding": "ERA-Interim underestimates high-altitude wind extremes. The 2019 Everest AWS measurements 'exceeded the all-time maximum wind speed [in 40 years of ERA-Interim] by a factor of 1.12 for October', with a similar exceedance in June, 'suggesting reanalysis data represents lower-bound wind estimates'.",
+        "source": "https://journals.ametsoc.org/view/journals/bams/101/11/bamsD190198.xml",
+        "counter_finding": "In the opposite direction, ERA5's grid-cell mean for the K2 summit in July (15 ± 3 m/s) is far higher than what point observations and point forecasts show in calm spells — a mountain-forecast snapshot gave 15 km/h (4.2 m/s) at 8000 m and 10-30 km/h (2.8-8.3 m/s) at 8612 m, and the Everest South Col AWS July median was only 3.5 m/s.",
+        "counter_sources": ["https://www.mountain-forecast.com/peaks/K2/forecasts/8000", "https://www.mountain-forecast.com/peaks/K2/forecasts/8612", "https://link.springer.com/article/10.1186/2046-7648-1-2"],
+        "MODEL_RULE": "The 15 ± 3 m/s figure is a MONTHLY MEAN of a distribution with a long right tail, not a typical value. The distribution is strongly bimodal in practice: calm windows of 3-8 m/s alternating with jet-influenced spells of 25-45 m/s. Reproduce the bimodality; a Gaussian around 15 m/s would be wrong in both tails and would never produce a climbable window OR a 1986-class storm."
+      }
+    },
+
+    "2b_subtropical_jet_stream": {
+      "the_two_jet_structure": {
+        "statement": "The Northern Hemisphere jet flow splits over the Atlantic into the Subtropical Jet (STJ) flowing between 20°N and 35°N and the Polar Front Jet (PFJ) between 40°N and 70°N. Everest (27°59'N) lies directly beneath the STJ. K2 (35°52'N) occupies the GAP between 35°N and 40°N.",
+        "label": "peer-reviewed",
+        "sources": ["https://www.mdpi.com/1660-4601/18/6/3040", "https://explorersweb.com/climbing-everest-k2-winter/"],
+        "MODEL_CONSEQUENCE": "This inter-jet position is why K2's WINTER winds (27 ± 4 m/s) are far lower than Everest's (41 ± 6 m/s) even though K2's winter temperature (-45 °C) is far colder than Everest's (-36 °C). It is also why K2 winter climbing is possible at all. In summer, the same geometry means K2 is not shielded by an STJ that has migrated far north — it is in the light-wind seam between two jets.",
+        "MODEL_CONSEQUENCE_source": "https://www.mdpi.com/1660-4601/18/6/3040"
+      },
+      "jet_altitude": {
+        "wind_increase_begins_hpa": 400,
+        "wind_increase_begins_m": 7187,
+        "core_pressure_hpa": "150 - 200",
+        "core_altitude_m": "11787 (at 150 hPa), i.e. roughly 11.8 - 13.7 km",
+        "core_speed": "occasionally 'well exceed 200 mph' (>89 m/s) at the core",
+        "label": "forecaster/technical",
+        "source": "https://everestweather.com/mt-everest-weather/jet-stream/",
+        "note": "The K2 summit at 8611 m sits ~3 km BELOW the jet core but well inside the layer where jet shear is already active (above 400 hPa / 7187 m). This means the whole route above Camp 2 is in the jet's lower shear zone."
+      },
+      "july_vs_winter_position": {
+        "winter": {
+          "stj_latitude": "20°N - 35°N over the Himalaya",
+          "pfj_latitude": "40°N - 70°N",
+          "stj_strength": "In winter the STJ 'occurs between 20-50 degrees latitude' and 'blows significantly stronger than summer'; strongest winds are from west to northwest when the PFJ combines with the STJ.",
+          "sources": ["https://www.mdpi.com/1660-4601/18/6/3040", "https://everestweather.com/mt-everest-weather/jet-stream/"]
+        },
+        "july_late": {
+          "statement": "Near late July the polar jet stream migrates NORTHWARD with the monsoon toward Tibet, while the subtropical jet shifts SOUTH of the Karakorum. Between these two systems, 'summer winds are generally lighter'.",
+          "label": "professional forecaster",
+          "source": "https://explorersweb.com/understanding-summer-weather-in-the-karakorum/",
+          "consistency_check": "This is exactly consistent with Szymczak's 35°N-40°N inter-jet gap description: the STJ's northern edge stays at/below ~35°N while the PFJ's southern edge is at/above ~40°N, leaving K2 at 35.88°N in the seam. Two independent sources, one peer-reviewed and one professional-forecaster, agree.",
+          "numeric_latitudes_for_july": null,
+          "numeric_latitudes_note": "NOT SOURCED as explicit July latitudes with a degree value for the Karakoram longitude band. The 20-35°N / 40-70°N figures are given as general seasonal bands, not July-specific ones. A quantitative July jet-axis latitude at 76°E could not be obtained (paywalled/403 on the primary jet-position literature, e.g. https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2018GL077734)."
+        }
+      },
+      "HOW_FAR_MUST_THE_JET_MOVE_FOR_A_WINDOW": {
+        "answer_in_degrees_of_latitude": null,
+        "answer_note": "NOT SOURCED as a latitude displacement. No source expresses the K2 summit-window condition as 'the jet must be N degrees north/south of 35.9°N'. Do not invent one.",
+        "what_IS_sourced": {
+          "mechanism": "The window is not created by the jet moving north past K2. It is created by BOTH jets moving APART, so that the 35-40°N seam widens over the Karakoram: the PFJ retreats north toward Tibet with the monsoon while the STJ sits south of the Karakoram. K2 then sits in a light-wind inter-jet corridor.",
+          "mechanism_source": "https://explorersweb.com/understanding-summer-weather-in-the-karakorum/",
+          "calendar_equivalent": "The seam is widest, and the winds/temperature/precipitation all lowest, in 'the last two weeks of July', sometimes starting mid-July and extending into early August.",
+          "calendar_equivalent_source": "https://explorersweb.com/understanding-summer-weather-in-the-karakorum/",
+          "operational_equivalent_thresholds": [
+            { "threshold": "winds under 30 mph (13.4 m/s / 48 km/h) for the summit push and descent to at least Camp 2", "season": "summer 2021", "source": "https://www.alanarnette.com/blog/2021/07/21/k2-2021-summer-coverage-k2-summit-begins-soon/" },
+            { "threshold": "winds over 20 mph (8.9 m/s / 32 km/h) unfavourable, under 20 mph favourable", "season": "winter 2021", "source": "https://www.alanarnette.com/blog/2021/02/01/winter-k2-update-threading-the-needle/" },
+            { "threshold": "50+ mph (22 m/s) at summit altitude is a turnaround signal regardless of visibility (general mountain travel, not K2-specific)", "source": "https://mountainmeteorology.org/articles/wind-speed-elevation-relationship/" }
+          ],
+          "MODEL_RULE": "Parameterise the window by SUMMIT WIND SPEED, not by jet latitude. A summer window opens when forecast summit wind falls below roughly 13 m/s (30 mph) for long enough to cover the round trip from Camp 4; a winter window requires below roughly 9 m/s (20 mph). Both thresholds are directly sourced from the operational record.",
+          "observed_end_of_window_signature": "In 2022 the window closed when 'the jet stream would hit the summit with heavy snow' from 29 July onward.",
+          "observed_end_of_window_source": "https://www.countryhighpoints.com/k2/"
+        }
+      }
+    },
+
+    "2c_gust_factors": {
+      "engineering_design_value": {
+        "gust_factor": 1.4,
+        "context": "Used by Matthews et al. to convert an ERA-Interim maximum MEAN wind of 76 m/s into a 106 m/s design gust standard for the Everest Balcony AWS structure.",
+        "label": "peer-reviewed, engineering design",
+        "source": "https://journals.ametsoc.org/view/journals/bams/101/11/bamsD190198.xml"
+      },
+      "observed_gust_to_mean_ratios": [
+        { "site": "Everest South Col", "altitude_m": 7945, "mean_ms": 8.5, "gust_ms": 15.0, "ratio": 1.76, "label": "observed", "date": "22 May 2019 (initial reading)", "source": "https://journals.ametsoc.org/view/journals/bams/101/11/bamsD190198.xml" },
+        { "site": "Everest Balcony", "altitude_m": 8430, "mean_ms": 1.7, "gust_ms": 5.5, "ratio": 3.24, "label": "observed", "date": "23 May 2019 (initial reading)", "note": "Very high ratio, characteristic of a light-wind regime where gust/mean ratios blow up. Do not use this ratio at high mean wind speeds.", "source": "https://journals.ametsoc.org/view/journals/bams/101/11/bamsD190198.xml" }
+      ],
+      "observed_extreme_gusts_at_8000m_class_altitude": [
+        { "site": "Everest South Col", "altitude_m": 7945, "peak_gust_ms": 50.8, "month": "October 2019", "source": "https://journals.ametsoc.org/view/journals/bams/101/11/bamsD190198.xml" },
+        { "site": "Everest South Col", "altitude_m": 7945, "june_maximum_ms": 39.8, "note": "June is the closest calendar analogue to the K2 season at a similar altitude, and it still produced a 39.8 m/s maximum.", "source": "https://journals.ametsoc.org/view/journals/bams/101/11/bamsD190198.xml" }
+      ],
+      "MODEL_RULE": "Use a gust factor of 1.4 for design/extreme purposes and 1.7-1.8 for typical moderate-wind conditions at 8000 m. In near-calm conditions gust/mean ratios above 3 are observed, so a light-wind window is still gusty in relative terms. K2-specific measured gust factors: NOT SOURCED (no AWS has ever been operated above K2 Base Camp)."
+    },
+
+    "2d_orographic_acceleration_shoulder_vs_bottleneck": {
+      "general_physics_sourced": [
+        { "fact": "Ridgetop wind gauges in the Rockies routinely record THREE TIMES the valley values during synoptic events with strong perpendicular flow (illustrative example: 15 mph at a trailhead, 45+ mph at a summit 3500 ft higher).", "speed_up_factor": 3, "source": "https://mountainmeteorology.org/articles/wind-speed-elevation-relationship/" },
+        { "fact": "Gap/saddle winds: 'When air accelerates through a low point in a ridge rather than over the ridge itself, speeds at the saddle can exceed speeds at the higher summits on either side.'", "speed_up_factor": "not quantified", "source": "https://mountainmeteorology.org/articles/wind-speed-elevation-relationship/" }
+      ],
+      "IS_THE_SHOULDER_OR_THE_BOTTLENECK_WINDIER": {
+        "answer": "The Shoulder, by a large margin.",
+        "confidence": "High on direction, LOW on magnitude — there has never been an instrument on either feature.",
+        "reasoning_with_sources": [
+          {
+            "reason": "Geometry. The Shoulder is a broad, near-horizontal snow terrace at roughly 7800-8200 m that is open to the free atmosphere on both the Pakistani (SE) and Chinese (N/NE) sides. The Bottleneck is a couloir at ~8200 m, 50-60° steep, ~100 m of traverse, tucked directly beneath a ~90 m hanging serac.",
+            "sources": ["https://grokipedia.com/page/Bottleneck_(K2)"]
+          },
+          {
+            "reason": "A couloir incised into the face and overhung by a 90 m ice cliff is in the lee/cavity of that cliff for the prevailing westerly-southwesterly flow, whereas an exposed terrace at the ridge crest is exactly the geometry that produces the 3x ridgetop amplification documented above.",
+            "sources": ["https://mountainmeteorology.org/articles/wind-speed-elevation-relationship/", "https://grokipedia.com/page/Bottleneck_(K2)"]
+          },
+          {
+            "reason": "Direct first-hand observation of extreme cross-ridge wind contrast on the upper mountain: 'On the Chinese side, a strong wind is blowing. On the Pakistani side, it's like St. Tropez.' This demonstrates that at Shoulder/summit-ridge altitude the wind field is governed by which side of the crest you are on, i.e. by aspect and shelter, not by altitude.",
+            "sources": ["https://explorersweb.com/k2-surprise-summit-on-august-12/"]
+          },
+          {
+            "reason": "Historical consistency: the 1986 storm trapped and killed climbers at Camp IV ON THE SHOULDER at ~8000 m with winds over 160 km/h and zero visibility — the Shoulder is where wind kills on K2.",
+            "sources": ["https://en.wikipedia.org/wiki/1986_K2_disaster"]
+          }
+        ],
+        "counter_hazard_note": "The Bottleneck being LESS windy is not the same as being safer. Its hazard is the overhead serac and the fact that it is the route's only bottleneck for traffic. The 2008 disaster happened there on a day of NO WIND. Wind risk and objective risk are anti-correlated between these two features, which is a genuinely important asymmetry for a simulation.",
+        "counter_hazard_sources": ["https://abcnews.com/Nightline/k2-deadliest-day/story?id=11358828", "https://en.wikipedia.org/wiki/2008_K2_disaster"],
+        "quantified_speed_up_factor_for_the_shoulder": null,
+        "quantified_note": "NOT SOURCED. No measurement or model study of the wind field over the Shoulder or the Bottleneck exists. If the simulation needs a multiplier, the defensible construction is: Shoulder = free-air wind x (1.0 to 1.5) on the crest, Bottleneck = free-air wind x (0.4 to 0.7) in the serac's lee — but BOTH multipliers are assumptions extrapolated from generic ridge/lee physics, not sourced values for K2."
+      }
+    }
+  },
+
+  "3_summit_windows": {
+
+    "3a_how_many_windows_per_season": {
+      "headline_statistic": {
+        "statement": "Over 1986-2016 (31 seasons), 12 years — 39% — featured NO SUMMITS AT ALL because of poor weather in the last half of July.",
+        "label": "professional forecaster analysis",
+        "source": "https://explorersweb.com/understanding-summer-weather-in-the-karakorum/",
+        "MODEL_RULE": "The probability that a K2 season yields zero usable summit windows is approximately 0.39. This is the most important single number for window statistics."
+      },
+      "confirming_zero_summit_years": {
+        "years_with_no_recorded_summits_since_1980": [1980, 1984, 1987, 1998, 1999, 2002, 2009, 2010, 2013, 2015, 2016, 2020],
+        "caveat": "2020 was zero because of COVID-19 travel restrictions, not weather. The others are attributed to conditions.",
+        "label": "aggregator, tier 5 — plausible but not independently verified",
+        "source": "https://broadpeakadventures.com/k2-summits-and-deaths/",
+        "corroboration": "2015 and 2016 are independently confirmed as consecutive no-summit years: 'no climbers reached the K2 summit for the second consecutive year'.",
+        "corroboration_source": "https://www.nationalgeographic.com/adventure/article/k2-avalanche-no-summits"
+      },
+      "windows_when_a_season_does_deliver": [
+        { "season": 2022, "n_windows": 2, "windows": ["22 July", "26-28 July"], "plus": "a further ascent on 30 July", "label": "first-hand, on-mountain", "sources": ["https://www.countryhighpoints.com/k2/", "https://www.alanarnette.com/blog/2022/07/30/k2-summer-2022-a-summer-of-summits/"] },
+        { "season": 2023, "n_windows": 1, "windows": ["27 July"], "quote": "'the only viable weather window of July 27'", "sources": ["https://en.wikipedia.org/wiki/K2", "https://www.alanarnette.com/blog/2023/07/27/k2-2023-coverage-1-death-many-turned-back-many-summited/"] },
+        { "season": 2024, "n_windows": "1 main + 1 late", "windows": ["28 July", "an August window described as 'the first August summits since 2012'"], "sources": ["https://www.alanarnette.com/2024/07/28/k2-2024-coverage-summits/", "https://explorersweb.com/k2-summited/"] },
+        { "season": 2025, "n_windows": "at least 1, very late", "windows": ["11-12 August"], "note": "The July windows repeatedly failed to materialise; teams sat at Base Camp through storms and a monsoon incursion, and a late-season push on 11 August produced roughly 25 summits.", "sources": ["https://explorersweb.com/k2-summits-names-and-details/", "https://explorersweb.com/k2-surprise-summit-on-august-12/", "https://explorersweb.com/major-storms-hit-the-karakoram-upending-climbing-trekking/"] },
+        { "season": "winter 2021", "n_windows": "2 (16 January summit window; 4-5 February window)", "duration_days": "the February window was approximately 4 days, centred on 4-5 February, with winds below 20 mph from 3 February late afternoon through 6 February late afternoon", "sources": ["https://www.alanarnette.com/blog/2021/02/01/winter-k2-update-threading-the-needle/", "https://rmets.onlinelibrary.wiley.com/doi/abs/10.1002/wea.4094"] }
+      ],
+      "MODEL_SUMMARY": "In a season that produces summits at all, the modal outcome is ONE usable window; two is common in a good year (2022); occasionally the only window is in August (2024, 2025). Zero-window seasons occur ~39% of the time."
+    },
+
+    "3b_window_duration": {
+      "documented_durations": [
+        { "season": 2022, "window": "26-28 July", "duration_days": 3, "source": "https://www.countryhighpoints.com/k2/" },
+        { "season": 2023, "window": "27 July", "duration_days": "1 (single viable day)", "source": "https://en.wikipedia.org/wiki/K2" },
+        { "season": "winter 2021", "window": "3-6 February", "duration_days": 4, "source": "https://www.alanarnette.com/blog/2021/02/01/winter-k2-update-threading-the-needle/" },
+        { "season": "climatological best period", "window": "last two weeks of July, sometimes from mid-July into early August", "duration_days": "14-21 (the favourable PERIOD, within which the usable windows sit)", "source": "https://explorersweb.com/understanding-summer-weather-in-the-karakorum/" }
+      ],
+      "required_duration": {
+        "statement": "A window must cover the summit push AND the descent to at least Camp 2 — the 2021 operational criterion was winds under 30 mph for that whole span. Departing Base Camp on 25 July projected a 30 July summit, with the strongest climbers 1-2 days earlier (~28 July), i.e. a 3-5 day commitment from BC.",
+        "sources": ["https://www.alanarnette.com/blog/2021/07/21/k2-2021-summer-coverage-k2-summit-begins-soon/"]
+      },
+      "MODEL_RULE": "Usable window length is 1-4 days, modally 2-3. The commitment horizon from Base Camp is 3-5 days, which is LONGER than the reliable forecast horizon (see 3d). This mismatch is the structural source of K2's risk and should be an explicit mechanic."
+    },
+
+    "3c_calendar_distribution_of_actual_summit_dates": {
+      "headline_statistics": [
+        { "statement": "'Well over 90% of the K2 summits occur in July. Still, some seep into mid-August.'", "source": "https://www.alanarnette.com/blog/2022/07/30/k2-summer-2022-a-summer-of-summits/" },
+        { "statement": "'Most K2 summits occur at the end of July.'", "source": "https://www.alanarnette.com/2026/07/09/k2-2026-coverage-begins-first-summits/" },
+        { "statement": "'Most ascents are made during July and August, typically the warmest times of the year.'", "source": "https://en.wikipedia.org/wiki/K2" },
+        { "statement": "After July, 'increasing temperatures result in unstable slopes, harder progress, open crevasses, and slushy, slippery snow on the glaciers'; monsoon rains typically arrive in August; expeditions therefore target June-July windows.", "source": "https://explorersweb.com/late-season-k2-summits-a-history-of-great-climbs-and-tragedies/" }
+      ],
+      "sourced_summit_dates_by_year": [
+        { "year": 1954, "dates": ["31 July"], "note": "First ascent (Italian).", "source": "https://en.wikipedia.org/wiki/K2" },
+        { "year": 1977, "dates": ["8-9 August"], "note": "Japanese team, including the first Pakistani summiter Ashraf Aman.", "source": "https://explorersweb.com/late-season-k2-summits-a-history-of-great-climbs-and-tragedies/" },
+        { "year": 1978, "dates": ["6-7 September"], "note": "Whittaker's American team — extreme late-season outlier.", "source": "https://explorersweb.com/late-season-k2-summits-a-history-of-great-climbs-and-tragedies/" },
+        { "year": 1982, "dates": ["14 August"], "source": "https://explorersweb.com/late-season-k2-summits-a-history-of-great-climbs-and-tragedies/" },
+        { "year": 1986, "dates": ["3 August", "4 August"], "note": "Korean summit 3 Aug; multiple expeditions summited 4 Aug immediately before the storm. An earlier Austrian attempt turned back at 8400 m on 2 August.", "sources": ["https://publications.americanalpineclub.org/articles/12198700100/The-August-Catastrophe-on-K2", "https://grokipedia.com/page/1986_K2_disaster"] },
+        { "year": 1993, "dates": ["2 September"], "source": "https://explorersweb.com/late-season-k2-summits-a-history-of-great-climbs-and-tragedies/" },
+        { "year": 1995, "dates": ["13 August"], "note": "Summit reached 18:45 in fine conditions; all six who summited died on the descent.", "source": "https://en.wikipedia.org/wiki/1995_K2_disaster" },
+        { "year": 2004, "dates": ["18 August"], "note": "Corominas solo, Magic Line.", "source": "https://explorersweb.com/late-season-k2-summits-a-history-of-great-climbs-and-tragedies/" },
+        { "year": 2007, "dates": ["21-22 August", "2 October"], "note": "Russian West Face team in August; Urubko & Samoilov on 2 October — the latest K2 summit ever recorded.", "source": "https://explorersweb.com/late-season-k2-summits-a-history-of-great-climbs-and-tragedies/" },
+        { "year": 2008, "dates": ["1 August"], "note": "Summit reached from 15:00 (Zerain, alone) through as late as 20:00; 11 died. Adverse weather had prevented ALL summits during June and July that season.", "sources": ["https://en.wikipedia.org/wiki/2008_K2_disaster"] },
+        { "year": 2011, "dates": ["23 August"], "note": "Kaltenbrunner et al., North Ridge.", "source": "https://explorersweb.com/late-season-k2-summits-a-history-of-great-climbs-and-tragedies/" },
+        { "year": 2021, "dates": ["16 January"], "note": "First winter ascent, 10 climbers, summit temperature -40 °C.", "sources": ["https://en.wikipedia.org/wiki/K2", "https://rmets.onlinelibrary.wiley.com/doi/abs/10.1002/wea.4094"] },
+        { "year": 2021, "dates": ["~28-30 July (projected window)"], "confidence": "LOW — this is the FORECAST/planned window reported on 21 July 2021, not a confirmed summit date. The 2021 summer summit date could not be confirmed from a source I could reach.", "source": "https://www.alanarnette.com/blog/2021/07/21/k2-2021-summer-coverage-k2-summit-begins-soon/" },
+        { "year": 2022, "dates": ["21 July", "22 July", "26-28 July", "30 July"], "detail": "22 July 2022 set the single-day record with 145 summits; the season total was 200. Pasdawa Sherpa summited 21 July. Second window 26-28 July. Denis Urubko summited 30 July (his 49th birthday). From 29 July 'the jet stream would hit the summit with heavy snow'.", "sources": ["https://en.wikipedia.org/wiki/K2", "https://www.countryhighpoints.com/k2/", "https://www.alanarnette.com/blog/2022/07/30/k2-summer-2022-a-summer-of-summits/"] },
+        { "year": 2023, "dates": ["27 July"], "detail": "The season's only viable window. Wikipedia records 112 summits for the year; Alan Arnette reported ~70 summiting on 27 July itself. Muhammad Hassan died near the Bottleneck the same day.", "sources": ["https://en.wikipedia.org/wiki/K2", "https://www.alanarnette.com/blog/2023/07/27/k2-2023-coverage-1-death-many-turned-back-many-summited/"] },
+        { "year": 2024, "dates": ["28 July", "August (date not stated)"], "detail": "28 July: roughly 50+ summits, about 28% of ~175 permit holders, in 'low winds but deep snow'. The season is described as 'Karakorum's most variable weather season, with mostly high winds delaying or stopping many summit efforts'. A late August window produced 'the first August summits since 2012'.", "sources": ["https://www.alanarnette.com/2024/07/28/k2-2024-coverage-summits/", "https://explorersweb.com/k2-summited/"] },
+        { "year": 2025, "dates": ["11 August", "12 August"], "detail": "~25 summits on 11 August led by Mingma G, first climbers topping out ~15:30 after a 20-hour push; Serge Hardy solo on 12 August in 'blue sky and no wind'. Season total 41 as of 15 August. A 29 July window had been hoped for but the season was dominated by storms and a monsoon incursion.", "sources": ["https://explorersweb.com/k2-summits-names-and-details/", "https://explorersweb.com/k2-surprise-summit-on-august-12/", "https://broadpeakadventures.com/k2-summits-and-deaths/", "https://www.alanarnette.com/blog/2025/07/20/k2-2025-coverage-death-summits-and-progress/"] },
+        { "year": 2026, "dates": [], "detail": "As of 9 July 2026 no summits; teams still trekking to BC. On 7 July 'strong winds and fresh snowfall' postponed attempts. Only 31 mountaineering permits issued, versus 555 total applications in 2025.", "source": "https://www.alanarnette.com/2026/07/09/k2-2026-coverage-begins-first-summits/" }
+      ],
+      "DISCREPANCIES_WITH_THE_BRIEF": {
+        "note": "The task brief offered '22 July 2024' and '26-27 July 2025' as example summit dates. Neither could be confirmed and both appear to be incorrect.",
+        "2024": "Every source I reached gives 28 July 2024 as the main 2024 summit day (~50+ summits), not 22 July. 22 July is the 2022 record day (145 summits). https://www.alanarnette.com/2024/07/28/k2-2024-coverage-summits/",
+        "2025": "Sources I reached give 11-12 August 2025 as the productive 2025 summit days (~25 summits on 11 August; season total 41). A 26-27 July 2025 summit day is not corroborated; on 20-25 July 2025 Alan Arnette was still discussing a possible 29 July window and Explorersweb reported major storms shutting the range down. https://explorersweb.com/k2-summits-names-and-details/ , https://explorersweb.com/major-storms-hit-the-karakoram-upending-climbing-trekking/",
+        "2023_count": "Wikipedia gives 112 summits for the 2023 season while Alan Arnette reported ~70 on 27 July. Both can be true if the 112 is the annual total across the season. Recorded as a range."
+      },
+      "season_summit_and_death_counts": {
+        "label": "aggregator, tier 5 — use with caution",
+        "source": "https://broadpeakadventures.com/k2-summits-and-deaths/",
+        "table": [
+          { "year": 2018, "summits": 62, "deaths": 2 },
+          { "year": 2019, "summits": 29, "deaths": 0 },
+          { "year": 2020, "summits": 0, "deaths": 0, "note": "COVID-19, not weather" },
+          { "year": 2021, "summits": 70, "deaths": 6 },
+          { "year": 2022, "summits": 200, "deaths": 3 },
+          { "year": 2023, "summits": 112, "deaths": 1 },
+          { "year": 2024, "summits": 50, "deaths": 3 },
+          { "year": 2025, "summits": 41, "deaths": 2, "note": "as of 15 August" }
+        ],
+        "cumulative": "Approximately 800 summits and 96 deaths as of August 2023 (https://en.wikipedia.org/wiki/K2). Prior to 2021, 'approximately one person had died on the mountain for every four who reached the summit' (https://en.wikipedia.org/wiki/K2). One aggregator gives ~964 summits and 92 deaths 1938-2025 (https://grokipedia.com/page/K2) — the counts disagree and should not be treated as precise."
+      }
+    },
+
+    "3d_forecast_lead_time_and_accuracy": {
+      "products_actually_used_on_k2": [
+        { "product": "mountain-forecast.com K2", "levels_m": [8612, 8000, 7000, 6000, 5000, 4000], "variables": "wind speed km/h and direction, temperature °C, wind chill °C, freezing level m, snow cm / rain mm", "lead_time_days": 6, "structure": "presented as 'Days 1-3' and 'Days 4-6'", "source": "https://www.mountain-forecast.com/peaks/K2/forecasts/8000" },
+        { "product": "meteoexploration.com point forecast for K2", "levels_m": [8611], "source": "https://meteoexploration.com/en/forecasts/K2/?si=English" },
+        { "product": "windy.com 10-day wind forecast", "lead_time_days": 10, "context": "Referenced operationally by Alan Arnette during the winter 2021 season for wind timing.", "source": "https://www.alanarnette.com/blog/2021/02/01/winter-k2-update-threading-the-needle/" },
+        { "product": "Dedicated human mountain forecasters", "names": ["Michael Fagin", "Geoff Linsley", "Chris Tomer"], "sources": ["https://explorersweb.com/understanding-summer-weather-in-the-karakorum/", "https://christomer.com/services/"] }
+      ],
+      "quantified_forecast_skill_scores_for_k2": null,
+      "quantified_note": "NOT SOURCED. No verification study, RMSE, Brier score or skill score for K2 forecasts at any lead time was found. There is no published forecast-verification literature for K2 specifically.",
+      "documented_forecast_FAILURES_which_bound_accuracy": [
+        { "season": 2022, "date": "25 July", "failure": "1 inch of snow forecast; approximately 8 inches (20 cm) fell.", "error_factor": 8, "label": "first-hand", "source": "https://www.countryhighpoints.com/k2/" },
+        { "season": 2025, "date": "mid-July", "failure": "'Forecast predicted good conditions but proved inaccurate.'", "source": "https://www.alanarnette.com/blog/2025/07/14/k2-2025-coverage-climbing-in-peril/" },
+        { "season": 2024, "failure": "'unstable weather that seems to change with every new forecast'", "source": "https://explorersweb.com/k2-summited/" },
+        { "season": 1995, "date": "13 August", "failure": "Weather 'had been fine for the previous four days' and was 'stable' when climbers began the final push. Peter Hillary read 'strange clouds' and turned back; the six who continued summited in 'fine conditions' at 18:45 and all died in a violent storm on the descent the same night. A synoptic-scale storm arrived inside a single summit day.", "sources": ["https://en.wikipedia.org/wiki/1995_K2_disaster", "https://explorersweb.com/the-1995-k2-disaster-part-2/"] }
+      ],
+      "MODEL_RULE": "Give the player a 6-day forecast at 6 altitude levels (matching the real product), degrade its skill sharply beyond ~72 hours, and make snowfall-amount forecasts substantially less reliable than wind forecasts — the sourced failures are dominated by underforecast snow and by storms arriving inside the summit day, not by wind-speed errors. Because the BC-to-summit-and-back commitment is 3-5 days (3b) and skill collapses at 3+ days, a correctly parameterised model will make some committed pushes catch storms no matter how well the player forecasts. That is historically accurate."
+    }
+  },
+
+  "4_precipitation_and_snowfall": {
+
+    "4a_july_totals_at_and_near_base_camp": {
+      "direct_measurement_at_k2_base_camp": {
+        "value_mm": null,
+        "note": "NOT SOURCED. A SHARE-project AWS was installed at 4970 m near K2 Base Camp in July 2014 measuring 'temperature, relative humidity, atmospheric pressure, wind direction, wind speed and global solar radiation' plus snow level — note that PRECIPITATION AMOUNT is not in that variable list, only snow level. No published July precipitation total for K2 Base Camp was found.",
+        "aws_source": "https://www.fao.org/mountain-partnership/news/newsroom/news-detail/Monitoring-K2-climate-data-in-real-time-/en"
+      },
+      "regional_altitudinal_precipitation_profile": {
+        "gradient_shape": "Precipitation increases with elevation up to about 3000 m, then DECREASES above it (16 in-situ stations, northern Pakistan) — but this reflects the valley-station network, and glaciological studies show a second, much larger high-elevation maximum that valley gauges cannot see.",
+        "gradient_source": "https://link.springer.com/chapter/10.1007/978-3-319-09300-0_7",
+        "high_elevation_estimates": [
+          { "region": "Yarkant basin, northern Karakoram", "peak_annual_mm": "800-1000", "at_altitude_m": 5300, "note": "'roughly five times higher than gridded dataset estimates for the same elevation'", "source": "https://doi.org/10.3390/w8050186" },
+          { "region": "K2 glacier specifically", "statement": "'annual precipitation increases significantly between 4600 and 5150 m a.s.l.'", "quantity_mm": null, "source": "https://doi.org/10.3390/w8050186" },
+          { "region": "Batura glacier", "annual_mm_below_3000m": 100, "annual_mm_above_5000m": "1300-1500", "source": "https://doi.org/10.3390/w8050186" },
+          { "region": "Western Karakoram", "conservative_estimate_annual_mm_at_5000m": "1500-1800", "source": "https://doi.org/10.3390/w8050186" }
+        ],
+        "MODEL_NOTE": "The K2 Base Camp altitude (5150 m) sits right at the top of a documented steep precipitation increase specific to the K2 glacier. Base Camp is much wetter than the arid valley stations (Skardu/Askole) would suggest. Total annual precipitation at BC altitude is plausibly of order 1000-1800 mm w.e., i.e. a genuinely snowy site."
+      },
+      "seasonality_DISAGREEMENT": {
+        "note": "Sources genuinely disagree on whether Karakoram high-elevation precipitation peaks in winter or summer. This is a real geographical split, not an error, and the model must pick the correct sub-region for K2.",
+        "winter_dominated_evidence": [
+          { "site": "Shimshal, Karakoram", "statement": "71% of annual snowfall falls December-May; 92% of annual precipitation falls as snow; 80% of total snow falls above 5000 m.", "source": "https://www.frontiersin.org/articles/10.3389/feart.2019.00107/full" },
+          { "site": "Broad Peak / K2 Base Camp region", "statement": "'July and August are identified as the driest months.'", "source": "https://explorersweb.com/understanding-summer-weather-in-the-karakorum/" }
+        ],
+        "summer_dominated_evidence": [
+          { "site": "Yarkant basin (NORTH side of the Karakoram divide, China)", "statement": "June-September delivers ~60% of annual precipitation; December-February only ~10%.", "source": "https://doi.org/10.3390/w8050186" }
+        ],
+        "resolution_for_K2": "K2's Base Camp and the Abruzzi Spur are on the SOUTH/Pakistani side of the divide, in the Baltoro system, adjacent to Shimshal-type westerly-dominated climate — and the professional forecaster covering exactly this area states July-August are the driest months. Use WINTER-DOMINATED accumulation with July as a relatively dry month for the K2 model. The Yarkant summer-dominated regime applies to the Chinese north side and should not be used.",
+        "MODEL_CONSEQUENCE": "July is climatologically the DRIEST part of the year at K2 — which is precisely why it is the climbing season. Storms in July are therefore departures from the seasonal norm, not the norm."
+      },
+      "operational_precipitation_snapshot": {
+        "site": "K2 5000 m level, late July, forecast",
+        "daily_precipitation_mm": "0.1 to 0.6, as RAIN",
+        "freezing_level_m": "5650-6000",
+        "source": "https://www.mountain-forecast.com/peaks/K2/forecasts/5000",
+        "summit_level_snapshot": "At 8612 m, a six-day forecast run showed four dry days then 2-3 cm of snow per period on two consecutive days.",
+        "summit_source": "https://www.mountain-forecast.com/peaks/K2/forecasts/8612"
+      }
+    },
+
+    "4b_snowfall_rates_during_storms": {
+      "documented_events": [
+        { "date": "25 July 2022", "depth_cm": 20, "as_published": "'approximately 8 inches'", "duration": "single day during acclimatisation", "forecast_was": "1 inch", "label": "first-hand", "source": "https://www.countryhighpoints.com/k2/" },
+        { "date": "26-27 July 2022", "detail": "Additional snow showers at mid-elevations while Base Camp remained 'hot and sunny'; a snow squall at 23:00 on 27 July.", "label": "first-hand", "source": "https://www.countryhighpoints.com/k2/" },
+        { "date": "mid-to-late July 2016", "depth_m": 2, "as_published": "'there were probably a couple of meters of snow accumulation around Camps 3 and 4'", "period": "accumulated between mid-July and the late-July summit attempts", "label": "expedition report", "source": "https://www.nationalgeographic.com/adventure/article/k2-avalanche-no-summits" },
+        { "date": "July 2021", "depth": "'well over a foot of fresh snow'", "depth_cm_approx": ">30", "location": "high camps, especially C3 and C4", "consequence": "heightened avalanche risk near Camp 3", "source": "https://www.alanarnette.com/blog/2021/07/21/k2-2021-summer-coverage-k2-summit-begins-soon/" },
+        { "date": "July 2023", "detail": "Heavy precipitation on the upper mountain immediately preceding the 27 July summit push left 'deep, unconsolidated snow around the Bottleneck' that 'had not fully consolidated'.", "source": "https://www.alanarnette.com/blog/2023/07/27/k2-2023-coverage-1-death-many-turned-back-many-summited/" },
+        { "date": "July 2024", "detail": "Summit day (28 July) had 'low winds but deep snow'.", "source": "https://www.alanarnette.com/2024/07/28/k2-2024-coverage-summits/" }
+      ],
+      "instantaneous_snowfall_rate_cm_per_hour": null,
+      "rate_note": "NOT SOURCED. No source gives a snowfall RATE in cm/hour for a K2 storm. The best available constraint is 20 cm in one day (2022) and ~200 cm over roughly two weeks including multiple storms (2016), i.e. order 10-30 cm per storm-day."
+    },
+
+    "4c_multi_day_storms_that_trapped_climbers": [
+      {
+        "event": "1986 August storm",
+        "dates": "6-10 August 1986 (5 days)",
+        "as_published": "'It then stormed unmercifully for five days'; Wikipedia gives 6-10 August",
+        "conditions": "Heavy snowfall, winds over 160 km/h (99 mph), sub-zero temperatures, tents buried, zero visibility. Wind continued even after snowfall stopped on 10 August ('gale force' on the 10th).",
+        "who_was_trapped": "7 climbers at Camp IV at ~8000 m on the Shoulder (Diemberger, Tullis, Rouse, Miodowicz-Wolf, Bauer, Wieser, Imitzer). The AAJ primary account lists 9 sheltering there at various points (adding Piasecki and Božik).",
+        "food_fuel_exhausted": "8 August",
+        "deaths": 5,
+        "sources": ["https://en.wikipedia.org/wiki/1986_K2_disaster", "https://publications.americanalpineclub.org/articles/12198700100/The-August-Catastrophe-on-K2", "https://grokipedia.com/page/1986_K2_disaster"]
+      },
+      {
+        "event": "1995 August storm",
+        "dates": "13-15 August 1995",
+        "conditions": "'Hurricane-force winds' that tore apart Camp 4; wind speeds reported as '160-kilometre-per-hour-plus (100 mph)' with 'brutal cold'. Weather had been fine for the previous four days.",
+        "who_was_trapped": "Six summiters caught on the descent; Camp 4 destroyed.",
+        "deaths": "6 on 13-14 August, plus Jeff Lakes on 15 August from exposure after turning back = 7 (8 in the season including Jordi Anglès earlier)",
+        "sources": ["https://en.wikipedia.org/wiki/1995_K2_disaster", "https://explorersweb.com/the-1995-k2-disaster-part-2/"]
+      },
+      {
+        "event": "2016 storm cycle",
+        "dates": "mid-July to 23 July 2016",
+        "conditions": "~2 m accumulation around Camps 3 and 4; a major avalanche on 23 July destroyed gear at Camp 3.",
+        "consequence": "Zero summits in 2016, the second consecutive blank year.",
+        "duration_days": null,
+        "sources": ["https://www.nationalgeographic.com/adventure/article/k2-avalanche-no-summits"]
+      },
+      {
+        "event": "2025 monsoon incursion",
+        "dates": "around 14-24 July 2025 and beyond",
+        "conditions": "'Heavy snow, strong winds, and freezing temperatures' at K2; 'near-constant snowfall' in the Gasherbrums; whiteout on Broad Peak from fresh snow; 'heavy snowfall ... and rain below 6,000m' persisting until climbers left Base Camp. Winds '50+ mph easily' above Camp 3 on 14 July.",
+        "regional_impact": "The monsoon 'slipped into normally dry northern Pakistan' — flooding killed at least 21 people, the Hotu suspension bridge was destroyed ISOLATING K2 BASE CAMP, and the Karakoram Highway was blocked.",
+        "who_was_trapped": "All K2 teams held at Base Camp; all Broad Peak summit attempts abandoned before the col; Gasherbrum II had no summits at all that season.",
+        "duration_days": ">10",
+        "sources": ["https://explorersweb.com/major-storms-hit-the-karakoram-upending-climbing-trekking/", "https://www.alanarnette.com/blog/2025/07/14/k2-2025-coverage-climbing-in-peril/", "https://explorersweb.com/late-season-k2-summits-a-history-of-great-climbs-and-tragedies/"]
+      },
+      {
+        "event": "2008 pre-disaster period",
+        "dates": "June-July 2008",
+        "conditions": "'Adverse weather prevented any groups from summiting during June and July.'",
+        "consequence": "Created the pent-up demand and single-day crowding that produced the 1 August disaster.",
+        "sources": ["https://en.wikipedia.org/wiki/2008_K2_disaster"]
+      }
+    ],
+
+    "4d_monsoon_westerly_interaction_and_the_karakoram_anomaly": {
+      "the_two_moisture_systems": {
+        "indian_summer_monsoon": {
+          "mechanism": "Warm, moist air from the Bay of Bengal moves northward during June-July, driving 'up the rapid incline along the Himalaya, often leading to heavy rain, thunderstorms and snow at higher elevations', then reaches Pakistan LATER in summer.",
+          "source": "https://explorersweb.com/understanding-summer-weather-in-the-karakorum/",
+          "everest_contrast": "'Summer snowfalls on Everest caused by monsoons restrict the climbing season mainly to May.' K2, 8° further north, is at the monsoon's margin rather than inside it — which is why K2's season is July, not May.",
+          "everest_contrast_source": "https://www.mdpi.com/1660-4601/18/6/3040"
+        },
+        "western_disturbances": {
+          "definition": "Extratropical synoptic troughs embedded in the subtropical westerly jet, the dominant precipitation source for the Karakoram.",
+          "winter_frequency": "6-7 per month December-March; tracking studies identify 18-86 per year depending on methodology.",
+          "summer_frequency": "'comparatively rare during the summer months', though they can interact with the monsoon trough. No quantitative summer Karakoram frequency is published.",
+          "lifetime_days": "2 to 12 (modern tracking studies impose a 48 h minimum)",
+          "propagation_speed": "6-12 m/s historically; 280-670 km/day in satellite analysis",
+          "source": "https://wcd.copernicus.org/articles/6/43/2025/"
+        }
+      },
+      "the_karakoram_anomaly": {
+        "definition_and_evidence": "Karakoram glaciers show stable or positive mass balance while central Himalayan glaciers lose mass. Measured example: Shimshal (Karakoram) surface mass balance +0.31 ± 0.06 m w.e./yr over 2011-2013, contrasting sharply with negative balances in the central Himalaya.",
+        "attributed_mechanism": "High WINTER snow accumulation (westerly-fed) plus low summer melt energy availability.",
+        "source": "https://www.frontiersin.org/articles/10.3389/feart.2019.00107/full",
+        "additional_reading_not_fully_retrieved": [
+          { "url": "https://journals.ametsoc.org/view/journals/clim/35/13/JCLI-D-21-0129.1.xml", "title": "Does the Recent Revival of Western Disturbances Govern the Karakoram Anomaly? (J Climate 2022, 35:4383)", "status": "abstract only; full text 403/robots-blocked from this environment" },
+          { "url": "https://nsidc.org/learn/ask-scientist/karakoram-anomaly-it-real", "title": "NSIDC explainer", "status": "not fetched" }
+        ]
+      },
+      "MODEL_SYNTHESIS": "The Karakoram in July sits in a three-way tension: (1) the westerly disturbance track that supplies most of its precipitation has weakened and shifted with the jet, leaving July climatologically dry; (2) the monsoon's northwestern limit oscillates near the Karakoram, so its ADVANCE or RETREAT can flip the region into a wet, cloudy, thunderstormy regime for days at a time — 'weather windows can form either before the monsoon reaches its northern limit in Pakistan, and when it slowly starts to retreat' (https://explorersweb.com/understanding-summer-weather-in-the-karakorum/); (3) a summer monsoon incursion into 'normally dry northern Pakistan' is anomalous but has been catastrophic when it happened (2025). Model the summer state as a two-regime switch — dry westerly/inter-jet regime (climbable) versus monsoon-incursion regime (not climbable, multi-day, brings rain to 6000 m) — with the monsoon regime more likely in August than July."
+    }
+  },
+
+  "5_avalanche_and_serac_mechanics": {
+
+    "5a_snowfall_temperature_and_avalanche_danger_on_the_abruzzi": {
+      "documented_relationship": [
+        {
+          "principle": "New snow depth is the primary loading variable, and the danger persists until it CONSOLIDATES.",
+          "k2_evidence_2023": "Heavy precipitation immediately preceded the 27 July 2023 summit push, leaving 'deep, unconsolidated snow around the Bottleneck' that 'had not fully consolidated'. Alan Arnette's concern was explicitly that 'the previous heavy snowfall' had not allowed 'the mountain time to settle'. Furtenbach and Madison Mountaineering both TURNED BACK on that basis; Nepali operators continued; Muhammad Hassan died in what was reported as either a slab avalanche or a serac release near the Bottleneck.",
+          "source": "https://www.alanarnette.com/blog/2023/07/27/k2-2023-coverage-1-death-many-turned-back-many-summited/"
+        },
+        {
+          "principle": "A >30 cm new-snow load at the C3/C4 altitudes is an explicit avalanche-risk trigger on this route.",
+          "k2_evidence_2021": "'Well over a foot of fresh snow' 'heightened avalanche risk, particularly near Camp 3'; a climber reported 'alot of snow in high camps specially C3 and C4'.",
+          "source": "https://www.alanarnette.com/blog/2021/07/21/k2-2021-summer-coverage-k2-summit-begins-soon/"
+        },
+        {
+          "principle": "SOLAR WARMING on the first clear morning after a storm is the documented trigger mechanism on the Camp 3 snow slope — not the storm itself.",
+          "k2_evidence_2016": "After ~2 m accumulated around Camps 3 and 4 through mid-late July 2016, the avalanche came on 23 July: 'when the weather cleared up, the first sunny morning, the sun hit that slope and caused ice from a cornice above to come down and trigger this massive crown'. The crown was massive; gear was destroyed; no fatalities only because climbers were not at the high camps.",
+          "operator_warning": "'Camp 3 doesn't feel like a dangerous slope when you're on it, but it's deceiving.'",
+          "source": "https://www.nationalgeographic.com/adventure/article/k2-avalanche-no-summits"
+        },
+        {
+          "principle": "The same loading rule applies on neighbouring peaks in the same weather.",
+          "evidence_2025": "Waldemar Kowalewski was caught in an avalanche at ~6600 m between Camps 2 and 3 on Broad Peak, triggered 'after heavy snowfall', and broke a leg.",
+          "source": "https://www.alanarnette.com/blog/2025/07/14/k2-2025-coverage-climbing-in-peril/"
+        },
+        {
+          "principle": "Avalanche kills on K2's LOWER slopes too, at the very start of a season.",
+          "evidence_1986": "John Smolich and Alan Pennington were killed by an avalanche on 21 June 1986.",
+          "source": "https://en.wikipedia.org/wiki/1986_K2_disaster"
+        }
+      ],
+      "quantified_danger_scale_thresholds_for_k2": null,
+      "quantified_note": "NOT SOURCED. There is no avalanche forecast service for the Karakoram and no published new-snow-depth-to-danger-rating function for the Abruzzi. The generic avalanche-science literature I could reach (EAWS avalanche problems, avalanche.ca) gives qualitative problem types, not a K2-calibrated threshold. What IS sourced is the pattern: >30 cm loads high camps into a risk state (2021), ~200 cm produces a season-ending event (2016), and the release comes on the first sunny morning AFTER the storm rather than during it (2016).",
+      "MODEL_RULE": "Avalanche hazard on the Abruzzi should be a state variable that (a) rises with cumulative new snow above ~30 cm, (b) does NOT peak during the storm but 12-36 hours AFTER it clears, at the moment of first strong insolation on the slope, and (c) decays over several days as the snow settles. Peak hazard therefore coincides exactly with the moment the weather looks best — which is the single most dangerous coincidence in the whole route model, and is what killed the 2023 attempt's calculus. Hazard zones: the snow slopes at and above Camp 3 (~7350 m), the traverse to the Shoulder, and the lower slopes near the Godwin-Austen approach."
+    },
+
+    "5b_diurnal_timing_of_rockfall_in_the_black_pyramid": {
+      "documented_pattern": {
+        "safest_time": "Night and pre-dawn.",
+        "worst_time": "After dawn, worsening through the day.",
+        "primary_evidence": {
+          "event": "Descent below Camp 1, 11-12 August (2025 season). Climbers 'decided to descend at night to avoid rockfall risk' — an explicit, deliberate strategy — 'but conditions worsened at dawn with rocks whizzing in all directions'. Jing Guan of China was killed instantly by a falling rock below Camp 1. A rescuer retrieving the body was also struck. Another climber was hit on the legs and struck on the shoulder by 'a big chunk of ice'. This was AFTER 'weather had finally improved'.",
+          "source": "https://explorersweb.com/descent-of-horror-on-k2-rescuer-injured/"
+        },
+        "black_pyramid_specific_evidence": {
+          "event": "24 July 2022, Black Pyramid / House's Chimney area, first-hand: multiple rockfall events documented THROUGH THE DAY — 'big green oxygen canister came blasting down the slope like a missile', a climber struck in the calf by 'a grapefruit size rock', and 'additional projectiles descended throughout the day'.",
+          "source": "https://www.countryhighpoints.com/k2/",
+          "note": "Confirms the Black Pyramid is an active rockfall zone during daylight hours. Note that some of the projectiles were HUMAN-CAUSED (a dropped oxygen cylinder), i.e. traffic above you is itself a rockfall generator independent of temperature."
+        }
+      },
+      "dry_versus_snowy_season_modulation": {
+        "finding": "Rockfall is worse in a DRY season and is suppressed by fresh snow cover.",
+        "evidence": "2025: the mountain was 'dry this season' with 'frequent rockfalls'; 'recent snowfalls' were 'noted as improving rockfall safety perception'.",
+        "source": "https://www.alanarnette.com/blog/2025/07/14/k2-2025-coverage-climbing-in-peril/"
+      },
+      "explicit_causal_mechanism_stated_by_a_source": null,
+      "mechanism_note": "The sources report the DIURNAL PATTERN (night safe, dawn onward dangerous) and the SEASONAL MODULATION (dry = worse) without explicitly stating the freeze-thaw mechanism. The pattern is exactly what freeze-thaw ice-bond release predicts, but no source I reached states the mechanism for K2. Explorersweb explicitly says 'the article does not explain the cause of rockfall or identify specific conditions that trigger it as worst at particular times' — the climbers' BEHAVIOUR is the evidence, not a stated mechanism.",
+      "MODEL_RULE": "Rockfall probability in the Black Pyramid and below Camp 1: low from ~22:00 to ~sunrise, rising sharply after sunrise, sustained through the day. Multiply by a dryness factor (higher when there has been no recent snow) and add a traffic term proportional to the number of climbers above you."
+    },
+
+    "5c_serac_collapse_temperature_and_time_of_day_correlation": {
+      "the_serac": {
+        "location": "Above the Bottleneck at approximately 8200 m, roughly 400 m below the summit",
+        "height_m": 90,
+        "origin": "'formed from the ice field to the east of the summit'",
+        "bottleneck_geometry": "50-60° couloir; traverse approximately 100 m long",
+        "source": "https://grokipedia.com/page/Bottleneck_(K2)"
+      },
+      "IS_THERE_A_DOCUMENTED_CORRELATION": {
+        "answer": "NO. The literature and reporting are explicit that serac collapse here 'occur[s] unpredictably' and 'at any time'. No correlation with temperature or time of day has been established.",
+        "source": "https://grokipedia.com/page/Bottleneck_(K2)",
+        "the_key_nuance": "Climbers nevertheless attempt passage 'at dawn to minimize risks from daytime warming' — the source describes this as 'suggesting temperature awareness without confirming causation'. The BEHAVIOUR is temperature-motivated; the EVIDENCE for temperature dependence does not exist.",
+        "critical_counter_evidence": {
+          "event": "The 1 August 2008 collapse, which killed 11, occurred in the EVENING, in the aftermath of a clear, warm, WINDLESS day, with climbers still summiting as late as 20:00 and darkness falling by 20:30.",
+          "sources": ["https://en.wikipedia.org/wiki/2008_K2_disaster", "https://abcnews.com/Nightline/k2-deadliest-day/story?id=11358828"],
+          "interpretation": "A single event cannot establish a diurnal signal, but it is at least consistent with an afternoon/evening warming bias — and it is emphatically NOT consistent with the collapse being a dawn or cold-hours phenomenon."
+        },
+        "documented_collapse_events": [
+          { "date": "1 August 2008", "consequence": "Triggered an avalanche/icefall that swept the Bottleneck, destroyed the fixed lines, and left climbers 'stranded in darkness in the death zone' unable to descend as planned; 11 died — the worst single accident in K2 history.", "time_of_day": "evening", "sources": ["https://en.wikipedia.org/wiki/2008_K2_disaster", "https://grokipedia.com/page/Bottleneck_(K2)"] },
+          { "date": "27 July 2023", "consequence": "Porter Muhammad Hassan died; 'possibly struck by serac debris', variously reported as a slab avalanche or a serac release near the Bottleneck.", "sources": ["https://grokipedia.com/page/Bottleneck_(K2)", "https://www.alanarnette.com/blog/2023/07/27/k2-2023-coverage-1-death-many-turned-back-many-summited/"] }
+        ],
+        "MODEL_RULE": "Model serac collapse as a genuinely memoryless Poisson process — a constant hazard rate per minute of exposure in the Bottleneck and Traverse, independent of weather, time of day and recent history. This is the honest reading of the sources and it produces the correct player experience: the only lever is TIME SPENT UNDER THE SERAC, which is exactly the lever real climbers pull (dawn crossing, moving fast, avoiding queues). Do NOT give the player a temperature or time-of-day cue that lets them time it safely, because no such cue is documented. A defensible base rate cannot be sourced — two confirmed events (2008, 2023) across roughly 800-960 summits and many more attempts is the only anchor available, and it is far too sparse to fit a rate to."
+      }
+    }
+  },
+
+  "6_whiteout_and_visibility": {
+    "frequency_statistics": null,
+    "duration_statistics": null,
+    "frequency_duration_note": "NOT SOURCED. There is no published statistic for whiteout frequency or duration on K2, or for the Karakoram generally. No AWS above K2 Base Camp has ever measured visibility. This is a genuine gap and any frequency used in the simulation must be flagged as an assumption.",
+
+    "documented_whiteout_and_visibility_events": [
+      {
+        "event": "1986 August storm, Camp IV on the Shoulder (~8000 m), 6-10 August",
+        "visibility": "'zero visibility' conditions creating whiteout situations, with tents buried under heavy snowfall",
+        "duration_days": 5,
+        "outcome": "Of 7 trapped at Camp IV, 5 died. Two Austrians (Imitzer and Wieser) 'collapsed just a few hundred feet from camp' during the 10 August descent attempt. Dobrosława Miodowicz-Wolf 'passed out on a fixed rope section and fell to her death' between camps.",
+        "sources": ["https://en.wikipedia.org/wiki/1986_K2_disaster", "https://grokipedia.com/page/1986_K2_disaster", "https://www.wiredforadventure.com/tragedies-on-the-mountain-k2-1986/"]
+      },
+      {
+        "event": "1986, descent from the summit on 4 August — Diemberger and Tullis",
+        "detail": "They summited at approximately 19:00. 'On the way down, Tullis fell and they were forced to bivvy out in the open.' They subsequently returned to Camp IV, where Tullis died of high-altitude pulmonary oedema on the night of 6-7 August.",
+        "whiteout_causation": "NOT ESTABLISHED. I could not source a statement that a whiteout or route-loss caused the fall. Wired for Adventure states only that Tullis fell; Grokipedia explicitly declines to describe route-loss and instead says they 'returned to Camp IV'. A 19:00 summit means the descent was in fading light and then darkness, which is documented; a whiteout is not.",
+        "sources": ["https://www.wiredforadventure.com/tragedies-on-the-mountain-k2-1986/", "https://grokipedia.com/page/1986_K2_disaster", "https://en.wikipedia.org/wiki/Julie_Tullis"],
+        "IMPORTANT_CORRECTION": "The task brief presumed a documented whiteout causing route-loss on the Shoulder in 1986. The sourced 1986 whiteout is the FIVE-DAY ZERO-VISIBILITY STORM AT CAMP IV (6-10 August) that killed five, not a route-loss event on 4 August. Both the 4 August fall and the 10 August descent deaths occurred in conditions the sources describe as storm/exhaustion, not specifically as navigational whiteout failure. Do not attribute route-loss to whiteout in 1986 without better evidence."
+      },
+      {
+        "event": "1 August 2008 — the Bottleneck and the Shoulder",
+        "visibility_note": null,
+        "detail": "The controlling visibility factor was DARKNESS, not whiteout. The summit was clear and calm — Cecilie Skog described 'no wind, the sun was still up' and being able to 'see so far into China'. Climbers left Camp IV at 03:00; Zerain topped out alone at 15:00; most summited 'much later than planned, some as late as 8 p.m.'; 'by 8:30, darkness had enveloped K2'. The serac collapse destroyed the fixed lines; climbers 'were stranded in darkness in the death zone' and forced to 'free solo' the descent; 'panic broke out'.",
+        "deaths": 11,
+        "sources": ["https://en.wikipedia.org/wiki/2008_K2_disaster", "https://abcnews.com/Nightline/k2-deadliest-day/story?id=11358828"],
+        "IMPORTANT_CORRECTION": "The task brief presumed whiteout was causal in 2008. It was not. 2008 was a CLEAR, WINDLESS, SUNNY day. The causal chain was: two blank months of bad weather concentrating everyone into one day, a very late summit for most parties, a serac collapse that removed the fixed lines, and then DARKNESS on a route the survivors had to improvise. Visibility failure in 2008 was nightfall, not cloud. This matters enormously for the model: K2's worst disaster was not a weather disaster."
+      },
+      {
+        "event": "1995, 13 August",
+        "detail": "Summit reached at 18:45 'in fine conditions'. Peter Hillary, earlier that day, read 'strange clouds' and recognised the storm 'was coming in', and turned back — the only survivor of the decision. All six who continued died on the descent in the storm.",
+        "visibility_relevance": "Cloud reading as a forecast signal, and a descent begun after 18:45 that ran into both storm and darkness.",
+        "sources": ["https://en.wikipedia.org/wiki/1995_K2_disaster", "https://explorersweb.com/the-1995-k2-disaster-part-2/"]
+      },
+      {
+        "event": "July 2025, Broad Peak (same weather system as K2)",
+        "detail": "'Fresh snow' produced whiteout conditions; all summit attempts were abandoned before reaching the col.",
+        "source": "https://explorersweb.com/major-storms-hit-the-karakoram-upending-climbing-trekking/"
+      }
+    ],
+
+    "MODEL_SYNTHESIS": "The sourced record supports a visibility model with THREE distinct failure modes that should be separate variables: (1) STORM WHITEOUT — multi-day, zero visibility, immobilising, documented at 5 days duration in 1986, kills by pinning climbers at altitude until food, fuel and body reserves are exhausted; (2) DARKNESS — the actual visibility killer in 2008 and a contributing factor in 1986 (19:00 summit) and 1995 (18:45 summit), driven purely by a late summit time and entirely under the player's control; (3) TRANSIENT CLOUD/SQUALL — a snow squall at 23:00 on 27 July 2022, mid-elevation cloud decks at 6700-7300 m while BC is sunny. The Shoulder is the terrain where losing the route matters most because it is a broad, featureless snow terrace with no handrail, but I could not source a specific whiteout route-loss fatality there — the deaths there were storm/exhaustion deaths."
+  },
+
+  "7_cloud_and_thunderstorm": {
+    "convective_activity": {
+      "monsoon_convection_statement": "The northward-moving monsoon 'drive[s] up the rapid incline along the Himalaya, often leading to heavy rain, THUNDERSTORMS and snow at higher elevations', then reaches Pakistan later in summer.",
+      "source": "https://explorersweb.com/understanding-summer-weather-in-the-karakorum/",
+      "caveat": "This describes the Himalayan front generally. It is the closest sourced statement to Karakoram summer thunderstorm activity and it places convection with the MONSOON, i.e. with the anomalous wet regime rather than the normal dry July regime."
+    },
+    "lightning_risk_on_the_summit_ridge": {
+      "value": null,
+      "note": "NOT SOURCED for K2 or the Karakoram. I found no lightning climatology, strike-density figure, or documented lightning-strike incident on K2 or the Karakoram 8000ers. Relevant literature exists for Nepal (Spatio-temporal variations of lightning activity over Nepal's complex terrain: Links to altitude and meteorological factors, https://www.sciencedirect.com/science/article/abs/pii/S1364682625001993) but ScienceDirect is robots-blocked from this environment and I could not extract its altitude-dependence findings. General mountain-lightning guidance exists (https://www.alpineinstitute.com/articles/lightning-hazard-and-mitigation-for-backcountry-travelers/, https://www.summitpost.org/thunderstorm-in-the-mountains/1089872) but contains nothing altitude-specific above 7000 m.",
+      "physical_context_not_a_source": "Deep convection reaching 8600 m requires an equilibrium level above the summit, which over the Karakoram in July would mean a monsoon-regime day rather than a westerly/inter-jet day. Treat lightning as a low-probability hazard confined to the monsoon-incursion regime, and flag any probability used as an assumption."
+    },
+    "afternoon_cloud_buildup": {
+      "documented_pattern": {
+        "observation": "A persistent cloud layer sat over the 6700-7300 m band with precipitation while Base Camp at 5000 m remained 'hot and sunny' (2022 season, first-hand). Snow showers occurred at mid-elevations on 26-27 July 2022 while BC stayed clear, and a snow squall hit at 23:00 on 27 July.",
+        "source": "https://www.countryhighpoints.com/k2/",
+        "MODEL_RELEVANCE": "This is a documented DECOUPLING of Base Camp weather from mid-mountain weather: a mid-level cloud deck can be actively snowing on Camps 2 and 3 while Base Camp is in full sun. A model that drives all altitudes from one weather state will get this wrong, and it is the exact mechanism that makes Base Camp observers underestimate what teams above are experiencing."
+      },
+      "quantified_diurnal_cloud_cycle": null,
+      "quantified_note": "NOT SOURCED. No cloud-cover-versus-hour-of-day statistics exist for K2. The 2022 first-hand account establishes that mid-level cloud decks occur but does not give a diurnal timing."
+    },
+    "clear_sky_summit_days_are_documented": {
+      "examples": [
+        { "date": "1 August 2008", "conditions": "'no wind, the sun was still up', visibility 'so far into China'", "source": "https://abcnews.com/Nightline/k2-deadliest-day/story?id=11358828" },
+        { "date": "12 August 2025", "conditions": "'a blue sky and no wind'", "source": "https://explorersweb.com/k2-surprise-summit-on-august-12/" },
+        { "date": "13 August 1995", "conditions": "'fine conditions' at the summit at 18:45", "source": "https://en.wikipedia.org/wiki/1995_K2_disaster" },
+        { "date": "28 July 2024", "conditions": "'low winds but deep snow'", "source": "https://www.alanarnette.com/2024/07/28/k2-2024-coverage-summits/" }
+      ],
+      "MODEL_NOTE": "Note the grim pattern: three of the four best-documented clear, calm summit days (1995, 2008, and the late 2024/2025 pushes) are associated with disasters or near-misses. Perfect weather removes the excuse to turn around and concentrates traffic. Perfect weather on K2 is a risk factor, not a safety factor."
+    }
+  },
+
+  "8_stochastic_structure_for_a_weather_generator": {
+
+    "published_autocorrelation_for_k2": {
+      "value": null,
+      "STATEMENT": "NO published autocorrelation function, decorrelation timescale, or Markov transition matrix exists for K2 weather, or for Karakoram summit weather generally. I searched for this specifically and it is not in the literature. Any autoregressive coefficient used in the simulation is an engineering choice, not a sourced value. This must be stated in the model documentation."
+    },
+
+    "sourced_qualitative_synoptic_timescale": {
+      "primary_anchor": {
+        "quantity": "Western disturbance lifetime",
+        "value_days": "2 to 12",
+        "modern_tracking_minimum": "48 hours",
+        "propagation_speed": "6-12 m/s, or 280-670 km/day",
+        "label": "peer-reviewed review",
+        "source": "https://wcd.copernicus.org/articles/6/43/2025/",
+        "interpretation": "The dominant synoptic disturbance affecting the Karakoram persists 2-12 days with a floor of 2 days. This is the physical basis for the weather pattern persistence timescale."
+      },
+      "corroborating_event_durations": [
+        { "event": "1986 August storm", "days": 5, "source": "https://en.wikipedia.org/wiki/1986_K2_disaster" },
+        { "event": "1995 storm", "days": "13-15 August, ~3", "source": "https://explorersweb.com/the-1995-k2-disaster-part-2/" },
+        { "event": "2022 second summit window", "days": 3, "source": "https://www.countryhighpoints.com/k2/" },
+        { "event": "2021 winter summit window", "days": 4, "source": "https://www.alanarnette.com/blog/2021/02/01/winter-k2-update-threading-the-needle/" },
+        { "event": "1995 fine spell before the storm", "days": 4, "as_published": "weather 'had been fine for the previous four days'", "source": "https://en.wikipedia.org/wiki/1995_K2_disaster" },
+        { "event": "2025 monsoon incursion", "days": ">10", "source": "https://explorersweb.com/major-storms-hit-the-karakoram-upending-climbing-trekking/" },
+        { "event": "2008 pre-disaster bad spell", "days": "~60 (all of June and July, no summits)", "source": "https://en.wikipedia.org/wiki/2008_K2_disaster" }
+      ],
+      "DEFENSIBLE_SYNOPTIC_TIMESCALE": {
+        "value_days": "3 to 4",
+        "range_days": "2 to 12",
+        "derivation": "The central tendency of the sourced event durations above — storms 3-5 days, windows 1-4 days, fine spells ~4 days — sits at 3-4 days, inside the published western-disturbance lifetime range of 2-12 days. This is a defensible synoptic persistence timescale for K2, stated as a synthesis of sourced durations rather than as a published autocorrelation.",
+        "sources": ["https://wcd.copernicus.org/articles/6/43/2025/", "https://en.wikipedia.org/wiki/1986_K2_disaster", "https://www.countryhighpoints.com/k2/", "https://www.alanarnette.com/blog/2021/02/01/winter-k2-update-threading-the-needle/"]
+      }
+    },
+
+    "defensible_two_state_structure": {
+      "note": "This structure is CONSTRUCTED from sourced quantities. The transition probabilities below are computed from sourced mean durations by the standard geometric-holding-time identity p_leave = 1/mean_duration. The mean durations are sourced; the Markov formulation is an engineering choice.",
+      "states": [
+        { "state": "WINDOW (climbable)", "definition": "Summit wind below ~13 m/s / 30 mph, no active precipitation. Sourced threshold: https://www.alanarnette.com/blog/2021/07/21/k2-2021-summer-coverage-k2-summit-begins-soon/", "mean_duration_days": "2 to 3", "duration_sources": ["https://www.countryhighpoints.com/k2/", "https://en.wikipedia.org/wiki/K2"], "implied_daily_exit_probability": "0.33 to 0.50" },
+        { "state": "STORM / NON-CLIMBABLE", "definition": "Summit wind above threshold and/or active snowfall.", "mean_duration_days": "3 to 5", "duration_sources": ["https://en.wikipedia.org/wiki/1986_K2_disaster", "https://explorersweb.com/the-1995-k2-disaster-part-2/"], "implied_daily_exit_probability": "0.20 to 0.33" }
+      ],
+      "calibration_targets_all_sourced": [
+        { "target": "P(season yields zero summits) ≈ 0.39", "period": "1986-2016", "source": "https://explorersweb.com/understanding-summer-weather-in-the-karakorum/" },
+        { "target": ">90% of all K2 summits fall in July", "source": "https://www.alanarnette.com/blog/2022/07/30/k2-summer-2022-a-summer-of-summits/" },
+        { "target": "Modal number of usable windows in a productive season = 1; two in a good year", "sources": ["https://en.wikipedia.org/wiki/K2", "https://www.countryhighpoints.com/k2/"] },
+        { "target": "Favourable period centred on the last two weeks of July, extending mid-July to early August", "source": "https://explorersweb.com/understanding-summer-weather-in-the-karakorum/" },
+        { "target": "Summit-day wind on 213 real successful ascents: 12 ± 5 m/s; July climatological mean 15 ± 3 m/s. A correctly tuned generator plus a 13 m/s go/no-go rule should reproduce the 12 ± 5 conditional distribution from the 15 ± 3 unconditional one.", "sources": ["https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.696335/full", "https://www.mdpi.com/1660-4601/18/6/3040"] },
+        { "target": "Zero-summit years in the modern era: 1980, 1984, 1987, 1998, 1999, 2002, 2009, 2010, 2013, 2015, 2016 (weather) and 2020 (COVID)", "source": "https://broadpeakadventures.com/k2-summits-and-deaths/" }
+      ],
+      "third_state_recommended": {
+        "state": "MONSOON INCURSION",
+        "justification": "Sourced as a physically distinct regime, not just a longer storm: rain rather than snow below 6000 m, near-constant snowfall for >10 days, thunderstorms, regional flooding, and access infrastructure destroyed (the Hotu bridge, isolating K2 Base Camp, 2025). It is described as anomalous — the monsoon 'slipped into normally dry northern Pakistan'.",
+        "mean_duration_days": ">10",
+        "seasonal_bias": "More likely in August than July; the monsoon 'reaches Pakistan later in summer' and 'monsoon rains typically arrive in August'.",
+        "sources": ["https://explorersweb.com/major-storms-hit-the-karakoram-upending-climbing-trekking/", "https://explorersweb.com/understanding-summer-weather-in-the-karakorum/", "https://explorersweb.com/late-season-k2-summits-a-history-of-great-climbs-and-tragedies/"]
+      }
+    },
+
+    "cross_altitude_correlation_requirement": {
+      "requirement": "Altitudes must NOT be perfectly correlated. Sourced evidence of decoupling: Base Camp 'hot and sunny' while 6700-7300 m sat under a precipitating cloud deck (2022); the Pakistani side of the upper ridge 'like St. Tropez' while the Chinese side was being scoured by strong wind (2025); Everest's Balcony at 8430 m lighter than the South Col at 7945 m despite being 485 m higher.",
+      "sources": ["https://www.countryhighpoints.com/k2/", "https://explorersweb.com/k2-surprise-summit-on-august-12/", "https://journals.ametsoc.org/view/journals/bams/101/11/bamsD190198.xml"]
+    }
+  },
+
+  "9_historic_storms_as_calibration_cases": [
+    {
+      "case": "1986 August storm",
+      "dates": "Storm 6-10 August 1986. Summits 3 August (Korean) and 4 August (multiple expeditions). Austrian attempt turned back at 8400 m on 2 August. Material loss at Camp IV on 26 July. Base Camp established 19 June.",
+      "duration_days": 5,
+      "wind": "Over 160 km/h (99 mph) per Wikipedia; 'gale-force winds exceeding 100 mph (160 km/h)' per Grokipedia. Still 'gale force' on 10 August after the snowfall stopped.",
+      "wind_ms_converted": "~44 m/s",
+      "temperature": "Approximately -30 °C to -40 °C at high altitude (Grokipedia). Sub-zero (Wikipedia).",
+      "temperature_confidence": "LOW — only the tier-4 aggregator gives a number. Compare the ERA5 July summit climatology of -21 ± 1 °C: -30 to -40 °C at 8000 m in early August would be an extreme cold anomaly of 15-25 °C, which is large. Treat with caution.",
+      "precipitation": "Heavy snowfall burying tents; snowfall ceased 10 August. Depth not quantified.",
+      "visibility": "'zero visibility' / whiteout",
+      "trapped": "7 at Camp IV, ~8000 m, on the Shoulder (Diemberger, Tullis, Rouse, Miodowicz-Wolf, Bauer, Wieser, Imitzer). The AAJ primary account lists up to 9 sheltering there.",
+      "food_fuel_exhausted": "8 August",
+      "deaths_at_camp_iv_and_on_descent": 5,
+      "names_and_dates": "Julie Tullis (night of 6-7 August, HAPE), Alan Rouse (10 August, exposure/exhaustion after days of hallucinating), Alfred Imitzer and Hannes Wieser (10 August, collapsed a few hundred feet from camp during the descent), Dobrosława Miodowicz-Wolf (10-11 August, passed out on a fixed-rope section and fell).",
+      "season_total_deaths": 13,
+      "season_note": "1986 was the deadliest K2 season to that point, with 13 deaths across the whole season including an avalanche on 21 June (Smolich, Pennington), the Barrards on 23 June, Piotrowski on 10 July, Casarotto on 16 July, Wróż on 3 August, and Muhammad Ali on 4 August.",
+      "caution": "One automated extraction of the Wikipedia death list erroneously listed Wanda Rutkiewicz among the 1986 dead. She SUMMITED K2 in 1986 and died on Kangchenjunga in 1992. Do not propagate that error.",
+      "sources": ["https://en.wikipedia.org/wiki/1986_K2_disaster", "https://publications.americanalpineclub.org/articles/12198700100/The-August-Catastrophe-on-K2", "https://grokipedia.com/page/1986_K2_disaster", "https://www.wiredforadventure.com/tragedies-on-the-mountain-k2-1986/"],
+      "CALIBRATION_USE": "The canonical 'trapped at Camp 4' scenario. A 5-day, 44 m/s, zero-visibility storm arriving immediately after a successful summit day, with food and fuel exhausted on day 3 of 5. Survival rate of those trapped at 8000 m: 2 of 7."
+    },
+    {
+      "case": "1995 August storm",
+      "dates": "13-15 August 1995. Summit reached 18:45 on 13 August.",
+      "duration_days": "~3",
+      "wind": "'160-kilometre-per-hour-plus (100 mph)'; 'hurricane-force winds' that tore Camp 4 apart",
+      "wind_ms_converted": "~44+ m/s",
+      "temperature": "'brutal cold'; no numeric value sourced",
+      "temperature_value": null,
+      "preceding_conditions": "Weather 'had been fine for the previous four days' and was 'stable' when the summit push began. Summit conditions were 'fine' at 18:45.",
+      "warning_signal": "Peter Hillary observed 'strange clouds', recognised the storm 'was coming in', and turned back before the summit. He was the only member of that push to survive the decision point.",
+      "deaths": "6 on 13-14 August: Alison Hargreaves, Javier Olivar, Rob Slater, Javier Escartín, Lorenzo Ortíz, Bruce Grant — all six who summited. Plus Jeff Lakes, died 15 August of exposure after turning back below the summit. Plus Jordi Anglès earlier in the season (fall). Season total 8.",
+      "trapped": "The six summiters were caught in the open on the descent; Camp 4 was destroyed, removing the refuge.",
+      "sources": ["https://en.wikipedia.org/wiki/1995_K2_disaster", "https://explorersweb.com/the-1995-k2-disaster-part-2/", "https://www.markhorrell.com/blog/2019/what-happened-to-alison-hargreaves-on-k2/"],
+      "CALIBRATION_USE": "The canonical 'storm arrives inside the summit day' scenario, and the strongest argument for a hard turnaround time. Fatality rate of those who summited: 6 of 6. A 4-day fine spell ended without warning in the forecast; the only warning available was visual cloud reading in the field. Model this as a low-probability, high-consequence event that no forecast product prevents."
+    },
+    {
+      "case": "2008 disaster — NOT a storm",
+      "dates": "1 August 2008. Departed Camp IV 03:00. Zerain summited alone 15:00. Most summited much later, 'some as late as 8 p.m.' Darkness complete by 20:30.",
+      "weather": "CLEAR, CALM, SUNNY. 'No wind, the sun was still up', visibility 'so far into China' from the summit. No storm, no whiteout, no wind event.",
+      "wind": "Effectively calm at the summit (first-hand)",
+      "temperature": null,
+      "temperature_note": "No temperature figure sourced for 1 August 2008.",
+      "duration": "The disaster unfolded within a single 24-hour period",
+      "season_context": "'Adverse weather prevented any groups from summiting during June and July' — two blank months concentrated every team on the mountain into the first available day, with the associated queuing at the Bottleneck.",
+      "causal_chain": "Two months of no windows → all teams push on one day → widespread very late summit times (up to 20:00) → serac collapse above the Bottleneck destroys the fixed lines → survivors 'stranded in darkness in the death zone', forced to 'free solo' the descent → 'panic broke out'.",
+      "deaths": 11,
+      "deaths_note": "'The worst single accident in the history of K2 mountaineering.'",
+      "sources": ["https://en.wikipedia.org/wiki/2008_K2_disaster", "https://abcnews.com/Nightline/k2-deadliest-day/story?id=11358828"],
+      "CALIBRATION_USE": "The most important negative control in the entire dataset. K2's worst disaster had NO adverse weather on the day. It was caused by the weather of the two PRECEDING months (window scarcity → crowding), by a weather-independent serac, and by darkness. A simulation that models only day-of weather will be unable to reproduce K2's worst historical outcome. The mechanic needed is: window scarcity earlier in the season must increase the number of agents attempting the one available window, which must increase queue time at the Bottleneck, which must increase summit time, which must increase exposure to both serac and darkness."
+    },
+    {
+      "case": "2021 winter",
+      "first_winter_ascent_date": "16 January 2021, 10 climbers (Nepali team led by Nirmal Purja)",
+      "summit_temperature_c": -40,
+      "summit_temperature_source": "https://en.wikipedia.org/wiki/K2",
+      "synoptic_cause_of_the_window": "'the arrival of an upper-level ridge on 16 January brought uncharacteristically high pressures and temperatures, but low winds' — conditions described as 'uncharacteristically favourable for K2 in winter', following an early season of 'brutal temperatures and winds'.",
+      "synoptic_source": "https://repository.lboro.ac.uk/articles/journal_contribution/Weather_on_K2_during_historic_first_winter_ascent/17035337",
+      "peer_reviewed_reference": "Matthews et al. (2022) Weather, https://doi.org/10.1002/wea.4094 — full text paywalled and 403 from this environment; the quantitative wind/temperature/pressure values and their percentile anomalies in that paper were NOT retrieved. This is a known gap.",
+      "february_window": {
+        "dates": "3-6 February 2021, optimal 4-5 February",
+        "duration_days": 4,
+        "wind_criterion": "Winds above 20 mph (8.9 m/s) unfavourable, below 20 mph favourable. Winds exceeded 20 mph on 2 February, dropped below by late afternoon 3 February, stayed below through 4-5 February, rose above again late afternoon 6 February.",
+        "forecast_tool": "windy.com 10-day wind forecast",
+        "principal_uncertainty": "'the winds return early'",
+        "source": "https://www.alanarnette.com/blog/2021/02/01/winter-k2-update-threading-the-needle/"
+      },
+      "february_5_deaths": {
+        "count": 3,
+        "names": "Muhammad Ali Sadpara, John Snorri Sigurjónsson, Juan Pablo Mohr Prieto",
+        "survivor": "Sajid Sadpara",
+        "location": "Reached the Bottleneck 4-5 February",
+        "search_note": "Search operations were halted when 'weather conditions worsened'.",
+        "source": "https://en.wikipedia.org/wiki/2021_K2_disaster"
+      },
+      "midwinter_climatological_context": {
+        "bp_hpa": "326 ± 2",
+        "t_c": "-45 ± 1",
+        "wind_ms": "27 ± 4",
+        "wind_kph": 100,
+        "wct_c": "-76 ± 2",
+        "fft_min": 1,
+        "perceived_altitude_m": "9095 ± 48",
+        "source": "https://www.mdpi.com/1660-4601/18/6/3040",
+        "cross_check": "The lowest temperature recorded on any K2 winter ascent is -40 °C, and the coldest on any Karakoram peak in winter is -45 °C (Nanga Parbat), with a Karakoram winter wind chill of -67 °C. https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.696335/full"
+      },
+      "CALIBRATION_USE": "Establishes the winter tail of the model and, more usefully for the summer model, establishes two transferable facts: (a) windows are created by UPPER-LEVEL RIDGES, which simultaneously raise pressure and temperature and lower wind — the three favourable variables are positively correlated and should co-vary in the generator, not be sampled independently; (b) the operational go/no-go criterion is a wind threshold applied over the whole round-trip duration, and its principal failure mode is the wind returning early.",
+      "season_totals": { "2021_summits": 70, "2021_deaths": 6, "source": "https://broadpeakadventures.com/k2-summits-and-deaths/" }
+    },
+    {
+      "case": "2016 — a zero-summit season (bonus calibration case)",
+      "dates": "Mid-July to 23 July 2016",
+      "snow_accumulation": "~2 m around Camps 3 and 4",
+      "event": "Major avalanche at Camp 3 on 23 July 2016, triggered on 'the first sunny morning' after the weather cleared when 'the sun hit that slope and caused ice from a cornice above to come down and trigger this massive crown'. Gear destroyed; no fatalities only because nobody was at the high camps.",
+      "outcome": "Zero summits in 2016, the second consecutive blank year after 2015.",
+      "source": "https://www.nationalgeographic.com/adventure/article/k2-avalanche-no-summits",
+      "CALIBRATION_USE": "The canonical 'the season simply does not open' case, and the cleanest documented instance of the post-storm solar-trigger avalanche mechanism. Needed to reproduce the 39% zero-summit rate."
+    },
+    {
+      "case": "2025 — a monsoon-incursion season (bonus calibration case)",
+      "dates": "July-August 2025; productive summits only on 11-12 August",
+      "conditions": "Season began dry and hot with 'frequent rockfalls'. Winds '50+ mph easily' above Camp 3 on 14 July. Then a monsoon incursion into 'normally dry northern Pakistan': heavy snow, strong winds, near-constant snowfall in the Gasherbrums, whiteout on Broad Peak, rain below 6000 m persisting until teams left Base Camp. Regional flooding killed at least 21 people, destroyed the Hotu suspension bridge and ISOLATED K2 BASE CAMP, and blocked the Karakoram Highway.",
+      "outcome": "41 summits, 2 deaths. ~25 summited on 11 August (Mingma G's team first at ~15:30 after a 20-hour push); Serge Hardy solo on 12 August in blue sky and no wind. Jing Guan was killed by rockfall below Camp 1 during the descent, at dawn, after a deliberate night descent to avoid rockfall.",
+      "sources": ["https://explorersweb.com/major-storms-hit-the-karakoram-upending-climbing-trekking/", "https://www.alanarnette.com/blog/2025/07/14/k2-2025-coverage-climbing-in-peril/", "https://explorersweb.com/k2-summits-names-and-details/", "https://explorersweb.com/k2-surprise-summit-on-august-12/", "https://explorersweb.com/descent-of-horror-on-k2-rescuer-injured/", "https://broadpeakadventures.com/k2-summits-and-deaths/"],
+      "CALIBRATION_USE": "Shows the full monsoon-incursion regime end to end, including the second-order effects a simulation would otherwise miss: access infrastructure failure isolating Base Camp, and a hot dry early season producing elevated rockfall that fresh snow then suppresses."
+    }
+  ],
+
+  "10_unsourced_gaps_explicit_list": [
+    { "item": "ERA5/ERA-Interim July mean wind speed over K2 at 5000, 6000, 7000 and 8000 m as published values", "status": "null", "note": "Only the 8611 m summit value (15 ± 3 m/s) is published. Direction and monotonicity of the profile ARE sourced; magnitudes at intermediate levels are not." },
+    { "item": "Explicit July latitude of the subtropical westerly jet axis over the Karakoram longitude band (~76°E), in degrees", "status": "null", "note": "Only general seasonal bands (STJ 20-35°N, PFJ 40-70°N) are sourced. Primary jet-position literature returned 403 from this environment." },
+    { "item": "The latitude displacement required to open a K2 summit window", "status": "null", "note": "No source frames the window condition in degrees of latitude. Sourced operational equivalents are wind-speed thresholds: <30 mph summer, <20 mph winter." },
+    { "item": "Tent-interior or black-bulb/globe temperature at 7000 m or above", "status": "null", "note": "Incident solar radiation IS measured (1692 W/m2 at 7945 m) but no in-tent or black-bulb temperature exists in the literature for any 8000 m peak." },
+    { "item": "Quantified orographic speed-up factor for the Shoulder or shelter factor for the Bottleneck", "status": "null", "note": "The DIRECTION (Shoulder windier) is well supported. No measurement or model study of K2's local wind field exists." },
+    { "item": "K2-specific measured gust factor", "status": "null", "note": "No AWS has ever operated above K2 Base Camp. Use the Everest values: 1.4 for design, 1.7-1.8 typical at 8000 m." },
+    { "item": "July precipitation total measured at K2 Base Camp", "status": "null", "note": "The 4970 m AWS measures snow level but not precipitation amount. Only regional altitudinal estimates (order 1000-1800 mm/yr annual at 5000 m) are available." },
+    { "item": "Snowfall RATE in cm/hour during a K2 storm", "status": "null", "note": "Best constraint is 20 cm/day (2022) and ~200 cm over ~2 weeks (2016)." },
+    { "item": "Diurnal temperature and wind amplitude in °C and m/s at 8000 m", "status": "null", "note": "Moore & Semple establish the diurnal cycles exist in May and July and are absent in October, and that wind has no July diurnal cycle, but state amplitudes only in figures. Forecast snapshots suggest 1-2 °C at 8000-8612 m." },
+    { "item": "Avalanche danger-rating function of new snow depth for the Abruzzi", "status": "null", "note": "No Karakoram avalanche forecast service exists. Sourced pattern: >30 cm loads the high camps; release comes on the first sunny morning after the storm, not during it." },
+    { "item": "Serac collapse base rate, and any temperature or time-of-day correlation", "status": "null / explicitly negative", "note": "Sources state collapses 'occur unpredictably' and 'at any time'. No correlation established. Only two confirmed events (2008, 2023) — far too sparse to fit a rate." },
+    { "item": "Whiteout frequency and duration statistics for K2", "status": "null", "note": "No visibility instrument has ever operated above K2 Base Camp. Only individual events are documented, the longest being the 5-day zero-visibility 1986 storm." },
+    { "item": "Lightning strike density, lightning climatology, or any documented lightning incident on K2 or the Karakoram 8000ers", "status": "null", "note": "Nepal-specific literature exists but is robots-blocked. Nothing altitude-specific above 7000 m was retrievable." },
+    { "item": "Quantified diurnal cloud-cover cycle for K2", "status": "null", "note": "The 2022 first-hand account establishes mid-level cloud decks decoupled from BC but gives no diurnal timing." },
+    { "item": "Published autocorrelation function, decorrelation timescale, or Markov transition matrix for K2 / Karakoram summit weather", "status": "null", "note": "Does not exist in the literature. Substituted: the published western-disturbance lifetime of 2-12 days (48 h minimum) plus a synthesis of sourced event durations giving a 3-4 day central synoptic timescale. Any AR coefficient in the simulation is an engineering choice." },
+    { "item": "Quantified forecast skill scores (RMSE, Brier, etc.) for K2 at any lead time", "status": "null", "note": "No forecast-verification study for K2 exists. Substituted: the real product's 6-day / 6-level structure plus four documented forecast failures, including an 8x snowfall underforecast in 2022." },
+    { "item": "Matthews et al. 2022 (Weather, doi 10.1002/wea.4094) quantitative values for the January 2021 K2 winter ascent", "status": "partially null", "note": "The synoptic description (16 January upper-level ridge; uncharacteristically high pressure and temperature, low winds) was obtained from the Loughborough repository record. The paper's actual wind/temperature/pressure numbers and percentile anomalies are behind a paywall that returned 403." },
+    { "item": "Confirmed 2021 summer K2 summit date", "status": "null", "note": "Only the forecast/planned window (~28-30 July 2021) could be sourced, not a confirmed summit date." },
+    { "item": "Corroboration of the brief's '22 July 2024' and '26-27 July 2025' summit dates", "status": "contradicted", "note": "Sources give 28 July 2024 and 11-12 August 2025. See 3c_DISCREPANCIES_WITH_THE_BRIEF." }
+  ]
+}
